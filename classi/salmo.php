@@ -159,7 +159,11 @@ class Salmo {
 
         if ($this->error) return;
 		
-		if ($this->antifona[$index][0]=="") return;
+		if ($this->antifona[$index][0]=="") {
+            //senza antifona italiana: l'antifona latina (e il suo tono) serve comunque al salmo
+            if ($flag) Antifonario::draw($this->latina,'ant');
+            return;
+        }
 
         echo '<div style="position:relative;margin-top:5px;margin-bottom:10px;font-size:1.1em;" >';
             echo '<div class="salAntifona" >'.$this->pos.' ant.</div>';
