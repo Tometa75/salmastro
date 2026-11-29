@@ -11,7 +11,7 @@ class Antifonario {
     protected static function dati() {
         if (self::$dati===null) {
             self::$dati=array();
-            foreach (array('salterio','ordinario','avvento') as $f) {
+            foreach (array('salterio','ordinario','avvento','solennita') as $f) {
                 $p=SITE_ROOT.'/antifonario/'.$f.'.php';
                 if (file_exists($p)) self::$dati=array_merge(self::$dati,include($p));
             }
@@ -25,6 +25,7 @@ class Antifonario {
         //interruttore generale in baseline.php
         if (!defined('SAL_ANTIFONARIO') || !SAL_ANTIFONARIO) return false;
         if (!isset($actual['tempo']) || ($actual['tempo']!='O' && $actual['tempo']!='A')) return false;
+        if (self::solennita($actual)) return true;
         if (isset($actual['evento']) && is_array($actual['evento'])) {
             foreach ($actual['evento'] as $k=>$e) {
                 //le domeniche (D1, D2... e AV1, AV2...) sono segnate come feste, ma seguono il salterio
@@ -33,6 +34,12 @@ class Antifonario {
         }
         if (isset($actual['fesCode']) && $actual['fesCode']!='') return false;
         return true;
+    }
+
+    //solennità del Signore nel Tempo Ordinario con antifone proprie nel libro (pp. 343-383)
+    static function solennita($actual) {
+        $c=isset($actual['evCode'])?$actual['evCode']:'';
+        return in_array($c,array('TRI','COD','SCG','GRE'))?$c:false;
     }
 
     //settimane I e III oppure II e IV del salterio; $altra=true per il salmo dell'altra settimana
@@ -49,6 +56,11 @@ class Antifonario {
         $d=self::dati();
         if ($actual['tempo']=='A') {
             $r=self::avvento($actual,$voce,$pos,$d);
+            if ($r!==false) return $r;
+        }
+        $sol=self::solennita($actual);
+        if ($sol) {
+            $r=self::cercaSol($actual,$sol,$voce,$pos,$d);
             if ($r!==false) return $r;
         }
         $c=self::ciclo($actual,$altra);
@@ -123,6 +135,28 @@ class Antifonario {
         else return false;
 
         foreach ($k as $x) if (isset($d[$x])) return $d[$x];
+        return null;
+    }
+
+    //solennità: restituisce false se vale il salterio (inni delle ore minori, Compieta)
+    protected static function cercaSol($actual,$sol,$voce,$pos,$d) {
+        $o=$actual['ora'];
+        if ($o=='ves') $o='ves2';
+        if ($o=='comp') return false;
+        $salmo=!in_array($voce,array('INNO','RES','MAG','ZAC','SIM'));
+        if ($o=='terza' || $o=='sesta' || $o=='nona') {
+            //ore minori: un'antifona per l'ora, sul primo salmo; inno dell'ordinario
+            if (!$salmo) return false;
+            if ((string)$pos!=='1') return null;
+            $v='ANT';
+        }
+        elseif ($salmo) {
+            if ($pos==='' || $pos===null) return null;
+            $v='p'.$pos;
+        }
+        else $v=$voce;
+        $a=isset($actual['anno'])?$actual['anno']:'';
+        foreach (array("SOL|$sol|$o|$v|$a","SOL|$sol|$o|$v|*") as $k) if (isset($d[$k])) return $d[$k];
         return null;
     }
 
