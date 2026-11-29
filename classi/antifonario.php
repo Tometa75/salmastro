@@ -11,7 +11,7 @@ class Antifonario {
     protected static function dati() {
         if (self::$dati===null) {
             self::$dati=array();
-            foreach (array('salterio','ordinario','avvento','solennita','formule') as $f) {
+            foreach (array('salterio','ordinario','avvento','solennita','formule','natale') as $f) {
                 $p=SITE_ROOT.'/antifonario/'.$f.'.php';
                 if (file_exists($p)) self::$dati=array_merge(self::$dati,include($p));
             }
@@ -24,6 +24,7 @@ class Antifonario {
     static function attivo($actual) {
         //interruttore generale in baseline.php
         if (!defined('SAL_ANTIFONARIO') || !SAL_ANTIFONARIO) return false;
+        if (self::natale($actual)) return true;
         if (!isset($actual['tempo']) || ($actual['tempo']!='O' && $actual['tempo']!='A')) return false;
         if (self::solennita($actual)) return true;
         if (isset($actual['evento']) && is_array($actual['evento'])) {
@@ -54,6 +55,8 @@ class Antifonario {
     static function cerca($actual,$voce,$altra=false,$pos='') {
         if (!self::attivo($actual)) return null;
         $d=self::dati();
+        $nat=self::natale($actual);
+        if ($nat) return self::cercaNat($actual,$nat,$voce,$pos,$d);
         if ($actual['tempo']=='A') {
             $r=self::avvento($actual,$voce,$pos,$d);
             if ($r!==false) return $r;
@@ -135,6 +138,109 @@ class Antifonario {
         else return false;
 
         foreach ($k as $x) if (isset($d[$x])) return $d[$x];
+        return null;
+    }
+
+    //Tempo di Natale (libro pp. 81-145) e Battesimo del Signore: codice del giorno nel libro, false negli altri giorni
+    static function natale($actual) {
+        $c=isset($actual['evCode'])?$actual['evCode']:'';
+        if ($c=='BAT') return 'BAT';
+        if (!isset($actual['tempo']) || $actual['tempo']!='N') return false;
+        //memoria facoltativa scelta dall'utente (29 e 31 dicembre, 2-12 gennaio): l'antifonario non ha il proprio
+        if (isset($actual['fesCode']) && $actual['fesCode']!='') return false;
+        $m=array('NAT'=>'NAT','SAF'=>'SAF','MSS'=>'MDD','2DN'=>'DN2','EPI'=>'EPI');
+        if (isset($m[$c])) return $m[$c];
+        if (preg_match('/^(12\d\d)a$/',$c,$x)) return $x[1];
+        if (preg_match('/^F(01\d\d)$/',$c,$x)) {
+            $g=(int)substr($x[1],2);
+            if ($g<6) return $x[1];
+            if ($g>6 && $g<=12) return 'FE|'.($g-6);
+        }
+        return false;
+    }
+
+    //Tempo di Natale: dove il libro rimanda al salterio (salmodia delle ferie, Compieta) non c'è il latino
+    protected static function cercaNat($actual,$g,$voce,$pos,$d) {
+        $o=$actual['ora'];
+        $sol=in_array($g,array('NAT','SAF','MDD','EPI','BAT','DN2'));
+        if ($o=='ves' && $sol) $o='ves2';
+        $v=($o=='ves1' || $o=='ves2')?'ves':$o;
+        $salmo=!in_array($voce,array('INNO','RES','MAG','ZAC','SIM'));
+        $p=($salmo && $pos!=='' && $pos!==null)?'p'.$pos:'';
+        $md=substr($actual['today'],4,4);
+        $dopoEpi=(substr($g,0,3)=='FE|');
+        $r=array();   //chiavi in ordine: [giorno, ora, voce]
+        if ($o=='comp' || $o=='comp1') {
+            return ($voce=='RES' && isset($d['*|*|comp|RES']))?$d['*|*|comp|RES']:null;
+        }
+        if ($o=='terza' || $o=='sesta' || $o=='nona') {
+            if ($voce=='INNO') {
+                //Certum tenentes (Epifania): le altre ore hanno testi diversi sulla stessa melodia
+                if ($o=='terza' && ($g=='EPI' || $g=='BAT' || $dopoEpi)) $r[]=array('EPI','terza','INNO');
+            }
+            elseif ($salmo && (string)$pos==='1') {
+                if ($g=='EPI' || $g=='BAT') {
+                    //antifona dalle Lodi (2a a Terza, 3a a Sesta, 5a a Nona); all'Epifania, a Terza, oppure Venite adoremus
+                    $n=array('terza'=>'p2','sesta'=>'p3','nona'=>'p5');
+                    $e=self::natChiave($d,array(array($g,'lodi',$n[$o])),$actual);
+                    if ($e && $g=='EPI' && $o=='terza' && isset($d['NA|EPI|terza|ANT|*'])) $e['alt']=array($d['NA|EPI|terza|ANT|*']);
+                    return $e;
+                }
+                if ($g=='NAT' || $g=='MDD' || preg_match('/^12\d\d$/',$g)) $r[]=array('NAT',$o,'ANT');
+            }
+            return self::natChiave($d,$r,$actual);
+        }
+        $vv=($voce=='MAG' || $voce=='ZAC')?$voce:($salmo?$p:$voce);
+        if ($vv=='') return null;
+        if ($sol) {
+            //dove il libro dice "tutto come ai Secondi Vespri" o "antifone delle Lodi"
+            $ves1=array('SAF'=>array('INNO'=>'SAF|ves2','p'=>'SAF|ves2'),
+                        'MDD'=>array('INNO'=>'MDD|ves2','p'=>'MDD|lodi','RES'=>'NAT|ves2'),
+                        'EPI'=>array('INNO'=>'EPI|ves2','p'=>'EPI|lodi','RES'=>'EPI|ves2'),
+                        'BAT'=>array('p'=>'BAT|lodi','RES'=>'BAT|ves2'),
+                        'DN2'=>array('INNO'=>'NAT|ves1','p'=>'','RES'=>'NAT|ves2'));
+            $ves2=array('MDD'=>array('p'=>'MDD|lodi'),'EPI'=>array('p'=>'EPI|lodi'),'BAT'=>array('p'=>'BAT|lodi'),
+                        'DN2'=>array('INNO'=>'NAT|ves1','p'=>'','RES'=>'NAT|ves2'));
+            $lodi=array('DN2'=>array('INNO'=>'NAT|lodi','p'=>'','RES'=>'NAT|lodi'));
+            $t=($o=='ves1')?$ves1:(($o=='ves2')?$ves2:$lodi);
+            $kv=$salmo?'p':$voce;
+            if (isset($t[$g][$kv])) {
+                if ($t[$g][$kv]=='') return null;
+                list($g2,$o2)=explode('|',$t[$g][$kv]);
+                $r[]=array($g2,$o2,$vv);
+            }
+            $r[]=array($g,$o,$vv);
+            //II Vespri del Battesimo: le prime quattro antifone dalle Lodi, la quinta propria
+            if ($g=='BAT' && $o=='ves2' && $salmo) $r=array(array('BAT','ves2',$vv),array('BAT','lodi',$vv));
+        }
+        elseif (preg_match('/^12\d\d$/',$g)) {
+            //ottava di Natale: tutto come nella solennità, eccetto le antifone al Benedictus e al Magnificat
+            //(26-28 dicembre: le Lodi sono nel Proprio dei Santi)
+            if ($o=='lodi' && $md<='1228') return null;
+            if ($voce=='MAG' || $voce=='ZAC') $r[]=array($md,$v,$voce);
+            elseif ($o=='lodi') { if ($voce=='RES') $r[]=array($md,'lodi','RES'); $r[]=array('NAT','lodi',$vv); }
+            elseif ($voce=='INNO') $r[]=array('NAT','ves1','INNO');
+            else $r[]=array('NAT','ves2',$vv);
+        }
+        else {
+            //ferie: antifone e salmi nel salterio; inno e responsorio di Natale o dell'Epifania
+            if ($salmo) return null;
+            if ($voce=='MAG' || $voce=='ZAC') $r[]=array($dopoEpi?$g:$md,$v,$voce);
+            elseif ($o=='lodi') $r[]=array($dopoEpi?'EPI':'NAT','lodi',$voce);
+            elseif ($voce=='INNO') $r[]=$dopoEpi?array('EPI','ves2','INNO'):array('NAT','ves1','INNO');
+            else $r[]=array($dopoEpi?'EPI':'NAT','ves2',$voce);
+        }
+        $e=self::natChiave($d,$r,$actual);
+        //De fructu ventris (oppure al 4° salmo dei Vespri) solo il 26, 28 e 30 dicembre
+        if ($e && isset($e['alt']) && $vv=='p4' && !in_array($md,array('1226','1228','1230'))) unset($e['alt']);
+        return $e;
+    }
+
+    protected static function natChiave($d,$r,$actual) {
+        $a=isset($actual['anno'])?$actual['anno']:'';
+        foreach ($r as $x) {
+            foreach (array("NA|$x[0]|$x[1]|$x[2]|$a","NA|$x[0]|$x[1]|$x[2]|*") as $k) if (isset($d[$k])) return $d[$k];
+        }
         return null;
     }
 
