@@ -35,7 +35,7 @@ $this->closure['load']=function() {
             array(
                 array('','*',"Dio è prode in guerra,"),
                 array('','2',"si chiama Signore."),
-                array('','*',"I carri del faraone e il suo esercito li ha gettati nel mare."),
+                array('','*',"I carri del faraone e il suo esercito li ha gettati nel mare,"),
                 array('','2',"e i suoi combattenti scelti furono sommersi nel mare Rosso.")
             ),
             array(
@@ -80,7 +80,7 @@ $this->closure['load']=function() {
                 array('','*',"Piombano sopra di loro la paura e il terrore;"),
                 array('','2',"per la potenza del tuo braccio restano immobili come pietra,"),
                 array('','*',"finché sia passato il tuo popolo, Signore,"),
-                array('','2',"finché sia passato questo tuo popolo che ti se acquistato.")
+                array('','2',"finché sia passato questo tuo popolo che ti sei acquistato.")
             ),
             array(
                 array('','*',"Lo fai entrare e lo pianti sul monte della tua promessa,"),

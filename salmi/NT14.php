@@ -19,7 +19,7 @@ $this->closure['load']=function() {
             ),
             array(
                 array('ris','',"Popoli tutti, lodate il Signore."),
-                array('','*',"Apparve agli angeli"),
+                array('','*',"Apparve agli angeli,"),
                 array('','2',"fu annunziato ai pagani.")
             ),
             array(

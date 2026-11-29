@@ -29,7 +29,7 @@ $this->closure['load']=function() {
                 array('','+',"ma spogliò se stesso,"),
                 array('','*',"assumendo la condizione di servo"),
                 array('','2',"e divenendo simile agli uomini;"),
-                array('','+',"apparso in forma umana umiliò se stesso"),
+                array('','+',"apparso in forma umana, umiliò se stesso"),
                 array('','*',"facendosi obbediente fino alla morte"),
                 array('','2',"e alla morte di croce.") 
             ),

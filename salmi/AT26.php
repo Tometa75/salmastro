@@ -37,7 +37,7 @@ $this->closure['load']=function() {
                 array('','2',"come una tenda di pastori."),
                 array('','+',"Come un tessitore hai arrotolato la mia vita,"),
                 array('','*',"mi recidi dall'ordito."),
-                array('','2',"in un giorno e una notte mi conduci alla fine ».")
+                array('','2',"In un giorno e una notte mi conduci alla fine ».")
             ),
             array(
                 array('','*',"Io ho gridato fino al mattino."),
@@ -57,8 +57,8 @@ $this->closure['load']=function() {
             ),
             array(
                 array('','*',"Il vivente, il vivente ti rende grazie"),
-                array('','2',"come io faccio quest'oggi"),
-                array('','*',"Il Padre farà conoscere ai figli"),
+                array('','2',"come io faccio quest'oggi."),
+                array('','*',"Il padre farà conoscere ai figli"),
                 array('','2',"la fedeltà del tuo amore.")
             ),
             array(

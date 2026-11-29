@@ -25,14 +25,14 @@ $this->closure['load']=function() {
                 array('','*',"oltraggiato non rispondeva con oltraggi,"),
                 array('','2',"e soffrendo non minacciava vendetta,"),
                 array('','*',"ma rimetteva la sua causa"),
-                array('','2',"a colui che giudica con giustizia")
+                array('','2',"a colui che giudica con giustizia.")
             ),
             array(
                 array('','*',"Egli portò i nostri peccati nel suo corpo"),
                 array('','2',"sul legno della croce,"),
                 array('','+',"perché, non vivendo più per il peccato,"),
                 array('','*',"vivessimo per la giustizia;"),
-                array('','2',"dalle sua piaghe siamo stati guariti.")
+                array('','2',"dalle sue piaghe siamo stati guariti.")
             )
         )
     );
