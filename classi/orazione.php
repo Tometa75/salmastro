@@ -114,7 +114,7 @@ class Orazione {
         ),
         "lodi_2_3"=>array(
             array(
-                array('','',"O Dio, creatore e Signore di tutte le cose, donaci di iniziare lietamente questo giorno e nel concluderlo nel generoso servizio tuo e dei nostri fratelli."),
+                array('','',"O Dio, creatore e Signore di tutte le cose, donaci di iniziare lietamente questo giorno e di concluderlo nel generoso servizio tuo e dei nostri fratelli."),
                 array('ending')
             )
         ),

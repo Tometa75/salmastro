@@ -58,7 +58,7 @@ class Invocazioni {
                     case 2:
                         $this->testo=array(
                             array(
-                                array('','',"Dio aiuta e protegge il popolo che ha scelto e lo chiama beatitudine del suo regno. Memori dei suoi benefici, diciamo:"),
+                                array('','',"Dio aiuta e protegge il popolo che ha scelto e lo chiama alla beatitudine del suo regno. Memori dei suoi benefici, diciamo:"),
                                 array('ris','I',"Noi confidiamo in te, Signore.")
                             ),
                             array(
