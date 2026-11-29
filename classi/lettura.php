@@ -45,7 +45,7 @@ class Lettura {
                         case 2:
                             $this->info=array(
                                 "titolo"=>"Col 1,2b-6",
-                                "testo"=>"Grazia a voi e pace da Dio, Padre nostro. Noi rendiamo grazie continuamente grazie a Dio, Padre del Signore nostro Gesù Cristo, nelle nostre preghiere per voi, per le notizie ricevute circa la vostra fede in Cristo Gesù, e la carità che avete verso tutti i santi, in vista della speranza che vi attende nei cieli. Di questa speranza voi avete già udito l'annunzio dalla parola di verità del vangelo che è giunto a voi, come pure in tutto il mondo fruttifica e si sviluppa; così anche fra voi dal giorno in cui avete ascoltato e conosciuto la grazia di Dio nella verità."
+                                "testo"=>"Grazia a voi e pace da Dio, Padre nostro. Noi rendiamo continuamente grazie a Dio, Padre del Signore nostro Gesù Cristo, nelle nostre preghiere per voi, per le notizie ricevute circa la vostra fede in Cristo Gesù, e la carità che avete verso tutti i santi, in vista della speranza che vi attende nei cieli. Di questa speranza voi avete già udito l'annunzio dalla parola di verità del vangelo che è giunto a voi, come pure in tutto il mondo fruttifica e si sviluppa; così anche fra voi dal giorno in cui avete ascoltato e conosciuto la grazia di Dio nella verità."
                             );
                         break;
                         case 3:
@@ -107,7 +107,7 @@ class Lettura {
                         case 2:
                             $this->info=array(
                                 "titolo"=>"Rm 5,1-2.5",
-                                "testo"=>"Giustificati per la fede, noi siamo in pace con Dio per mezzo del Signore nostro Gesù Cristo; per suo mezzo abbiamo anche ottenuto, mediante la fede, di accedere a questa grazia nella quale ci troviamo e ci vantiamo nella speranza della gloria di Dio. La speranza poi non delude, perché l'amore di Dio è stato rivelato nei nostri cuori per mezzo dello Spirito Santo che ci è stato dato."
+                                "testo"=>"Giustificati per la fede, noi siamo in pace con Dio per mezzo del Signore nostro Gesù Cristo; per suo mezzo abbiamo anche ottenuto, mediante la fede, di accedere a questa grazia nella quale ci troviamo e ci vantiamo nella speranza della gloria di Dio. La speranza poi non delude, perché l'amore di Dio è stato riversato nei nostri cuori per mezzo dello Spirito Santo che ci è stato dato."
                             );
                         break;
                         case 3:
@@ -157,7 +157,7 @@ class Lettura {
                         case 1:
                             $this->info=array(
                                 "titolo"=>"Gal 6,9-10",
-                                "testo"=>"Non stanchiamoci di fare il bene; se infatti non desistiamo, a duo tempo mieteremo. Poiché dunque ne abbiamo l'occasione, operiamo il bene verso tutti, soprattutto verso i fratelli nella fede."
+                                "testo"=>"Non stanchiamoci di fare il bene; se infatti non desistiamo, a suo tempo mieteremo. Poiché dunque ne abbiamo l'occasione, operiamo il bene verso tutti, soprattutto verso i fratelli nella fede."
                             );
                         break;
                         case 2:
@@ -175,7 +175,7 @@ class Lettura {
                         case 4:
                             $this->info=array(
                                 "titolo"=>"Ct 8,6b-7a",
-                                "testo"=>"Forte come la morte è l'amore, tenace come gli inferi è la gelosia: le sua vampe son vampe do fuoco, una fiamma del Signore! Le grandi acque non possono spegnere l'amore né i fiumi travolgerlo."
+                                "testo"=>"Forte come la morte è l'amore, tenace come gli inferi è la gelosia: le sue vampe son vampe di fuoco, una fiamma del Signore! Le grandi acque non possono spegnere l'amore né i fiumi travolgerlo."
                             );
                         break;
                     }
@@ -375,7 +375,7 @@ class Lettura {
                         case 1:
                             $this->info=array(
                                 "titolo"=>"Rm 13,11b-13a",
-                                "testo"=>"È ormai tempo di svegliarvi dal sonno, perché la nostra salvezza è più vicina ora di quando diventammo credenti. La notte è avanzata, il giorno è vicino. Gettiamo via perciò le opere delle tenebre r indossiamo le armi della luce. Comportiamoci onestamente, come in pieno giorno."
+                                "testo"=>"È ormai tempo di svegliarvi dal sonno, perché la nostra salvezza è più vicina ora di quando diventammo credenti. La notte è avanzata, il giorno è vicino. Gettiamo via perciò le opere delle tenebre e indossiamo le armi della luce. Comportiamoci onestamente, come in pieno giorno."
                             );
                         break;
                         case 2:
@@ -403,13 +403,13 @@ class Lettura {
                         case 1:
                             $this->info=array(
                                 "titolo"=>"Ger 17,7-8",
-                                "testo"=>"Benedetto l'uomo che confida nel Signore e il Signore è sua fiducia. Egli è come un albero piantato lungo l'acqua, verso la corrente stende le radici; non teme quando viene il caldo, le sua foglie rimangono verdi; nell'anno della siccità non intristisce, non smette di produrre i suoi frutti."
+                                "testo"=>"Benedetto l'uomo che confida nel Signore e il Signore è sua fiducia. Egli è come un albero piantato lungo l'acqua, verso la corrente stende le radici; non teme quando viene il caldo, le sue foglie rimangono verdi; nell'anno della siccità non intristisce, non smette di produrre i suoi frutti."
                             );
                         break;
                         case 2:
                             $this->info=array(
                                 "titolo"=>"1Cor 12,4-6",
-                                "testo"=>"Vi sono diversità di carismi, ma uno solo è lo Spirito; vi sono diversità di ministeri, ma uno solo è il Signore; vi sono diversità di operazioni, ma un solo è Dio, che opera tutto in tutti."
+                                "testo"=>"Vi sono diversità di carismi, ma uno solo è lo Spirito; vi sono diversità di ministeri, ma uno solo è il Signore; vi sono diversità di operazioni, ma uno solo è Dio, che opera tutto in tutti."
                             );
                         break;
                         case 3:
@@ -526,13 +526,13 @@ class Lettura {
                         case 1:
                             $this->info=array(
                                 "titolo"=>"Tb 4,15a.16a.18-19a",
-                                "testo"=>"Non fare a nessuno ciò che non piace a te. Dà il tuo pane a chi ha fame e fa parte dei tuoi vestiti agli ignudi. Chiedi il parere ad ogni persona che si saggia e non disprezzare nessun buon consiglio. In ogni circostanza benedici il Signore e domanda che ti sia guida nelle tue vie e che i tuoi sentieri e i tuoi desideri giungano a buon fine."
+                                "testo"=>"Non fare a nessuno ciò che non piace a te. Dà il tuo pane a chi ha fame e fa parte dei tuoi vestiti agli ignudi. Chiedi il parere ad ogni persona che sia saggia e non disprezzare nessun buon consiglio. In ogni circostanza benedici il Signore e domanda che ti sia guida nelle tue vie e che i tuoi sentieri e i tuoi desideri giungano a buon fine."
                             );
                         break;
                         case 2:
                             $this->info=array(
                                 "titolo"=>"Rm 8,35-37",
-                                "testo"=>"Chi ci separerà dall'amore di Cristo? forse la tribolazione, l'angoscia, la persecuzione, la fame, la nudità, il pericolo, la spada? Ma in tutte queste cose noi siamo più che vincitori per virtù di colui che ci ha amati."
+                                "testo"=>"Chi ci separerà dall'amore di Cristo? Forse la tribolazione, l'angoscia, la persecuzione, la fame, la nudità, il pericolo, la spada? Ma in tutte queste cose noi siamo più che vincitori per virtù di colui che ci ha amati."
                             );
                         break;
                         case 3:
@@ -767,7 +767,7 @@ class Lettura {
                         case 2:
                             $this->info=array(
                                 "titolo"=>"Gal 5,22.25",
-                                "testo"=>"Il frutto dello Spirito è amore, gioia, pace, pazienza, benevolenza, bontà fedeltà, mitezza, dominio di sé. Se pertanto viviamo dello Spirito, camminiamo anche secondo lo Spirito."
+                                "testo"=>"Il frutto dello Spirito è amore, gioia, pace, pazienza, benevolenza, bontà, fedeltà, mitezza, dominio di sé. Se pertanto viviamo dello Spirito, camminiamo anche secondo lo Spirito."
                             );
                         break;
                         case 3:
@@ -896,7 +896,7 @@ class Lettura {
                         case 3:
                             $this->info=array(
                                 "titolo"=>"Rm 3,21-22a",
-                                "testo"=>"Ora, indipendentemente dalla legge, si è manifestata la giustizia di Dio, testimoniata dalla legge e dai profeti; giustizia di Dio per mezzo della fede i Gesù Cristo, per tutti quelli che credono in lui."
+                                "testo"=>"Ora, indipendentemente dalla legge, si è manifestata la giustizia di Dio, testimoniata dalla legge e dai profeti; giustizia di Dio per mezzo della fede in Gesù Cristo, per tutti quelli che credono in lui."
                             );
                         break;
                         case 4:
@@ -930,7 +930,7 @@ class Lettura {
                         case 4:
                             $this->info=array(
                                 "titolo"=>"1Gv 4,9-11",
-                                "testo"=>"In questo si è manifestato l'amore di Dio per noi: Dio ha mandato il suo Figlio unigenito nel mondo, perché noi avessimo la vita per lui. In questo sta l'amore: non siamo stati noi ad amare Dio, ma è li che ha amato noi e ha mandato il suo Figlio come vittima di espiazione per i nostri peccati. Carissimi, se Dio ci ha amato, anche noi dobbiamo amarci gli uni gli altri."
+                                "testo"=>"In questo si è manifestato l'amore di Dio per noi: Dio ha mandato il suo Figlio unigenito nel mondo, perché noi avessimo la vita per lui. In questo sta l'amore: non siamo stati noi ad amare Dio, ma è lui che ha amato noi e ha mandato il suo Figlio come vittima di espiazione per i nostri peccati. Carissimi, se Dio ci ha amato, anche noi dobbiamo amarci gli uni gli altri."
                             );
                         break;
                     }
@@ -1041,7 +1041,7 @@ class Lettura {
                         case 2:
                             $this->info=array(
                                 "titolo"=>"1Re 2,2b-3",
-                                "testo"=>"Tu sii forte e mostrati uomo. Osserva le legge del Signore tuo Dio, procedendo nelle sue vie ed eseguendo i suoi statuti, i suoi comandi, i suoi decreti e le sue prescrizioni, perché tu riesca in ogni tua impresa e in ogni tuo progetto."
+                                "testo"=>"Tu sii forte e mostrati uomo. Osserva la legge del Signore tuo Dio, procedendo nelle sue vie ed eseguendo i suoi statuti, i suoi comandi, i suoi decreti e le sue prescrizioni, perché tu riesca in ogni tua impresa e in ogni tuo progetto."
                             );
                         break;
                         case 3:
@@ -1053,7 +1053,7 @@ class Lettura {
                         case 4:
                             $this->info=array(
                                 "titolo"=>"Rm 15,5-7",
-                                "testo"=>"Il Dio della perseveranza e della consolazione vi concede di avere gli uni verso gli altri gli stessi sentimenti ad esempio di Cristo Gesù, perché con un solo animo e una voce sola rendiate gloria a Dio, Padre del Signore nostro Gesù Cristo. Accoglietevi perciò gli uni gli altri come Cristo accolse voi, per la gloria di Dio."
+                                "testo"=>"Il Dio della perseveranza e della consolazione vi conceda di avere gli uni verso gli altri gli stessi sentimenti ad esempio di Cristo Gesù, perché con un solo animo e una voce sola rendiate gloria a Dio, Padre del Signore nostro Gesù Cristo. Accoglietevi perciò gli uni gli altri come Cristo accolse voi, per la gloria di Dio."
                             );
                         break;
                     }
@@ -1288,7 +1288,7 @@ class Lettura {
                     if($this->actual['ora']=='lodi') {
                         $this->info=array(
                             "titolo"=>"Ger 30,18.21.22",
-                            "testo"=>"Così dice il Signore: Il loro capo sarà uno di essi e da essi uscirà il loro comandante; io lo farò avvicinare ed egli si accosterà a me. Voi sarete il mio popolo e io sarò il vostro Dio."
+                            "testo"=>"Così dice il Signore: Il loro capo sarà uno di essi e da essi uscirà il loro comandante; io lo farò avvicinare ed egli si accosterà a me. Voi sarete il mio popolo e io il vostro Dio."
                         );
                     }
                     elseif($this->actual['ora']=='terza') {
@@ -1385,7 +1385,7 @@ class Lettura {
                 if($this->actual['ora']=='lodi') {
                     $this->info=array(
                         "titolo"=>"Rm 13,11-12",
-                        "testo"=>"È ormai tempo di svegliarvi dal sonno, perché la nostra salvezza è più vicina ora di quando diventammo credenti. La notte è avanzata, il giorno è vicino. Gettiamo via perciò le opere delle tenebre r indossiamo le armi della luce."
+                        "testo"=>"È ormai tempo di svegliarvi dal sonno, perché la nostra salvezza è più vicina ora di quando diventammo credenti. La notte è avanzata, il giorno è vicino. Gettiamo via perciò le opere delle tenebre e indossiamo le armi della luce."
                     );
                 }
                 elseif($this->actual['ora']=='terza') {
@@ -1453,7 +1453,7 @@ class Lettura {
                 if($this->actual['ora']=='lodi') {
                     $this->info=array(
                         "titolo"=>"Gen 49,10",
-                        "testo"=>"Non sarà tolto lo scettro da Giuda né il bastone del comando tra i suoi piedi, finché verrà colui a cui esso appartiene e a cui è dovuta l'obbedienza dei popoli."
+                        "testo"=>"Non sarà tolto lo scettro da Giuda né il bastone del comando tra i suoi piedi, finché verrà colui al quale esso appartiene e a cui è dovuta l'obbedienza dei popoli."
                     );
                 }
                 elseif($this->actual['ora']=='terza') {
@@ -1465,7 +1465,7 @@ class Lettura {
                 elseif($this->actual['ora']=='sesta') {
                     $this->info=array(
                         "titolo"=>"Ger 23,6",
-                        "testo"=>"Nei suoi giorni Giuda sarà salvato e Israele sarà sicuro nella sua dimora; questo sarà il nome con cui lo chiameranno; Signore-nostra-giustizia."
+                        "testo"=>"Nei suoi giorni Giuda sarà salvato e Israele starà sicuro nella sua dimora; questo sarà il nome con cui lo chiameranno: Signore-nostra-giustizia."
                     );
                 }
                 elseif($this->actual['ora']=='nona') {
@@ -1650,7 +1650,7 @@ class Lettura {
                 elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                     $this->info=array(
                         "titolo"=>"1Gv 1,1-3",
-                        "testo"=>"Vi annunziamo ciò che era fin dal principio, ciò che noi abbiamo udito, ciò che noi abbiamo veduto con i nostri occhi, ciò che noi abbiamo contemplato e ciò che le nostre mani hanno toccato, ossi il Verbo della vita. Poiché la vita si è fatta visibile, noi l'abbiamo veduta e di ciò rendiamo testimonianza e vi annunziamo la vita eterna, che era presso il Padre e si è resa visibile a noi. Quello che abbiamo veduto e udito, noi lo annunziamo anche a voi, perché anche vi siate in comunione con noi. La nostra comunione è col Padre e col Figlio suo Gesù Cristo."
+                        "testo"=>"Vi annunziamo ciò che era fin dal principio, ciò che noi abbiamo udito, ciò che noi abbiamo veduto con i nostri occhi, ciò che noi abbiamo contemplato e ciò che le nostre mani hanno toccato, ossia il Verbo della vita. Poiché la vita si è fatta visibile, noi l'abbiamo veduta e di ciò rendiamo testimonianza e vi annunziamo la vita eterna, che era presso il Padre e si è resa visibile a noi. Quello che abbiamo veduto e udito, noi lo annunziamo anche a voi, perché anche voi siate in comunione con noi. La nostra comunione è col Padre e col Figlio suo Gesù Cristo."
                     );
                 }
             }
@@ -1666,7 +1666,7 @@ class Lettura {
                 if($this->actual['ora']=='lodi') {
                     $this->info=array(
                         "titolo"=>"Dt 5,16",
-                        "testo"=>"Onora tuo padre e tua madre, come il Signore Dio tuo ti ha comandato, perché la tua vita sia lunga e tu sii felice nel paese che il Signore tuo Dio ti da."
+                        "testo"=>"Onora tuo padre e tua madre, come il Signore Dio tuo ti ha comandato, perché la tua vita sia lunga e tu sii felice nel paese che il Signore tuo Dio ti dà."
                     );
                 }
                 elseif($this->actual['ora']=='terza') {
@@ -1730,7 +1730,7 @@ class Lettura {
                 elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                     $this->info=array(
                         "titolo"=>"1Gv 1,1-3",
-                        "testo"=>"Vi annunziamo ciò che era fin dal principio, ciò che noi abbiamo udito, ciò che noi abbiamo veduto con i nostri occhi, ciò che noi abbiamo contemplato e ciò che le nostre mani hanno toccato, ossi il Verbo della vita. Poiché la vita si è fatta visibile, noi l'abbiamo veduta e di ciò rendiamo testimonianza e vi annunziamo la vita eterna, che era presso il Padre e si è resa visibile a noi. Quello che abbiamo veduto e udito, noi lo annunziamo anche a voi, perché anche vi siate in comunione con noi. La nostra comunione è col Padre e col Figlio suo Gesù Cristo."
+                        "testo"=>"Vi annunziamo ciò che era fin dal principio, ciò che noi abbiamo udito, ciò che noi abbiamo veduto con i nostri occhi, ciò che noi abbiamo contemplato e ciò che le nostre mani hanno toccato, ossia il Verbo della vita. Poiché la vita si è fatta visibile, noi l'abbiamo veduta e di ciò rendiamo testimonianza e vi annunziamo la vita eterna, che era presso il Padre e si è resa visibile a noi. Quello che abbiamo veduto e udito, noi lo annunziamo anche a voi, perché anche voi siate in comunione con noi. La nostra comunione è col Padre e col Figlio suo Gesù Cristo."
                     );
                 }
             }
@@ -1866,7 +1866,7 @@ class Lettura {
                 elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                     $this->info=array(
                         "titolo"=>"1Gv 1,1-3",
-                        "testo"=>"Vi annunziamo ciò che era fin dal principio, ciò che noi abbiamo udito, ciò che noi abbiamo veduto con i nostri occhi, ciò che noi abbiamo contemplato e ciò che le nostre mani hanno toccato, ossi il Verbo della vita. Poiché la vita si è fatta visibile, noi l'abbiamo veduta e di ciò rendiamo testimonianza e vi annunziamo la vita eterna, che era presso il Padre e si è resa visibile a noi. Quello che abbiamo veduto e udito, noi lo annunziamo anche a voi, perché anche vi siate in comunione con noi. La nostra comunione è col Padre e col Figlio suo Gesù Cristo."
+                        "testo"=>"Vi annunziamo ciò che era fin dal principio, ciò che noi abbiamo udito, ciò che noi abbiamo veduto con i nostri occhi, ciò che noi abbiamo contemplato e ciò che le nostre mani hanno toccato, ossia il Verbo della vita. Poiché la vita si è fatta visibile, noi l'abbiamo veduta e di ciò rendiamo testimonianza e vi annunziamo la vita eterna, che era presso il Padre e si è resa visibile a noi. Quello che abbiamo veduto e udito, noi lo annunziamo anche a voi, perché anche voi siate in comunione con noi. La nostra comunione è col Padre e col Figlio suo Gesù Cristo."
                     );
                 }
             }
@@ -1888,7 +1888,7 @@ class Lettura {
                 elseif($this->actual['ora']=='sesta') {
                     $this->info=array(
                         "titolo"=>"Is 12,5-6",
-                        "testo"=>"Cantate inni al Signore, perché ha fatto opere grandi, ciò sia noto in tutta la terra. Gridate giulivi ed esultate, abitanti di Sion, perché grande è in mezzo a voi è il Santo di Israele."
+                        "testo"=>"Cantate inni al Signore, perché ha fatto opere grandi, ciò sia noto in tutta la terra. Gridate giulivi ed esultate, abitanti di Sion, perché grande in mezzo a voi è il Santo di Israele."
                     );
                 }
                 elseif($this->actual['ora']=='nona') {
@@ -1957,7 +1957,7 @@ class Lettura {
                 elseif($this->actual['ora']=='terza') {
                     $this->info=array(
                         "titolo"=>"Sof 3,14.15b",
-                        "testo"=>"Gioisci figlia di Sion, esulta, Israele, e rallegrati con tutto il cuore, figlia di Gerusalemme! Re d'Israele è il Signore in mezzo a te."
+                        "testo"=>"Gioisci, figlia di Sion, esulta, Israele, e rallegrati con tutto il cuore, figlia di Gerusalemme! Re d'Israele è il Signore in mezzo a te."
                     );
                 }
                 elseif($this->actual['ora']=='sesta') {
@@ -2059,7 +2059,7 @@ class Lettura {
                 elseif($this->actual['ora']=='terza') {
                     $this->info=array(
                         "titolo"=>"Ger 31,7-8a",
-                        "testo"=>"Così dice il Signore: Innalzate canti di gioia per Giacobbe, esultate per la prima delle nazioni, fate udire la vostra lode e dite: Il Signore ha salvato il suo popolo, un resto di Israele. Eccoli riconduco dal paese del settentrione e li raduno dall'estremità della terra."
+                        "testo"=>"Così dice il Signore: Innalzate canti di gioia per Giacobbe, esultate per la prima delle nazioni, fate udire la vostra lode e dite: Il Signore ha salvato il suo popolo, un resto di Israele. Ecco li riconduco dal paese del settentrione e li raduno dall'estremità della terra."
                     );
                 }
                 elseif($this->actual['ora']=='sesta') {
@@ -2099,7 +2099,7 @@ class Lettura {
                 elseif($this->actual['ora']=='sesta') {
                     $this->info=array(
                         "titolo"=>"Ez 34,11-12",
-                        "testo"=>"Così dice il Signore: Ecco, io steso cercherò le mie pecore e ne avrò cura. Come un pastore passa in rassegna il suo gregge quando si trova in mezzo alle sua pecore che erano state disperse, così io passerò in rassegna le mie pecore e le radunerò da tutti i luoghi dove erano disperse nei giorni nuvolosi e di caligine."
+                        "testo"=>"Così dice il Signore: Ecco, io stesso cercherò le mie pecore e ne avrò cura. Come un pastore passa in rassegna il suo gregge quando si trova in mezzo alle sue pecore che erano state disperse, così io passerò in rassegna le mie pecore e le radunerò da tutti i luoghi dove erano disperse nei giorni nuvolosi e di caligine."
                     );
                 }
                 elseif($this->actual['ora']=='nona') {
@@ -2127,7 +2127,7 @@ class Lettura {
                 elseif($this->actual['ora']=='lodi') {
                     $this->info=array(
                         "titolo"=>"Is 52,7-10",
-                        "testo"=>"Come sono belli sui monti i piedi del messaggero di lieti annunzi che annunzia la pace, messaggero di bene che annunzia la salvezza e che dice a Sion: « Regna il tuo Dio ». Senti? le tue sentinelle alzano la voce, insieme gridano di gioia, poiché vedono con gli occhi il ritorno del Signore in Sion. Prorompete insieme in canti di gioia, rovine di Gerusalemme, perché il Signore ha consolato il suo popolo, ha riscattato Gerusalemme. Il Signore ha snudato il suo santo braccio davanti a tutti i popoli; tutti i confini della terra vedranno la salvezza del nostro Dio."
+                        "testo"=>"Come sono belli sui monti i piedi del messaggero di lieti annunzi che annunzia la pace, messaggero di bene che annunzia la salvezza e che dice a Sion: « Regna il tuo Dio ». Senti? Le tue sentinelle alzano la voce, insieme gridano di gioia, poiché vedono con gli occhi il ritorno del Signore in Sion. Prorompete insieme in canti di gioia, rovine di Gerusalemme, perché il Signore ha consolato il suo popolo, ha riscattato Gerusalemme. Il Signore ha snudato il suo santo braccio davanti a tutti i popoli; tutti i confini della terra vedranno la salvezza del nostro Dio."
                     );
                 }
                 elseif($this->actual['ora']=='terza') {
@@ -2173,7 +2173,7 @@ class Lettura {
                 elseif($this->actual['ora']=='sesta') {
                     $this->info=array(
                         "titolo"=>"Is 12,5-6",
-                        "testo"=>"Cantate inni al Signore, perché ha fatto opere grandi, ciò sia noto in tutta la terra. Gridate giulivi ed esultate, abitanti di Sion, perché grande è in mezzo a voi è il Santo di Israele."
+                        "testo"=>"Cantate inni al Signore, perché ha fatto opere grandi, ciò sia noto in tutta la terra. Gridate giulivi ed esultate, abitanti di Sion, perché grande in mezzo a voi è il Santo di Israele."
                     );
                 }
                 elseif($this->actual['ora']=='nona') {
@@ -2207,7 +2207,7 @@ class Lettura {
                 elseif($this->actual['ora']=='sesta') {
                     $this->info=array(
                         "titolo"=>"Ez 34,11-12",
-                        "testo"=>"Così dice il Signore: Ecco, io steso cercherò le mie pecore e ne avrò cura. Come un pastore passa in rassegna il suo gregge quando si trova in mezzo alle sua pecore che erano state disperse, così io passerò in rassegna le mie pecore e le radunerò da tutti i luoghi dove erano disperse nei giorni nuvolosi e di caligine."
+                        "testo"=>"Così dice il Signore: Ecco, io stesso cercherò le mie pecore e ne avrò cura. Come un pastore passa in rassegna il suo gregge quando si trova in mezzo alle sue pecore che erano state disperse, così io passerò in rassegna le mie pecore e le radunerò da tutti i luoghi dove erano disperse nei giorni nuvolosi e di caligine."
                     );
                 }
                 elseif($this->actual['ora']=='nona') {
@@ -2254,7 +2254,7 @@ class Lettura {
                     elseif($this->actual['ora']=='nona') {
                         $this->info=array(
                             "titolo"=>"Dt 4,29.30b-31",
-                            "testo"=>"Cercherai il Signore tuo Dio e lo troverai, se lo cercherai con tutto il cuore e con tutta l'anima. Tornerai l Signore tuo Dio ed ascolterai la sua voce, poiché il Signore Dio tuo è un Dio misericordioso; non ti abbandonerà e non ti distruggerà, non dimenticherà l'alleanza che ha giurata ai tuoi padri."
+                            "testo"=>"Cercherai il Signore tuo Dio e lo troverai, se lo cercherai con tutto il cuore e con tutta l'anima. Tornerai al Signore tuo Dio ed ascolterai la sua voce, poiché il Signore Dio tuo è un Dio misericordioso; non ti abbandonerà e non ti distruggerà, non dimenticherà l'alleanza che ha giurata ai tuoi padri."
                         );
                     }
                     elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
@@ -2304,13 +2304,13 @@ class Lettura {
                     if($this->actual['ora']=='lodi') {
                         $this->info=array(
                             "titolo"=>"Gl 2,12-13",
-                            "testo"=>"Ritornate a me con tutto il cuore, con digiuni, con pianti e lamenti. Laceratevi il cuore e non le vesti, ritornate al Signore vostro Dio, perché egli è misericordioso e benigno, tardo all'ira e ricco di benevolenza e si impietosisce riguardo la sventura."
+                            "testo"=>"Ritornate a me con tutto il cuore, con digiuni, con pianti e lamenti. Laceratevi il cuore e non le vesti, ritornate al Signore vostro Dio, perché egli è misericordioso e benigno, tardo all'ira e ricco di benevolenza e si impietosisce riguardo alla sventura."
                         );
                     }
                     elseif($this->actual['ora']=='terza') {
                         $this->info=array(
                             "titolo"=>"Gl 2,17",
-                            "testo"=>"Tra il vestibolo e l'altare piangano i sacerdoti, ministri del Signore, e dicano:« Perdona, Signore, al tuo popolo e non esporre la tua eredità al vituperio e alla derisione delle genti »."
+                            "testo"=>"Tra il vestibolo e l'altare piangano i sacerdoti, ministri del Signore, e dicano: « Perdona, Signore, al tuo popolo e non esporre la tua eredità al vituperio e alla derisione delle genti »."
                         );
                     }
                     elseif($this->actual['ora']=='sesta') {
@@ -2372,7 +2372,7 @@ class Lettura {
                     if($this->actual['ora']=='lodi') {
                         $this->info=array(
                             "titolo"=>"1Re 8,51-53a",
-                            "testo"=>"Siamo il tuo popolo e la tua eredità, Signore. Ci hai fatto uscire dall'Egitto, da una fornace per fondere il ferro. Siano attenti i tuoi occhi alla preghiera del tuo servo e del tuo popolo Israele e ascoltali in quanto ti chiedono, perché tu li ha separati da tutti i popoli del paese come tua proprietà."
+                            "testo"=>"Siamo il tuo popolo e la tua eredità, Signore. Ci hai fatto uscire dall'Egitto, da una fornace per fondere il ferro. Siano attenti i tuoi occhi alla preghiera del tuo servo e del tuo popolo Israele e ascoltali in quanto ti chiedono, perché tu li hai separati da tutti i popoli del paese come tua proprietà."
                         );
                     }
                     elseif($this->actual['ora']=='terza') {
@@ -2384,7 +2384,7 @@ class Lettura {
                     elseif($this->actual['ora']=='sesta') {
                         $this->info=array(
                             "titolo"=>"Dt 30,2-3",
-                            "testo"=>"Se ti convertirai al Signore tuo Dio e obbedirai alla sua voce, tu e i tuoi figli, con tutto il cuore e con tutta l'anima, secondo quanto oggi ti comando, allora il Signore tuo farà tornare i tuoi deportati, avrà pietà di te e ti raccoglierà di nuovo da tutti i popoli, in mezzo ai quali il Signore tuo Dio ti aveva disperso."
+                            "testo"=>"Se ti convertirai al Signore tuo Dio e obbedirai alla sua voce, tu e i tuoi figli, con tutto il cuore e con tutta l'anima, secondo quanto oggi ti comando, allora il Signore tuo Dio farà tornare i tuoi deportati, avrà pietà di te e ti raccoglierà di nuovo da tutti i popoli, in mezzo ai quali il Signore tuo Dio ti aveva disperso."
                         );
                     }
                     elseif($this->actual['ora']=='nona') {
@@ -2452,7 +2452,7 @@ class Lettura {
                     elseif($this->actual['ora']=='sesta') {
                         $this->info=array(
                             "titolo"=>"Is 44,21-22",
-                            "testo"=>"Ricorda che tu sei mio servo. Io ti ho formato, mio servo sei tu; Israele, Non sarai dimenticato da me. Ho dissipato come nube le tue iniquità e i tuoi peccati come una nuvola. Ritorna a me, poiché io ti ho redento."
+                            "testo"=>"Ricorda che tu sei mio servo. Io ti ho formato, mio servo sei tu; Israele, non sarai dimenticato da me. Ho dissipato come nube le tue iniquità e i tuoi peccati come una nuvola. Ritorna a me, poiché io ti ho redento."
                         );
                     }
                     elseif($this->actual['ora']=='nona') {
@@ -2471,7 +2471,7 @@ class Lettura {
                     if($this->actual['ora']=='ves1') {
                         $this->info=array(
                             "titolo"=>"1Pt 1,18-21",
-                            "testo"=>"Voi sapete che non a prezzo di cose corruttibili, come l'argento e l'oro, foste liberati dalla vostra vuota condotta ereditata dai vostri padri, ma con il sangue prezioso di Cristo, com e di agnello senza difetti e senza macchia. Egli fu predestinato già prima della fondazione del mondo, ma si è manifestato negli ultimi tempi per voi. E voi per opera sua credete in Dio, che l'ha risuscitato dai morti e gli ha dato gloria e così la vostra fede e la vostra speranza sono fisse in Dio."
+                            "testo"=>"Voi sapete che non a prezzo di cose corruttibili, come l'argento e l'oro, foste liberati dalla vostra vuota condotta ereditata dai vostri padri, ma con il sangue prezioso di Cristo, come di agnello senza difetti e senza macchia. Egli fu predestinato già prima della fondazione del mondo, ma si è manifestato negli ultimi tempi per voi. E voi per opera sua credete in Dio, che l'ha risuscitato dai morti e gli ha dato gloria e così la vostra fede e la vostra speranza sono fisse in Dio."
                         );
                     }
                     if($this->actual['ora']=='lodi') {
@@ -2511,7 +2511,7 @@ class Lettura {
                     if($this->actual['ora']=='lodi') {
                         $this->info=array(
                             "titolo"=>"Ger 11,19",
-                            "testo"=>"Ero come un agnello mansueto che viene portato al macello, non sapevo che essi tramavano contro di me, dicendo:« Abbattiamo l'albero nel suo rigoglio, strappiamolo dalla terra dei viventi; il suo nome non sia più ricordato »."
+                            "testo"=>"Ero come un agnello mansueto che viene portato al macello, non sapevo che essi tramavano contro di me, dicendo: « Abbattiamo l'albero nel suo rigoglio, strappiamolo dalla terra dei viventi; il suo nome non sia più ricordato »."
                         );
                     }
                     elseif($this->actual['ora']=='terza') {
@@ -2597,13 +2597,13 @@ class Lettura {
                     elseif($this->actual['ora']=='nona') {
                         $this->info=array(
                             "titolo"=>"Eb 9,28",
-                            "testo"=>"Cristo, dopo essersi offerto una volta per tutte allo scopo di togliere i peccati di molti, apparirà una seconda volta, senza alcuna relazione col peccato, a color che l'aspettano per la loro salvezza."
+                            "testo"=>"Cristo, dopo essersi offerto una volta per tutte allo scopo di togliere i peccati di molti, apparirà una seconda volta, senza alcuna relazione col peccato, a coloro che l'aspettano per la loro salvezza."
                         );
                     }
                     elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                         $this->info=array(
                             "titolo"=>"Ef 4,32;5,2",
-                            "testo"=>"Siate benevoli gli uni verso gli altri, misericordiosi, perdonandovi a vicenda come Dio ha perdonato a voi in Cristo. Fatevi dunque imitatori di Dio, quali figli carissimi, e camminate nella carità, nel modo che anche Cristo vi ha amato e ha dato se stesso per noi, offrendosi a Dio in sacrificio di soave dolore."
+                            "testo"=>"Siate benevoli gli uni verso gli altri, misericordiosi, perdonandovi a vicenda come Dio ha perdonato a voi in Cristo. Fatevi dunque imitatori di Dio, quali figli carissimi, e camminate nella carità, nel modo che anche Cristo vi ha amato e ha dato se stesso per noi, offrendosi a Dio in sacrificio di soave odore."
                         );
                     }
                 }
@@ -2681,7 +2681,7 @@ class Lettura {
                     if($this->actual['ora']=='lodi') {
                         $this->info=array(
                             "titolo"=>"Is 65,1b-3a",
-                            "testo"=>"Dissi:« Eccomi, eccomi » a gente che non invocava il mio nome. Ho teso la mano ogni giorno a un popolo ribelle; essi andavano per una strada non buona, seguendo i loro capricci, un popolo che mi provocava sempre, con sfacciataggine."
+                            "testo"=>"Dissi: « Eccomi, eccomi » a gente che non invocava il mio nome. Ho teso la mano ogni giorno a un popolo ribelle; essi andavano per una strada non buona, seguendo i loro capricci, un popolo che mi provocava sempre, con sfacciataggine."
                         );
                     }
                     elseif($this->actual['ora']=='terza') {
@@ -2710,7 +2710,7 @@ class Lettura {
                 if($this->actual['ora']=='lodi') {
                     $this->info=array(
                         "titolo"=>"Zc 9,9",
-                        "testo"=>"Esulta grandemente figlia di Sion, giubila, figlia di Gerusalemme! Ecco, a te viene il tuo re. Egli è giusto e vittorioso, umile, cavalca un asino, un puledro figlio d'asina."
+                        "testo"=>"Esulta grandemente, figlia di Sion, giubila, figlia di Gerusalemme! Ecco, a te viene il tuo re. Egli è giusto e vittorioso, umile, cavalca un asino, un puledro figlio d'asina."
                     );
                 }
             }
@@ -2741,7 +2741,7 @@ class Lettura {
                 if($this->actual['ora']=='ves1') {
                     $this->info=array(
                         "titolo"=>"1Pt 2,9-10",
-                        "testo"=>"Voi siete la stirpe eletta, il sacerdozio regale, la nazione santa, il popolo che Dio si è acquistato perché proclami le opere meravigliose di lui che vi ha chiamato dalle tenebre alla sua ammirabile luce; voi ch un tempo eravate non-popolo, ora invece siete il popolo di Dio; voi, un tempo esclusi dalla misericordia, ora invece avete ottenuto misericordia."
+                        "testo"=>"Voi siete la stirpe eletta, il sacerdozio regale, la nazione santa, il popolo che Dio si è acquistato perché proclami le opere meravigliose di lui che vi ha chiamato dalle tenebre alla sua ammirabile luce; voi che un tempo eravate non-popolo, ora invece siete il popolo di Dio; voi, un tempo esclusi dalla misericordia, ora invece avete ottenuto misericordia."
                     );
                 }
                 if($this->actual['ora']=='lodi') {
@@ -2849,7 +2849,7 @@ class Lettura {
                 if($this->actual['ora']=='lodi') {
                     $this->info=array(
                         "titolo"=>"Rm 6,8-11",
-                        "testo"=>"Se siamo morti co Cristo, crediamo che anche vivremo con lui, sapendo che Cristo risuscitato dai morti non muore più; la morte non ha più potere su di lui. Per quanto riguarda la sua morte, egli morì al peccato una volta per tutte; ora invece per il fatto che egli vive, vive per Dio. Così anche voi consideratevi morti al peccato, ma viventi per Dio, in Cristo Gesù."
+                        "testo"=>"Se siamo morti con Cristo, crediamo che anche vivremo con lui, sapendo che Cristo risuscitato dai morti non muore più; la morte non ha più potere su di lui. Per quanto riguarda la sua morte, egli morì al peccato una volta per tutte; ora invece per il fatto che egli vive, vive per Dio. Così anche voi consideratevi morti al peccato, ma viventi per Dio, in Cristo Gesù."
                     );
                 }
                 elseif($this->actual['ora']=='terza') {
@@ -2873,7 +2873,7 @@ class Lettura {
                 elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                     $this->info=array(
                         "titolo"=>"Eb 7,24-27",
-                        "testo"=>"Gesù, poiché resta per sempre, possiede un sacerdozio che non tramonta. Perciò può salvate perfettamente quelli che per mezzo di lui si accostano a Dio, essendo egli sempre vivo per intercedere a loro favore. Tale era infatti il sommo sacerdote che ci occorreva: santo, innocente, senza macchia, separato dai peccatori ed elevato sopra i cieli; egli non ha bisogno ogni giorno, come gli altri sommi sacerdoti, di offrite sacrifici prima per i propri peccati e poi per quelli del popolo, poiché egli ha fatto questo una volta per tutte, offrendo se stesso."
+                        "testo"=>"Gesù, poiché resta per sempre, possiede un sacerdozio che non tramonta. Perciò può salvare perfettamente quelli che per mezzo di lui si accostano a Dio, essendo egli sempre vivo per intercedere a loro favore. Tale era infatti il sommo sacerdote che ci occorreva: santo, innocente, senza macchia, separato dai peccatori ed elevato sopra i cieli; egli non ha bisogno ogni giorno, come gli altri sommi sacerdoti, di offrire sacrifici prima per i propri peccati e poi per quelli del popolo, poiché egli ha fatto questo una volta per tutte, offrendo se stesso."
                     );
                 }
             }
@@ -2969,7 +2969,7 @@ class Lettura {
                 elseif($this->actual['ora']=='nona') {
                     $this->info=array(
                         "titolo"=>"2Cor 5,14-15",
-                        "testo"=>"L'Amore del Cristo ci sospinge, al pensiero che uno è morto per tutti e quindi tutti sono morti. Ed egli è morto per tutti, perché quelli che vivono non vivano più per se stessi, ma per colui che è morto e risuscitato per loro."
+                        "testo"=>"L'amore del Cristo ci sospinge, al pensiero che uno è morto per tutti e quindi tutti sono morti. Ed egli è morto per tutti, perché quelli che vivono non vivano più per se stessi, ma per colui che è morto e risuscitato per loro."
                     );
                 }
             }
@@ -3139,7 +3139,7 @@ class Lettura {
                 elseif($this->actual['ora']=='lodi') {
                     $this->info=array(
                         "titolo"=>"1Cor 12,4-6",
-                        "testo"=>"Vi sono diversità do carismi, ma uno solo è lo Spirito; vi sono diversità di ministeri, ma uno solo è il Signore; vi sono diversità di operazioni, ma uno solo è Dio, che opera tutto in tutti."
+                        "testo"=>"Vi sono diversità di carismi, ma uno solo è lo Spirito; vi sono diversità di ministeri, ma uno solo è il Signore; vi sono diversità di operazioni, ma uno solo è Dio, che opera tutto in tutti."
                     );
                 }
                 elseif($this->actual['ora']=='terza') {
@@ -3203,7 +3203,7 @@ class Lettura {
                 elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                     $this->info=array(
                         "titolo"=>"1Cor 11,23-25",
-                        "testo"=>"Io, fratelli, ho ricevuto dal Signore quello che a mia volta vi ho trasmesso: il Signore Gesù, nella notte in cui veniva tradito, prese del pane e, dopo aver reso grazie, lo spezzò e disse:« Questo è il mio corpo, che è per voi; fate questo in memoria di me ». Allo stesso modo, dopo aver cenato, prese anche il calice dicendo:« Questo calice è la Nuova Alleanza nel mio sangue; fate questo, ogni volta che ne bevete, in memoria di me »."
+                        "testo"=>"Io, fratelli, ho ricevuto dal Signore quello che a mia volta vi ho trasmesso: il Signore Gesù, nella notte in cui veniva tradito, prese del pane e, dopo aver reso grazie, lo spezzò e disse: « Questo è il mio corpo, che è per voi; fate questo in memoria di me ». Allo stesso modo, dopo aver cenato, prese anche il calice dicendo: « Questo calice è la Nuova Alleanza nel mio sangue; fate questo, ogni volta che ne bevete, in memoria di me »."
                     );
                 }
             }
@@ -3225,7 +3225,7 @@ class Lettura {
                 elseif($this->actual['ora']=='terza') {
                     $this->info=array(
                         "titolo"=>"Ger 31,2-4a",
-                        "testo"=>"Così dice il Signore:« Ha trovato grazia nel deserto un popolo di scampati alla spada; Israele si avvia a una quieta dimora ». Da lontano gli è apparso il Signore:« Ti ho amato di amore eterno, per questo ti conservo ancora pietà. Ti edificherò di nuovo e tu sarai riedificata, vergine di Israele »."
+                        "testo"=>"Così dice il Signore: « Ha trovato grazia nel deserto un popolo di scampati alla spada; Israele si avvia a una quieta dimora ». Da lontano gli è apparso il Signore: « Ti ho amato di amore eterno, per questo ti conservo ancora pietà. Ti edificherò di nuovo e tu sarai riedificata, vergine di Israele »."
                     );
                 }
                 elseif($this->actual['ora']=='sesta') {
@@ -3277,7 +3277,7 @@ class Lettura {
                 elseif($this->actual['ora']=='nona') {
                     $this->info=array(
                         "titolo"=>"Col 1,19-20",
-                        "testo"=>"Piacque a Dio di fare abitare in Cristo ogni pienezza e per mezzo di lui riconciliare a sé tutte le cose, rappacificando col il sangue della sua croce, cioè per mezzo di lui, le cose che stanno sulla terra e quelle nei cieli."
+                        "testo"=>"Piacque a Dio di fare abitare in Cristo ogni pienezza e per mezzo di lui riconciliare a sé tutte le cose, rappacificando con il sangue della sua croce, cioè per mezzo di lui, le cose che stanno sulla terra e quelle nei cieli."
                     );
                 }
                 elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
@@ -3295,7 +3295,7 @@ class Lettura {
             if($this->actual['ora']=='ves1') {
                 $this->info=array(
                     "titolo"=>"Eb 10,5-7",
-                    "testo"=>"Entrando nel mondo Cristo dice:« Tu non hai voluto né sacrificio né offerta, un corpo invece mi hai preparato. Non hai gradito né olocausti né sacrifici per il peccato. Allora ho detto: Ecco, io vengo - poiché di me sta scritto nel rotolo del libro - per fare, o Dio, la tua volontà »."
+                    "testo"=>"Entrando nel mondo Cristo dice: « Tu non hai voluto né sacrificio né offerta, un corpo invece mi hai preparato. Non hai gradito né olocausti né sacrifici per il peccato. Allora ho detto: Ecco, io vengo - poiché di me sta scritto nel rotolo del libro - per fare, o Dio, la tua volontà »."
                 );
             }
             elseif($this->actual['ora']=='lodi') {
@@ -3319,7 +3319,7 @@ class Lettura {
             elseif($this->actual['ora']=='nona') {
                 $this->info=array(
                     "titolo"=>"Is 12,5-6",
-                    "testo"=>"Cantate inni al Signore, perché ha fatto opere grandi, ciò sia noto in tutta la terra. Gridate giulivi ed esultate, abitanti di Sion, perché grande è in mezzo a voi è il Santo di Israele."
+                    "testo"=>"Cantate inni al Signore, perché ha fatto opere grandi, ciò sia noto in tutta la terra. Gridate giulivi ed esultate, abitanti di Sion, perché grande in mezzo a voi è il Santo di Israele."
                 );
             }
             elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
@@ -3467,7 +3467,7 @@ class Lettura {
             elseif($this->actual['ora']=='ves1' || $this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                 $this->info=array(
                     "titolo"=>"1Gv 1,1-3a",
-                    "testo"=>"Vi annunziamo ciò che era fin dal principio, ciò che noi abbiamo udito, ciò che noi abbiamo veduto con i nostri occhi, ciò che noi abbiamo contemplato e ciò che le nostre mani hanno toccato, ossi il Verbo della vita. Poiché la vita si è fatta visibile, noi l'abbiamo veduta e di ciò rendiamo testimonianza e vi annunziamo la vita eterna, che era presso il Padre e si è resa visibile a noi. Quello che abbiamo veduto e udito, noi lo annunziamo anche a voi, perché anche vi siate in comunione con noi."
+                    "testo"=>"Vi annunziamo ciò che era fin dal principio, ciò che noi abbiamo udito, ciò che noi abbiamo veduto con i nostri occhi, ciò che noi abbiamo contemplato e ciò che le nostre mani hanno toccato, ossia il Verbo della vita. Poiché la vita si è fatta visibile, noi l'abbiamo veduta e di ciò rendiamo testimonianza e vi annunziamo la vita eterna, che era presso il Padre e si è resa visibile a noi. Quello che abbiamo veduto e udito, noi lo annunziamo anche a voi, perché anche voi siate in comunione con noi."
                 );
             }
         }
@@ -3489,7 +3489,7 @@ class Lettura {
             elseif($this->actual['ora']=='sesta') {
                 $this->info=array(
                     "titolo"=>"Is 49,5a.6b",
-                    "testo"=>"Disse il Signore che mi ha plasmato suo servo dal seno materno:« Io ti renderò luce delle nazioni perché porti la mia salvezza fino all'estremità della terra »."
+                    "testo"=>"Disse il Signore che mi ha plasmato suo servo dal seno materno: « Io ti renderò luce delle nazioni perché porti la mia salvezza fino all'estremità della terra »."
                 );
             }
             elseif($this->actual['ora']=='nona') {
@@ -3523,7 +3523,7 @@ class Lettura {
             elseif($this->actual['ora']=='terza') {
                 $this->info=array(
                     "titolo"=>"At 15,7-9",
-                    "testo"=>"Pietro si alzò e disse:« Fratelli, voi sapete che già da molto tempo Dio ha fatto una scelta fra voi, perché i pagani ascoltassero per bocca mia la parola del vangelo e venissero alla fede. E Dio, che conosce i cuori, ha reso testimonianza in loro favore concedendo anche a loro lo Spirito Santo, come a noi; e non ha fatto nessuna discriminazione tra noi e loro, purificandone i cuori con la fede »."
+                    "testo"=>"Pietro si alzò e disse: « Fratelli, voi sapete che già da molto tempo Dio ha fatto una scelta fra voi, perché i pagani ascoltassero per bocca mia la parola del vangelo e venissero alla fede. E Dio, che conosce i cuori, ha reso testimonianza in loro favore concedendo anche a loro lo Spirito Santo, come a noi; e non ha fatto nessuna discriminazione tra noi e loro, purificandone i cuori con la fede »."
                 );
             }
             elseif($this->actual['ora']=='sesta') {
@@ -3603,7 +3603,7 @@ class Lettura {
             elseif($this->actual['ora']=='terza') {
                 $this->info=array(
                     "titolo"=>"Es 19,9a",
-                    "testo"=>"Il Signore disse a Mosè:« Ecco, io sto per venire verso di te in una densa nube, perché il popolo senta quando io parlerò con te e credano sempre anche a te »."
+                    "testo"=>"Il Signore disse a Mosè: « Ecco, io sto per venire verso di te in una densa nube, perché il popolo senta quando io parlerò con te e credano sempre anche a te »."
                 );
             }
             elseif($this->actual['ora']=='sesta') {
@@ -3729,7 +3729,7 @@ class Lettura {
             elseif($this->actual['ora']=='nona') {
                 $this->info=array(
                     "titolo"=>"Ap 21,10-11;22,3b-4",
-                    "testo"=>"L'angelo mi trasportò in spirito su di un monte grande e alto, e mi mostrò la città santa, Gerusalemme, che scendeva dal cielo, da Dio, risplendere della gloria di Dio. Il suo splendore è simile a quello di una gemma preziosissima, come pietra di diaspro cristallino. Il trono di Dio e dell'Agnello sarà in mezzo a lei e i suoi servi lo adoreranno; vedranno la sua faccia e porteranno il suo nome sulla fronte."
+                    "testo"=>"L'angelo mi trasportò in spirito su di un monte grande e alto, e mi mostrò la città santa, Gerusalemme, che scendeva dal cielo, da Dio, risplendente della gloria di Dio. Il suo splendore è simile a quello di una gemma preziosissima, come pietra di diaspro cristallino. Il trono di Dio e dell'Agnello sarà in mezzo a lei e i suoi servi lo adoreranno; vedranno la sua faccia e porteranno il suo nome sulla fronte."
                 );
             }
             elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
@@ -3845,7 +3845,7 @@ class Lettura {
                     elseif($this->actual['ora']=='sesta') {
                         $this->info=array(
                             "titolo"=>"Zc 9,9a",
-                            "testo"=>"Esulta grandemente figlia di Sion, giubila, figlia di Gerusalemme! Ecco, a te viene il tuo re. Egli è giusto e vittorioso."
+                            "testo"=>"Esulta grandemente, figlia di Sion, giubila, figlia di Gerusalemme! Ecco, a te viene il tuo re. Egli è giusto e vittorioso."
                         );
                     }
                     elseif($this->actual['ora']=='nona') {
@@ -3939,7 +3939,7 @@ class Lettura {
                         elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                             $this->info=array(
                                 "titolo"=>"Ap 7,14b-17",
-                                "testo"=>"Essi sono coloro che sono passati attraverso la grande tribolazione e hanno lavato le loro vesti rendendole candide col sangue dell'Agnello. Per questo stanno davanti al trono di Dio e gli prestano servizio giorno e notte nel suo santuario; e colui che siede sul trono stenderà la sua tenda sopra di loro. Non avranno più fame, né avranno più sete, né li colpirà il sole, né arsura di sorta, perché l'aGnello che sta in mezzo al trono sarà il loro pastore e li guiderà alle fonti delle acque della vita. E Dio tergerà ogni lacrima dai loro occhi."
+                                "testo"=>"Essi sono coloro che sono passati attraverso la grande tribolazione e hanno lavato le loro vesti rendendole candide col sangue dell'Agnello. Per questo stanno davanti al trono di Dio e gli prestano servizio giorno e notte nel suo santuario; e colui che siede sul trono stenderà la sua tenda sopra di loro. Non avranno più fame, né avranno più sete, né li colpirà il sole, né arsura di sorta, perché l'Agnello che sta in mezzo al trono sarà il loro pastore e li guiderà alle fonti delle acque della vita. E Dio tergerà ogni lacrima dai loro occhi."
                             );
                         }
                     }
@@ -3960,7 +3960,7 @@ class Lettura {
                         elseif($this->actual['ora']=='terza') {
                             $this->info=array(
                                 "titolo"=>"1Pt 5,10-11",
-                                "testo"=>"Il Dio di ogni grazia, il quale vi ha chiamati alla sua gloria eterna in Cristo, egli stesso vi ristabilirà, dopo una breve sofferenza vi confermerà e renderà forti e saldi. A lui la potenza nei secoli. Amen!"
+                                "testo"=>"Il Dio di ogni grazia, il quale vi ha chiamati alla sua gloria eterna in Cristo, egli stesso vi ristabilirà, dopo una breve sofferenza vi confermerà e vi renderà forti e saldi. A lui la potenza nei secoli. Amen!"
                             );
                         }
                         elseif($this->actual['ora']=='sesta') {
@@ -4032,7 +4032,7 @@ class Lettura {
                     elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                         $this->info=array(
                             "titolo"=>"1Ts 2,10-12",
-                            "testo"=>"Fratelli, voi siete testimoni, e Dio stesso è testimone, come è stato santo, giusto, irreprensibile il nostro comportamento verso di voi credenti; e sapete anche che, come fa un padre verso i propri figli, abbiamo esortato ciascuno di voi, incoraggiandovi e scongiurandovi a comportarci in maniera degna di quel Dio che vi ha chiamati al suo regno e alla sua gloria."
+                            "testo"=>"Fratelli, voi siete testimoni, e Dio stesso è testimone, come è stato santo, giusto, irreprensibile il nostro comportamento verso di voi credenti; e sapete anche che, come fa un padre verso i propri figli, abbiamo esortato ciascuno di voi, incoraggiandovi e scongiurandovi a comportarvi in maniera degna di quel Dio che vi ha chiamati al suo regno e alla sua gloria."
                         );
                     }
                 }
@@ -4100,7 +4100,7 @@ class Lettura {
                     elseif($this->actual['ora']=='sesta') {
                         $this->info=array(
                             "titolo"=>"Sir 39,13-16a",
-                            "testo"=>"Ascoltatemi figli santi, crescete come una pianta di rose su un torrente. Come incenso spandete un buon profumo, fate fiorire fiori come il giglio, spargete profumo e intonate un canto di lode; benedite il Signore per tutte le opere sue. Magnificate il suo nome; proclamate le sue lodi con i vostri canti e le vostre cetre; così direte alla vostra lode:« Quanto sono magnifiche tutte le opere del Signore! »."
+                            "testo"=>"Ascoltatemi, figli santi, crescete come una pianta di rose su un torrente. Come incenso spandete un buon profumo, fate fiorire fiori come il giglio, spargete profumo e intonate un canto di lode; benedite il Signore per tutte le opere sue. Magnificate il suo nome; proclamate le sue lodi con i vostri canti e le vostre cetre; così direte alla vostra lode: « Quanto sono magnifiche tutte le opere del Signore! »."
                         );
                     }
                     elseif($this->actual['ora']=='nona') {
@@ -4294,7 +4294,7 @@ class Lettura {
                     if($this->actual['ora']=='lodi') {
                         $this->info=array(
                             "titolo"=>"At 26,16b-18",
-                            "testo"=>"Ti sono apparso per costituirti ministro e testimone di quelle cose che hai visto e di quelle per cui ti apparirò ancora. Per questo ti libererò del popolo e dai pagani, ai quali ti mando per aprir loro gli occhi, perché passiamo dalle tenebre alla luce e dal potere di satana a Dio e ottengano la remissione dei peccati e l'eredità in mezzo a coloro che sono stati santificati per la fede in me."
+                            "testo"=>"Ti sono apparso per costituirti ministro e testimone di quelle cose che hai visto e di quelle per cui ti apparirò ancora. Per questo ti libererò dal popolo e dai pagani, ai quali ti mando per aprir loro gli occhi, perché passino dalle tenebre alla luce e dal potere di satana a Dio e ottengano la remissione dei peccati e l'eredità in mezzo a coloro che sono stati santificati per la fede in me."
                         );
                     }
                     elseif($this->actual['ora']=='terza') {
@@ -4638,7 +4638,7 @@ class Lettura {
                     elseif($this->actual['ora']=='sesta') {
                         $this->info=array(
                             "titolo"=>"Ct 8,6b-7a",
-                            "testo"=>"Forte come la morte è l'amore, tenace come gli inferi è la gelosia: le sua vampe son vampe do fuoco, una fiamma del Signore! Le grandi acque non possono spegnere l'amore né i fiumi travolgerlo."
+                            "testo"=>"Forte come la morte è l'amore, tenace come gli inferi è la gelosia: le sue vampe son vampe di fuoco, una fiamma del Signore! Le grandi acque non possono spegnere l'amore né i fiumi travolgerlo."
                         );
                     }
                     elseif($this->actual['ora']=='nona') {
@@ -4660,7 +4660,7 @@ class Lettura {
                     if($this->actual['ora']=='lodi') {
                         $this->info=array(
                             "titolo"=>"Gen 28,12-13a",
-                            "testo"=>"Giacobbe fece un sogno: una scala poggiava sulla terra, mentre la sua cima raggiungeva il cielo; ed ecco gli angeli di Dio salivano e scendevano su di essa. Ecco il Signore gli stava davanti e disse:« Io sono il Signore, il Dio di Abramo tuo padre e il Dio di Isacco »."
+                            "testo"=>"Giacobbe fece un sogno: una scala poggiava sulla terra, mentre la sua cima raggiungeva il cielo; ed ecco gli angeli di Dio salivano e scendevano su di essa. Ecco il Signore gli stava davanti e disse: « Io sono il Signore, il Dio di Abramo tuo padre e il Dio di Isacco »."
                         );
                     }
                     elseif($this->actual['ora']=='terza') {
@@ -4700,19 +4700,19 @@ class Lettura {
                     elseif($this->actual['ora']=='terza') {
                         $this->info=array(
                             "titolo"=>"At 5,17-20",
-                            "testo"=>"Si alzò il sommo sacerdote con quelli della sua parte, cioè la setta dei sadducei; pieni di livore, fatti arrestare gli apostoli, li fecero gettare nella prigione pubblica. Ma durante la notte un angelo del Signore aprì le porte della prigione, li condusse fuori e disse:« Andate, e mettetevi a predicare al popolo nel tempio tutte queste parole di vita »."
+                            "testo"=>"Si alzò il sommo sacerdote con quelli della sua parte, cioè la setta dei sadducei; pieni di livore, fatti arrestare gli apostoli, li fecero gettare nella prigione pubblica. Ma durante la notte un angelo del Signore aprì le porte della prigione, li condusse fuori e disse: « Andate, e mettetevi a predicare al popolo nel tempio tutte queste parole di vita »."
                         );
                     }
                     elseif($this->actual['ora']=='sesta') {
                         $this->info=array(
                             "titolo"=>"At 12,7",
-                            "testo"=>"Ed ecco gli si presentò un angelo del Signore e una luce sfolgorò nella cella. Egli toccò il fianco di Pietro, lo destò e disse:« Alzati, in fretta! ». E le catene gli caddero dalle mani."
+                            "testo"=>"Ed ecco gli si presentò un angelo del Signore e una luce sfolgorò nella cella. Egli toccò il fianco di Pietro, lo destò e disse: « Alzati, in fretta! ». E le catene gli caddero dalle mani."
                         );
                     }
                     elseif($this->actual['ora']=='nona') {
                         $this->info=array(
                             "titolo"=>"At 10,3-5",
-                            "testo"=>"Un giorno, verso le tre del pomeriggio, Cornelio vide chiaramente in visione un angelo di Dio venirgli incontro e chiamarlo:« Cornelio! ». Egli lo guardò e preso da timore disse:« Che c'è Signore? ». Gli rispose:« Le tue preghiere e le tue elemosine sono salite, in tua memoria, innanzi a Dio. E ora manda degli uomini a Giaffa e fa' venire un certo Simone detto anche Pietro »."
+                            "testo"=>"Un giorno, verso le tre del pomeriggio, Cornelio vide chiaramente in visione un angelo di Dio venirgli incontro e chiamarlo: « Cornelio! ». Egli lo guardò e preso da timore disse: « Che c'è, Signore? ». Gli rispose: « Le tue preghiere e le tue elemosine sono salite, in tua memoria, innanzi a Dio. E ora manda degli uomini a Giaffa e fa' venire un certo Simone detto anche Pietro »."
                         );
                     }
                     elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {

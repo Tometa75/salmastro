@@ -24,7 +24,7 @@ class Orazione {
         ),
         "comp_0"=>array(
             array(
-                array('','',"Salga te, o Padre, la nostra preghiera al termine di questo mondo, memoriale della risurrezione de Signore: la tua grazia ci conceda di riposare in pace, sicuri da ogni male, e di risvegliarci nella gioia, per cantare la tua lode."),
+                array('','',"Salga a te, o Padre, la nostra preghiera al termine di questo giorno, memoriale della risurrezione del Signore: la tua grazia ci conceda di riposare in pace, sicuri da ogni male, e di risvegliarci nella gioia, per cantare la tua lode."),
                 array('','',"Per Cristo nostro Signore")
             )
         ),
@@ -90,7 +90,7 @@ class Orazione {
         ),
         "ves_1_4"=>array(
             array(
-                array('','',"Confortaci, o Dio, con la presenza del figlio tuo, e ravviva la nostra fede, perché sappiamo riconoscerlo, come i discepoli a Emmaus, alla mensa della parola e del pane."),
+                array('','',"Confortaci, o Dio, con la presenza del Figlio tuo, e ravviva la nostra fede, perché sappiamo riconoscerlo, come i discepoli a Emmaus, alla mensa della parola e del pane."),
                 array('','',"Egli è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli.")
             )
         ),
@@ -108,7 +108,7 @@ class Orazione {
         ),
         "lodi_2_2"=>array(
             array(
-                array('','',"O Dio, che hai mandato a noi la luce vera che guida tutti gli uomini alla salvezza, donaci la forza dello Spirito, perché possiamo preparare davanti al Figlio tuo la via della giustizia e dell pace."),
+                array('','',"O Dio, che hai mandato a noi la luce vera che guida tutti gli uomini alla salvezza, donaci la forza dello Spirito, perché possiamo preparare davanti al Figlio tuo la via della giustizia e della pace."),
                 array('','',"Egli è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli.")
             )
         ),
@@ -180,7 +180,7 @@ class Orazione {
         ),
         "lodi_3_2"=>array(
             array(
-                array('','',"Risplende su di noi, Signore, la luce della tua sapienza, perché liberi da ogni compromesso col peccato camminiamo sempre nella via dei tuoi comandamenti."),
+                array('','',"Risplenda su di noi, Signore, la luce della tua sapienza, perché liberi da ogni compromesso col peccato camminiamo sempre nella via dei tuoi comandamenti."),
                 array('','',"Egli è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli.")
             )
         ),
@@ -258,7 +258,7 @@ class Orazione {
         ),
         "lodi_4_3"=>array(
             array(
-                array('','',"Dio onnipotente ed eterno, guarda benigno i popoli ancora immersi nell'ombra della morte, fa' risplendere su di essi il sole di giustizia, che ci ah visitato sorgendo dall'alto, Gesù Cristo nostro Signore."),
+                array('','',"Dio onnipotente ed eterno, guarda benigno i popoli ancora immersi nell'ombra della morte, fa' risplendere su di essi il sole di giustizia, che ci ha visitato sorgendo dall'alto, Gesù Cristo nostro Signore."),
                 array('','',"Egli è Dio, e vive e regna con te, nell'unità dello Spirito Santo, per tutti i secoli dei secoli.")
             )
         ),
@@ -336,7 +336,7 @@ class Orazione {
         ),
         "lodi_5_4"=>array(
             array(
-                array('','',"Concedi al tuo popolo, o Dio, l'abbondanza dei tuoi doni, perché dia sempre fedele agli impegni del suo Battesimo, e viva nella prosperità e nella pace in attesa della gioia eterna."),
+                array('','',"Concedi al tuo popolo, o Dio, l'abbondanza dei tuoi doni, perché sia sempre fedele agli impegni del suo Battesimo, e viva nella prosperità e nella pace in attesa della gioia eterna."),
                 array('ending')
             )
         ),
@@ -378,7 +378,7 @@ class Orazione {
         ),
         "ves_5_4"=>array(
             array(
-                array('','',"Padre misericordioso, che hai redento il mondo con la passione del tuo figlio, fa' che la tua chiesa si offra a te come sacrificio vivo e santo e sperimenti sempre la pienezza del tuo amore."),
+                array('','',"Padre misericordioso, che hai redento il mondo con la passione del tuo Figlio, fa' che la tua Chiesa si offra a te come sacrificio vivo e santo e sperimenti sempre la pienezza del tuo amore."),
                 array('ending')
             )
         ),
@@ -396,13 +396,13 @@ class Orazione {
         ),
         "lodi_6_2"=>array(
             array(
-                array('','',"Ti lodi, o Signore la nostra voce, ti lodi il nostro spirito, e poiché il nostro essere è dono del tuo amore, tutta la nostra vita si trasformi in perenne liturgia di lode."),
+                array('','',"Ti lodi, o Signore, la nostra voce, ti lodi il nostro spirito, e poiché il nostro essere è dono del tuo amore, tutta la nostra vita si trasformi in perenne liturgia di lode."),
                 array('ending')
             )
         ),
         "lodi_6_3"=>array(
             array(
-                array('','',"O Dio, principio e sorgente della nostra salvezza, fa' che tutta la nostra vita sia una testimonianza del tuo amore, perché possiamo un giorno cantare, la tua lode nell'assemblea festosa dei santi."),
+                array('','',"O Dio, principio e sorgente della nostra salvezza, fa' che tutta la nostra vita sia una testimonianza del tuo amore, perché possiamo un giorno cantare la tua lode nell'assemblea festosa dei santi."),
                 array('ending')
             )
         ),
@@ -420,13 +420,13 @@ class Orazione {
         ),
         "sesta_6"=>array(
             array(
-                array('','',"O Signore, fiamma di carità, donaci l'ardore del tuo Spirito perché amiamo te sopra ogni cosa e i nostri fratelli nel vicolo del tuo amore."),
+                array('','',"O Signore, fiamma di carità, donaci l'ardore del tuo Spirito perché amiamo te sopra ogni cosa e i nostri fratelli nel vincolo del tuo amore."),
                 array('','',"Per Cristo nostro Signore.")
             )
         ),
         "nona_6"=>array(
             array(
-                array('','',"Ascolta Signore, la nostra preghiera per intercessione della Beata Vergine Maria, e donaci la tua vera pace, perché in tutti i giorni della nostra vita possiamo dedicarci con gioia al tuo servizio e giungere alla beatitudine del tuo regno."),
+                array('','',"Ascolta, Signore, la nostra preghiera per intercessione della Beata Vergine Maria, e donaci la tua vera pace, perché in tutti i giorni della nostra vita possiamo dedicarci con gioia al tuo servizio e giungere alla beatitudine del tuo regno."),
                 array('','',"Per Cristo nostro Signore.")
             )
         ),
@@ -462,7 +462,7 @@ class Orazione {
         ),
         "sun_6"=>array(
             array(
-                array('','',"O Dio, Che hai promesso di essere presente in coloro che ti amano e con cuore retto e sincero custodiscono la tua parola, rendici degni di diventare tua stabile dimora."),
+                array('','',"O Dio, che hai promesso di essere presente in coloro che ti amano e con cuore retto e sincero custodiscono la tua parola, rendici degni di diventare tua stabile dimora."),
                 array('ending')
             )
         ),
@@ -588,13 +588,13 @@ class Orazione {
         ),
         "sun_27"=>array(
             array(
-                array('','',"O Dio, fonte di ogni bene, che esaudisci le preghiere del tuo popolo al di la di ogni desiderio e di ogni merito, effondi su di noi la tua misericordia: perdona ciò che la coscienza teme e aggiungi ciò che la preghiera non osa sperare."),
+                array('','',"O Dio, fonte di ogni bene, che esaudisci le preghiere del tuo popolo al di là di ogni desiderio e di ogni merito, effondi su di noi la tua misericordia: perdona ciò che la coscienza teme e aggiungi ciò che la preghiera non osa sperare."),
                 array('ending')
             )
         ),
         "sun_28"=>array(
             array(
-                array('','',"Ci preceda a ci accompagni sempre la tua grazia, Signore, perché, sorretti dal tuo eterno aiuto, non ci stanchiamo mai di operare il bene."),
+                array('','',"Ci preceda e ci accompagni sempre la tua grazia, Signore, perché, sorretti dal tuo eterno aiuto, non ci stanchiamo mai di operare il bene."),
                 array('ending')
             )
         ),
@@ -732,7 +732,7 @@ class Orazione {
         ),
         "A_3_2"=>array(
             array(
-                array('','',"O Padre, che per mezzo del tuo unico Figlio hai fatto di noi una nuova creatura guarda all'opera del tuo amore misericordioso, e con la venuta del redentore salvaci dalle conseguenze del peccato."),
+                array('','',"O Padre, che per mezzo del tuo unico Figlio hai fatto di noi una nuova creatura, guarda all'opera del tuo amore misericordioso, e con la venuta del redentore salvaci dalle conseguenze del peccato."),
                 array('ending')
             )
         ),
@@ -855,7 +855,7 @@ class Orazione {
         ),
         "PAS"=>array(
             array(
-                array('','',"O Padre, che in questo giorno, per mezzo del tuo unico Figlio, hai vinto la morte e ci hai aperto i passaggio alla vita eterna, concedi a noi, che celebriamo la Pasqua di risurrezione, di essere rinnovati nel tuo Spirito, per rinascere nella luce del Signore risorto."),
+                array('','',"O Padre, che in questo giorno, per mezzo del tuo unico Figlio, hai vinto la morte e ci hai aperto il passaggio alla vita eterna, concedi a noi, che celebriamo la Pasqua di risurrezione, di essere rinnovati nel tuo Spirito, per rinascere nella luce del Signore risorto."),
                 array('','',"Egli è Dio e vive e regna con te nell'unità dello Spirito Santo, per tutti i secoli dei secoli.")
             )
         ),
@@ -873,7 +873,7 @@ class Orazione {
         ),
         "A1218"=>array(
             array(
-                array('','',"Oppressi a lungo sotto il giogo del peccato, aspettiamo o Padre, la nostra redenzione; la nuova nascita del tuo unico Figlio ci liberi dalla schiavitù antica."),
+                array('','',"Oppressi a lungo sotto il giogo del peccato, aspettiamo, o Padre, la nostra redenzione; la nuova nascita del tuo unico Figlio ci liberi dalla schiavitù antica."),
                 array('ending')
             )
         ),
@@ -885,7 +885,7 @@ class Orazione {
         ),
         "A1220"=>array(
             array(
-                array('','',"Tu hai voluto, o Padre, che all'annunzio dell'angelo la Vergine immacolata concepisse il tuo Verbo eterno, e avvolta dalla luce dello Spirito Santo divenisse tempio della nuova alleanza: fa' che aderiamo umilmente al tuo volere, come la vergine si affidò alla tua parola."),
+                array('','',"Tu hai voluto, o Padre, che all'annunzio dell'angelo la Vergine immacolata concepisse il tuo Verbo eterno, e avvolta dalla luce dello Spirito Santo divenisse tempio della nuova alleanza: fa' che aderiamo umilmente al tuo volere, come la Vergine si affidò alla tua parola."),
                 array('ending')
             )
         ),
@@ -903,7 +903,7 @@ class Orazione {
         ),
         "A1223"=>array(
             array(
-                array('','',"Dio onnipotente ed eterno, è ormai davanti a noi il Natale del tuo Figlio: ci soccorra nella nostra indegnità il Verbo che si è fatto uomo nel seno della Vergine Maria e di è degnato di abitare fra noi."),
+                array('','',"Dio onnipotente ed eterno, è ormai davanti a noi il Natale del tuo Figlio: ci soccorra nella nostra indegnità il Verbo che si è fatto uomo nel seno della Vergine Maria e si è degnato di abitare fra noi."),
                 array('','',"Egli è Dio e vive e regna con te nell'unità dello Spirito Santo, per tutti i secoli dei secoli.")
             )
         ),
@@ -1047,7 +1047,7 @@ class Orazione {
         ),
         "Q14"=>array(
             array(
-                array('','',"Ispiraci, o Padre, pensieri e propositi santi, e donaci il coraggio di attuarli, e poiché non possiamo esistere senza di te, fa che viviamo secondo la tua volontà."),
+                array('','',"Ispiraci, o Padre, pensieri e propositi santi, e donaci il coraggio di attuarli, e poiché non possiamo esistere senza di te, fa' che viviamo secondo la tua volontà."),
                 array('ending')
             )
         ),
@@ -1071,7 +1071,7 @@ class Orazione {
         ),
         "Q21"=>array(
             array(
-                array('','',"O Dio, che hai ordinato la penitenza del corpo come medicina dell'anima, fa che ci asteniamo da ogni peccato per aver la forza di osservare i comandamenti del tuo amore."),
+                array('','',"O Dio, che hai ordinato la penitenza del corpo come medicina dell'anima, fa' che ci asteniamo da ogni peccato per aver la forza di osservare i comandamenti del tuo amore."),
                 array('ending')
             )
         ),
@@ -1155,7 +1155,7 @@ class Orazione {
         ),
         "Q41"=>array(
             array(
-                array('','',"O Dio, che rinnovi il mondo con i tuoi sacramenti, fa che la comunità dei tuoi figli si edifichi con questi segni misteriosi della tua presenza e non resti priva del tuo aiuto per la vita di ogni giorno."),
+                array('','',"O Dio, che rinnovi il mondo con i tuoi sacramenti, fa' che la comunità dei tuoi figli si edifichi con questi segni misteriosi della tua presenza e non resti priva del tuo aiuto per la vita di ogni giorno."),
                 array('ending')
             )
         ),
@@ -1305,7 +1305,7 @@ class Orazione {
         ),
         "PA16"=>array(
             array(
-                array('','',"O padre, che nella tua immensa bontà estendi a tutti i popoli il dono della fede, guarda i tuoi figli di elezione, perché coloro che sono rinati nel Battesimo ricevano al veste candida della vita immortale."),
+                array('','',"O Padre, che nella tua immensa bontà estendi a tutti i popoli il dono della fede, guarda i tuoi figli di elezione, perché coloro che sono rinati nel Battesimo ricevano la veste candida della vita immortale."),
                 array('ending')
             )
         ),
@@ -1359,7 +1359,7 @@ class Orazione {
         ),
         "PA31"=>array(
             array(
-                array('','',"O Dio, che manifesti agli erranti la luce della tua verità, perché possano tornare sulla retta via, concedi a tutti coloro che si professano cristiano di respingere ciò che è contrario a questo nome e di seguire ciò che gli è conforme."),
+                array('','',"O Dio, che manifesti agli erranti la luce della tua verità, perché possano tornare sulla retta via, concedi a tutti coloro che si professano cristiani di respingere ciò che è contrario a questo nome e di seguire ciò che gli è conforme."),
                 array('ending')
             )
         ),
@@ -1509,7 +1509,7 @@ class Orazione {
         ),
         "PA65"=>array(
             array(
-                array('','',"Si compia in ogni luogo, Signore, con la predicazione del Vangelo, la salvezza acquistata dal sacrificio del Cristo, e la moltitudine dei tuoi figli adottivi ottenga da lui, parola di verità, la vita nuova promessa tutti gli uomini."),
+                array('','',"Si compia in ogni luogo, Signore, con la predicazione del Vangelo, la salvezza acquistata dal sacrificio del Cristo, e la moltitudine dei tuoi figli adottivi ottenga da lui, parola di verità, la vita nuova promessa a tutti gli uomini."),
                 array('ending')
             )
         ),
@@ -1647,7 +1647,7 @@ class Orazione {
         ),
         "0126a"=>array(
             array(
-                array('','',"Nella esperienza dei tuoi santi, Signore, tu ci offri testimonianza vissuta si consacrazione a te; fa' che formati alla loro scuola, ci impegniamo con la loro stessa fede ad amarti nell'esercizio delle buone opere."),
+                array('','',"Nella esperienza dei tuoi santi, Signore, tu ci offri testimonianza vissuta di consacrazione a te; fa' che formati alla loro scuola, ci impegniamo con la loro stessa fede ad amarti nell'esercizio delle buone opere."),
                 array('ending')
             )
         ),
@@ -1719,7 +1719,7 @@ class Orazione {
         ),
         "0211a"=>array(
             array(
-                array('','',"O Dio, che rinnovasti la vita monastica con la dottrina e gli esempi del santo abate Benedetto di Aniano, concedici, per sua intercessione, di conservare uno stile di vita in tutto conforma all'insegnamento di Cristo, tuo Figlio."),
+                array('','',"O Dio, che rinnovasti la vita monastica con la dottrina e gli esempi del santo abate Benedetto di Aniano, concedici, per sua intercessione, di conservare uno stile di vita in tutto conforme all'insegnamento di Cristo, tuo Figlio."),
                 array('','',"Egli è Dio e vive e regna con te nell'unità dello Spirito Santo, per tutti i secoli dei secoli.")
             )
         ),
@@ -1791,7 +1791,7 @@ class Orazione {
         ),
         "0318a"=>array(
             array(
-                array('','',"O Dio, che con l'insegnamento di san Cirillo hai guidato la tua Chiesa a comprendere la profondità dei misteri cristiani, donaci, per sua intercessione, si conoscere te e colui che hai mandato, Gesù Cristo tuo Figlio, per possedere la pienezza della vita."),
+                array('','',"O Dio, che con l'insegnamento di san Cirillo hai guidato la tua Chiesa a comprendere la profondità dei misteri cristiani, donaci, per sua intercessione, di conoscere te e colui che hai mandato, Gesù Cristo tuo Figlio, per possedere la pienezza della vita."),
                 array('ending')
             )
         ),
@@ -1929,7 +1929,7 @@ class Orazione {
         ),
         "0512a"=>array(
             array(
-                array('','',"Dio onnipotente, concedi a noi, che veneriamo i santi martiri Nèreo e Achìlleo, di a vere sempre amici e intercessori presso di te questi gloriosi testimoni della fede."),
+                array('','',"Dio onnipotente, concedi a noi, che veneriamo i santi martiri Nèreo e Achìlleo, di avere sempre amici e intercessori presso di te questi gloriosi testimoni della fede."),
                 array('ending')
             )
         ),
@@ -1953,7 +1953,7 @@ class Orazione {
         ),
         "0518a"=>array(
             array(
-                array('','',"O Dio, eterna ricompensa dei tuoi santi, concedi anche a noi, l'invitta costanza nella fede del papa Giovanni I, che confermò il suo servizio apostolico con la testimonianza del martirio."),
+                array('','',"O Dio, eterna ricompensa dei tuoi santi, concedi anche a noi l'invitta costanza nella fede del papa Giovanni I, che confermò il suo servizio apostolico con la testimonianza del martirio."),
                 array('ending')
             )
         ),
@@ -1995,7 +1995,7 @@ class Orazione {
         ),
         "0527a"=>array(
             array(
-                array('','',"O Dio, che hai chiamato al Vangelo i popoli dell'Inghilterra con la predicazione missionaria del santo vescovo Agostino, fa' che il seme delle sua fatiche apostoliche dia frutti di perenne fecondità nella tua Chiesa."),
+                array('','',"O Dio, che hai chiamato al Vangelo i popoli dell'Inghilterra con la predicazione missionaria del santo vescovo Agostino, fa' che il seme delle sue fatiche apostoliche dia frutti di perenne fecondità nella tua Chiesa."),
                 array('ending')
             )
         ),
@@ -2097,13 +2097,13 @@ class Orazione {
         ),
         "0628a"=>array(
             array(
-                array('','',"O Dio, che al vescovo sant'Ireneo hai dato la grazia di confermare la tua Chiesa nella verità e nella pace, fa che per sua intercessione ci rinnoviamo nella fede e nell'amore, e cerchiamo sempre ciò che promuove l'unità e la concordia."),
+                array('','',"O Dio, che al vescovo sant'Ireneo hai dato la grazia di confermare la tua Chiesa nella verità e nella pace, fa' che per sua intercessione ci rinnoviamo nella fede e nell'amore, e cerchiamo sempre ciò che promuove l'unità e la concordia."),
                 array('ending')
             )
         ),
         "0629a"=>array(
             array(
-                array('','',"O Dio, che allieti la tua Chiesa con la solennità dei santi Pietro e Paolo, fa' che al tua Chiesa segua sempre l'insegnamento degli apostoli dai quali ha ricevuto il primo annunzio della fede."),
+                array('','',"O Dio, che allieti la tua Chiesa con la solennità dei santi Pietro e Paolo, fa' che la tua Chiesa segua sempre l'insegnamento degli apostoli dai quali ha ricevuto il primo annunzio della fede."),
                 array('ending')
             )
         ),
@@ -2127,7 +2127,7 @@ class Orazione {
         ),
         "0705a"=>array(
             array(
-                array('','',"Concedi al tuo popolo, o Padre, la sublime scienza di Gesù Cristo, che nello spirito dell'apostolo Paolo illuminò la vita si sant'Antonio Maria Zaccaria, e lo rese instancabile predicatore del Vangelo."),
+                array('','',"Concedi al tuo popolo, o Padre, la sublime scienza di Gesù Cristo, che nello spirito dell'apostolo Paolo illuminò la vita di sant'Antonio Maria Zaccaria, e lo rese instancabile predicatore del Vangelo."),
                 array('ending')
             )
         ),
@@ -2193,7 +2193,7 @@ class Orazione {
         ),
         "0725a"=>array(
             array(
-                array('','',"Dio onnipotente ed eterno, tu hai voluto che san Giacomo, primo fra gli Apostoli, sacrificasse la vita per il vangelo; per la sua gloriose testimonianza conferma nella fede la tua Chiesa e sostienila sempre con la tua protezione."),
+                array('','',"Dio onnipotente ed eterno, tu hai voluto che san Giacomo, primo fra gli Apostoli, sacrificasse la vita per il Vangelo; per la sua gloriosa testimonianza conferma nella fede la tua Chiesa e sostienila sempre con la tua protezione."),
                 array('ending')
             )
         ),
@@ -2205,13 +2205,13 @@ class Orazione {
         ),
         "0729a"=>array(
             array(
-                array('','',"O Dio, che nella casa di Betania facesti trovare al tuo Figlio l'affetto dell'amicizia, le premure dell'ospitalità e l'adorante silenzio dell'ascolto, donaci di seguire il M<estro nell'ardore della contemplazione e nel fervore delle opere, perché un giorno egli stesso ci introduca come amici nelle dimore di pace del tuo regno."),
+                array('','',"O Dio, che nella casa di Betania facesti trovare al tuo Figlio l'affetto dell'amicizia, le premure dell'ospitalità e l'adorante silenzio dell'ascolto, donaci di seguire il Maestro nell'ardore della contemplazione e nel fervore delle opere, perché un giorno egli stesso ci introduca come amici nelle dimore di pace del tuo regno."),
                 array('ending')
             )
         ),
         "0730a"=>array(
             array(
-                array('','',"O Dio, che nel vescovo sa Pietro Crisologo hai dato alla Chiesa un teologo insigne nell'incarnazione del Verbo, concedi a noi, che lo veneriamo protettore e maestro, di meditare nel cuore e di esprimere con le opere il suo mistero di salvezza."),
+                array('','',"O Dio, che nel vescovo san Pietro Crisologo hai dato alla Chiesa un teologo insigne nell'incarnazione del Verbo, concedi a noi, che lo veneriamo protettore e maestro, di meditare nel cuore e di esprimere con le opere il suo mistero di salvezza."),
                 array('ending')
             )
         ),
@@ -2223,13 +2223,13 @@ class Orazione {
         ),
         "0801a"=>array(
             array(
-                array('','',"O Dio, che proponi alla tua Chiesa modelli sempre nuovi di vita cristiana, fa' che imitiamo l'ardore apostolico del santo vescovo Alfonso Maria de'Liguori nel servizio dei fratelli, per ricevere con lui il premio riservato ai tuoi servi fedeli."),
+                array('','',"O Dio, che proponi alla tua Chiesa modelli sempre nuovi di vita cristiana, fa' che imitiamo l'ardore apostolico del santo vescovo Alfonso Maria de' Liguori nel servizio dei fratelli, per ricevere con lui il premio riservato ai tuoi servi fedeli."),
                 array('ending')
             )
         ),
         "0802a"=>array(
             array(
-                array('','',"Dio onnipotente, concedi ai tuoi fedeli di imitare la fortezza del vescovo sant'Eusebio, assertore intrepido della divinità del Cristo, perché nella ferma adesione alla fede, di egli fu maestro e testimone, possiamo entrare in comunione di vita con il nostro Signore Gesù Cristo, tuo Figlio."),
+                array('','',"Dio onnipotente, concedi ai tuoi fedeli di imitare la fortezza del vescovo sant'Eusebio, assertore intrepido della divinità del Cristo, perché nella ferma adesione alla fede, di cui egli fu maestro e testimone, possiamo entrare in comunione di vita con il nostro Signore Gesù Cristo, tuo Figlio."),
                 array('','',"Egli è Dio e vive e regna con te nell'unità dello Spirito Santo, per tutti i secoli dei secoli.")
             )
         ),
@@ -2313,13 +2313,13 @@ class Orazione {
         ),
         "0819b"=>array(
             array(
-                array('','',"O Dio, che hai scelto il sacerdote Giovanni Eudes per fa conoscere le insondabili ricchezze di Cristo, concedi anche a noi di crescere nella tua sapienza, per vivere nella luce del Vangelo."),
+                array('','',"O Dio, che hai scelto il sacerdote Giovanni Eudes per far conoscere le insondabili ricchezze di Cristo, concedi anche a noi di crescere nella tua sapienza, per vivere nella luce del Vangelo."),
                 array('ending')
             )
         ),
         "0820a"=>array(
             array(
-                array('','',"O Dio che hai suscitato nella tua Chiesa san Bernardo abate, come lampada che arde e risplende, fa' che per sua intercessione camminiamo sempre con lo stesso fervore di spirito, come figli della luce."),
+                array('','',"O Dio, che hai suscitato nella tua Chiesa san Bernardo abate, come lampada che arde e risplende, fa' che per sua intercessione camminiamo sempre con lo stesso fervore di spirito, come figli della luce."),
                 array('ending')
             )
         ),
@@ -2331,7 +2331,7 @@ class Orazione {
         ),
         "0822a"=>array(
             array(
-                array('','',"O Padre, che ci hai dato come nostra madre e regina le Vergine Maria, dalla quale nacque il Cristo, tuo Figlio, per sua intercessione donaci la gloria promessa ai tuoi figli nel regno dei cieli."),
+                array('','',"O Padre, che ci hai dato come nostra madre e regina la Vergine Maria, dalla quale nacque il Cristo, tuo Figlio, per sua intercessione donaci la gloria promessa ai tuoi figli nel regno dei cieli."),
                 array('ending')
             )
         ),
@@ -2451,7 +2451,7 @@ class Orazione {
         ),
         "0927a"=>array(
             array(
-                array('','',"O Dio, che per il servizio dei poveri e la formazione dei tuoi ministri hai donato al tuo sacerdote san Vincenzo de'Paoli lo spirito degli Apostoli, fa' che, animati dallo stesso fervore, amiamo ciò che egli ha amato e mettiamo in pratica i suoi insegnamenti."),
+                array('','',"O Dio, che per il servizio dei poveri e la formazione dei tuoi ministri hai donato al tuo sacerdote san Vincenzo de' Paoli lo spirito degli Apostoli, fa' che, animati dallo stesso fervore, amiamo ciò che egli ha amato e mettiamo in pratica i suoi insegnamenti."),
                 array('ending')
             )
         ),
@@ -2469,7 +2469,7 @@ class Orazione {
         ),
         "0930a"=>array(
             array(
-                array('','',"O Dio, che hai dato al sacerdote san Girolamo una conoscenza viva e penetrante della Sacra Scrittura, fa che il tuo popolo si nutra sempre più largamente della tua parola, e trovi in essa una sorgente di vita."),
+                array('','',"O Dio, che hai dato al sacerdote san Girolamo una conoscenza viva e penetrante della Sacra Scrittura, fa' che il tuo popolo si nutra sempre più largamente della tua parola, e trovi in essa una sorgente di vita."),
                 array('ending')
             )
         ),
@@ -2517,7 +2517,7 @@ class Orazione {
         ),
         "1009b"=>array(
             array(
-                array('','',"O Dio, fonte di ogni bene, che hai ispirato al sacerdote san Giovanni Leonardi il vivo desiderio di portare a tutti i popoli il tuo Vangelo, fa' che per tua intercessione si diffonda sempre e in ogni luogo la vera fede di Cristo."),
+                array('','',"O Dio, fonte di ogni bene, che hai ispirato al sacerdote san Giovanni Leonardi il vivo desiderio di portare a tutti i popoli il tuo Vangelo, fa' che per sua intercessione si diffonda sempre e in ogni luogo la vera fede di Cristo."),
                 array('ending')
             )
         ),
@@ -2547,7 +2547,7 @@ class Orazione {
         ),
         "1017a"=>array(
             array(
-                array('','',"Dio onnipotente ed eterno, che nel sacrificio del martiri edifichi la tua Chiesa, mistico corpo del Cristo, fa' che la gloriosa passione che meritò a sant'Ignazio una corona immortale, ci renda sempre forti nella fede."),
+                array('','',"Dio onnipotente ed eterno, che nel sacrificio dei martiri edifichi la tua Chiesa, mistico corpo del Cristo, fa' che la gloriosa passione che meritò a sant'Ignazio una corona immortale, ci renda sempre forti nella fede."),
                 array('ending')
             )
         ),
@@ -2559,7 +2559,7 @@ class Orazione {
         ),
         "1019a"=>array(
             array(
-                array('','',"O Dio, che hai consacrato le primizie della fede nelle regioni settentrionali dell'America, con la predicazione e il martirio dei santi Giovanni e Isacco e dei loro compagni, fa' che nel mistico campo della Chiesa il germe fecondato da loro sacrificio fruttifichi in larga messe di vita cristiana."),
+                array('','',"O Dio, che hai consacrato le primizie della fede nelle regioni settentrionali dell'America, con la predicazione e il martirio dei santi Giovanni e Isacco e dei loro compagni, fa' che nel mistico campo della Chiesa il germe fecondato dal loro sacrificio fruttifichi in larga messe di vita cristiana."),
                 array('ending')
             )
         ),
@@ -2631,7 +2631,7 @@ class Orazione {
         ),
         "1111a"=>array(
             array(
-                array('','',"O Dio, che hai fatto risplendere la tua gloria nella vita e nella morte del vescovo san Martino, rinnova in noi i prodigi della tua grazia, perché né morte né vita ci possano mai separare del tuo amore."),
+                array('','',"O Dio, che hai fatto risplendere la tua gloria nella vita e nella morte del vescovo san Martino, rinnova in noi i prodigi della tua grazia, perché né morte né vita ci possano mai separare dal tuo amore."),
                 array('ending')
             )
         ),
