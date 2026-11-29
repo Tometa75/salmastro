@@ -233,3 +233,6 @@ body {
     font-style: italic;
     margin-top: 2px;
 }
+
+/* antifonario latino: solo nella nuova pagina */
+.salGreg { display:none; }

@@ -4584,6 +4584,8 @@ class Responsorio {
                 echo $this->res['testo']->draw();
             }
         echo '</div>';
+
+        Antifonario::draw(Antifonario::cerca($this->actual,'RES'),'resp');
     }
     
 }

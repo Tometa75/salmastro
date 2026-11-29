@@ -17,6 +17,8 @@ class Salmo {
     protected $error=false;
     //suffisso dei tag per il salmo alternativo (stessa posizione, id distinti nella pagina)
     protected $suf="";
+    //antifona latina dell'Antifonale monastico (vedi antifonario.php)
+    protected $latina=null;
 
     //definizione di nuovi metodi in maniera dinamica
     protected $methods = array();
@@ -126,6 +128,10 @@ class Salmo {
 		}
     }
 
+    function setLatina($e) {
+        $this->latina=$e;
+    }
+
     function getTitolo() {
         return $this->titolo;
     }
@@ -164,6 +170,8 @@ class Salmo {
                 echo $this->antifona[$index][1];
             echo '</div>';
         echo '</div>';
+
+        if ($flag) Antifonario::draw($this->latina,'ant');
     }
 
     function drawSalmo() {
