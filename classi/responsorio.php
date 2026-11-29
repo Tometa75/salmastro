@@ -78,13 +78,13 @@ class Responsorio {
                         break;
                         case 3:
                             $this->info=array(
-                                array('ebd','',"In te Signore, è la sorgente della vita,"),
+                                array('ebd','',"In te, Signore, è la sorgente della vita,"),
                                 array('ris','',"nella tua luce vediamo la luce."),
                             );
                         break;
                         case 4:
                             $this->info=array(
-                                array('ebd','',"L'anima mia desidera la case del Signore,"),
+                                array('ebd','',"L'anima mia desidera la casa del Signore,"),
                                 array('ris','',"il mio cuore e la mia carne esultano nel Dio vivente."),
                             );
                         break;
@@ -1405,7 +1405,7 @@ class Responsorio {
                 }
                 elseif($this->actual['ora']=='sesta') {
                     $this->info=array(
-                            array('ebd','',"I popoli vedranno al tua giustizia;"),
+                            array('ebd','',"I popoli vedranno la tua giustizia;"),
                             array('ris','',"tutti i re, la tua gloria."),
                         );
                 }
@@ -1441,7 +1441,7 @@ class Responsorio {
                 }
                 elseif($this->actual['ora']=='sesta') {
                     $this->info=array(
-                            array('ebd','',"I popoli vedranno al tua giustizia;"),
+                            array('ebd','',"I popoli vedranno la tua giustizia;"),
                             array('ris','',"tutti i re, la tua gloria."),
                         );
                 }
@@ -2094,7 +2094,7 @@ class Responsorio {
                 }
                 elseif($this->actual['ora']=='nona') {
                     $this->info=array(
-                        array('ebd','',"Benedetto sei tu, Signore nell'alto dei cieli!"),
+                        array('ebd','',"Benedetto sei tu, Signore, nell'alto dei cieli!"),
                         array('ris','',"A te la lode e la gloria nei secoli."),
                     );
                 }
@@ -2410,7 +2410,7 @@ class Responsorio {
                 elseif($this->actual['ora']=='ves1' || $this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                     $this->info=array(
                         array('ris','',"Santo padre Benedetto, intercedi per noi."),
-                        array('ebd','',"Fa che siamo degni delle promesse di Cristo."),
+                        array('ebd','',"Fa' che siamo degni delle promesse di Cristo."),
                         array('*','2c',"Alleluia, alleluia.")
                     );
                 }
@@ -2446,7 +2446,7 @@ class Responsorio {
                 elseif($this->actual['ora']=='ves1' || $this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                     $this->info=array(
                         array('ris','',"Santo padre Benedetto,"),
-                        array('ebd','',"Fa che siamo degni delle promesse di Cristo:"),
+                        array('ebd','',"Fa' che siamo degni delle promesse di Cristo:"),
                         array('*','2c',"intercedi per noi.")
                     );
                 }
@@ -2644,7 +2644,7 @@ class Responsorio {
             elseif($this->actual['ora']=='ves1' || $this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                 $this->info=array(
                     array('ris','',"Santo padre Benedetto,"),
-                    array('ebd','',"Fa che siamo degni delle promesse di Cristo:"),
+                    array('ebd','',"Fa' che siamo degni delle promesse di Cristo:"),
                     array('*','2c',"intercedi per noi.")
                 );
             }
@@ -2784,7 +2784,7 @@ class Responsorio {
             elseif($this->actual['ora']=='lodi') {
                 $this->info=array(
                     array('ris','',"Siate lieti nel Signore;"),
-                    array('ebd','',"Fedeli di Dio gridate di gioia;"),
+                    array('ebd','',"Fedeli di Dio, gridate di gioia;"),
                     array('*','2c',"esultate, o giusti.")
                 );
             }
@@ -2892,7 +2892,7 @@ class Responsorio {
                         elseif($this->actual['ora']=='nona') {
                             $this->info=array(
                                 array('ebd','',"Entrate nella casa del Signore, alleluia,"),
-                                array('ris','',"con inni di lode varcate le sua porte, alleluia."),
+                                array('ris','',"con inni di lode varcate le sue porte, alleluia."),
                             );
                         }
                         elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
@@ -2934,7 +2934,7 @@ class Responsorio {
                         elseif($this->actual['ora']=='nona') {
                             $this->info=array(
                                 array('ebd','',"Entrate nella casa del Signore,"),
-                                array('ris','',"con inni di lode varcate le sua porte."),
+                                array('ris','',"con inni di lode varcate le sue porte."),
                             );
                         }
                         elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
@@ -3136,7 +3136,7 @@ class Responsorio {
                         }
                         elseif($this->actual['ora']=='sesta') {
                             $this->info=array(
-                                array('ebd','',"Per un po siete stati nella prova, alleluia:"),
+                                array('ebd','',"Per un po' siete stati nella prova, alleluia:"),
                                 array('ris','',"la vostra sofferenza sarà cambiata in gioia, alleluia."),
                             );
                         }
@@ -3179,7 +3179,7 @@ class Responsorio {
                         }
                         elseif($this->actual['ora']=='sesta') {
                             $this->info=array(
-                                array('ebd','',"Per un po siete stati nella prova:"),
+                                array('ebd','',"Per un po' siete stati nella prova:"),
                                 array('ris','',"la vostra sofferenza sarà cambiata in gioia."),
                             );
                         }
@@ -3826,7 +3826,7 @@ class Responsorio {
 
                     if($this->actual['ora']=='lodi') {
                         $this->info=array(
-                            array('ris','',"Ti esalto Signore."),
+                            array('ris','',"Ti esalto, Signore."),
                             array('ebd','',"Hai cambiato il mio lamento in canto di gioia."),
                             array('*','2c',"Tu mi hai liberato.")
                         );
@@ -4230,7 +4230,7 @@ class Responsorio {
                     elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                         $this->info=array(
                             array('ris','',"Gesù disse:"),
-                            array('ebd','',"Io ho creduto che tu sei il Cristo, il figlio del Dio vivo:"),
+                            array('ebd','',"Io ho creduto che tu sei il Cristo, il Figlio del Dio vivo:"),
                             array('*','2c',"Tuo fratello risorgerà.")
                         );
                     }
@@ -4458,7 +4458,7 @@ class Responsorio {
                         $this->info=array(
                             array('ris','',"Beati quelli che dimorano"),
                             array('ebd','',"Sempre cantano le tue lodi,"),
-                            array('*','2c',"nella tua case.")
+                            array('*','2c',"nella tua casa.")
                         );
                     }
                     elseif($this->actual['ora']=='terza') {

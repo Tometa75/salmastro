@@ -98,7 +98,7 @@ class Invocazioni {
                     case 4:
                         $this->testo=array(
                             array(
-                                array('','',"Il Cristo è la gioia di quanti sperano in lui. PEr godere di questo dono invochiamolo con fede:"),
+                                array('','',"Il Cristo è la gioia di quanti sperano in lui. Per godere di questo dono invochiamolo con fede:"),
                                 array('ris','I',"Guarda il tuo popolo e ascolta la nostra preghiera.")
                             ),
                             array(
@@ -107,7 +107,7 @@ class Invocazioni {
                                 array('','',"Illumina e sostieni i missionari del Vangelo,"),
                                 array('-','',"perché siano fedeli e coraggiosi ministri del tuo regno."),
                                 array('','',"Re della pace, dona il tuo Spirito ai legislatori e ai governanti,"),
-                                array('-','',"perché promuovano i bene dei poveri e dei diseredati."),
+                                array('-','',"perché promuovano il bene dei poveri e dei diseredati."),
                                 array('','',"Soccorri quelli che sono discriminati a causa della nazionalità, del colore, della condizione sociale, della lingua o della religione,"),
                                 array('-','',"fa' che ottengano il riconoscimento dei loro diritti."),
                                 array('','',"Accogli nella tua pace i fedeli che si sono addormentati credendo e sperando in te,"),
@@ -148,10 +148,10 @@ class Invocazioni {
                                 array('','',"Cristo, sole nascente dall'alto, primizia della risurrezione futura,"),
                                 array('-','',"donaci la grazia di seguirti sempre per camminare nella via della vita."),
                                 array('','',"Rivelaci la tua bontà, che opera in ogni creatura,"),
-                                array('-','',"perché possiamo riconoscer in tutto e in tutti la luce della tua gloria."),
+                                array('-','',"perché possiamo riconoscere in tutto e in tutti la luce della tua gloria."),
                                 array('','',"Non permettere che oggi siamo vinti dal male,"),
                                 array('-','',"ma aiutaci a vincere il male con il bene."),
-                                array('','',"Tu che, battezzato nel giordano, ricevesti l'unzione dello Spirito Santo,"),
+                                array('','',"Tu che, battezzato nel Giordano, ricevesti l'unzione dello Spirito Santo,"),
                                 array('-','',"donaci di essere guidati, oggi e sempre, dalla grazia dello Spirito.")
                             )
                         );
@@ -159,13 +159,13 @@ class Invocazioni {
                     case 3:
                         $this->testo=array(
                             array(
-                                array('','',"Dio Padre, ha mandato lo Spirito Santo, perché sia in noi sorgente inesauribile di luce. Animati da questa fede diciamo insieme:"),
+                                array('','',"Dio Padre ha mandato lo Spirito Santo, perché sia in noi sorgente inesauribile di luce. Animati da questa fede diciamo insieme:"),
                                 array('ris','I',"Illumina il tuo popolo, o Signore.")
                             ),
                             array(
                                 array('','',"Sii benedetto, o Dio, nostra vita,"),
                                 array('-','',"che nella tua bontà ci hai guidati all'alba di questo nuovo giorno."),
-                                array('','',"Tu che hai illuminato il mondo con al risurrezione del tuo Figlio,"),
+                                array('','',"Tu che hai illuminato il mondo con la risurrezione del tuo Figlio,"),
                                 array('-','',"diffondi la sua luce in tutti gli uomini mediante l'opera della Chiesa."),
                                 array('','',"Hai trasformato i discepoli del tuo Figlio con il fuoco della Pentecoste,"),
                                 array('-','',"manda ancora lo Spirito nella tua Chiesa, perché ti sia fedele."),
@@ -187,7 +187,7 @@ class Invocazioni {
                                 array('-','',"non permettere che deviamo mai dal sentiero della vita."),
                                 array('','',"Concedici di trascorrere in letizia questo giorno,"),
                                 array('-','',"in cui celebriamo la risurrezione del tuo Figlio."),
-                                array('','',"Dona ai tuoi fedeli, lo spirito di orazione e di lode,"),
+                                array('','',"Dona ai tuoi fedeli lo spirito di orazione e di lode,"),
                                 array('-','',"perché tutta la nostra vita sia un rendimento di grazie a te.")
                             )
                         );
@@ -210,7 +210,7 @@ class Invocazioni {
                                 array('','',"Fa' che i cristiani siano intimamente uniti a te, capo della Chiesa,"),
                                 array('-','',"e diano valida testimonianza al tuo Vangelo."),
                                 array('','',"Dona al mondo la pace,"),
-                                array('-','',"fa' che si costruisca un ordina nuovo nella giustizia e nella fraternità."),
+                                array('-','',"fa' che si costruisca un ordine nuovo nella giustizia e nella fraternità."),
                                 array('','',"Concedi ai nostri fratelli defunti la gloria della risurrezione,"),
                                 array('-','',"rendi partecipi anche noi della loro beatitudine.")
                             )
@@ -249,7 +249,7 @@ class Invocazioni {
                                 array('-','',"liberaci dal dubbio e dall'angoscia, perché ti serviamo sempre nella letizia e nell'amore."),
                                 array('','',"Assisti tutti coloro che amano la giustizia,"),
                                 array('-','',"perché cooperino lealmente a edificare il mondo nella pace."),
-                                array('','',"Soccorri gli oppressi consola i miseri, libera i prigionieri, nutri gli affamati, rafforza i deboli,"),
+                                array('','',"Soccorri gli oppressi, consola i miseri, libera i prigionieri, nutri gli affamati, rafforza i deboli,"),
                                 array('-','',"fa' risplendere in tutti la vittoria della croce."),
                                 array('','',"Tu che hai glorificato il tuo Figlio dopo l'umiliazione della morte e della sepoltura,"),
                                 array('-','',"fa' che i defunti giungano con lui allo splendore della vita eterna.")
@@ -315,7 +315,7 @@ class Invocazioni {
                                 array('-','',"la pazienza, la benignità e la mitezza."),
                                 array('','',"Concedici di amare te, per avere in dono te, che sei l'Amore,"),
                                 array('-','',"e donaci di bene operare per rendere tutta la vita una lode a te."),
-                                array('','',"Fa' che ci dedichiamo al servizio del fratelli,"),
+                                array('','',"Fa' che ci dedichiamo al servizio dei fratelli,"),
                                 array('-','',"perché abbiano a conseguire più facilmente la salvezza.")
                             )
                         );
@@ -323,7 +323,7 @@ class Invocazioni {
                     case 3:
                         $this->testo=array(
                             array(
-                                array('','',"Preghiamo Dio nostro Padre, che ha posto gli uomini nel mondo, perché cooperino in unità di intenti al gran disegno della creazione, Diciamo con fede:"),
+                                array('','',"Preghiamo Dio nostro Padre, che ha posto gli uomini nel mondo, perché cooperino in unità di intenti al gran disegno della creazione. Diciamo con fede:"),
                                 array('ris','I',"Fa' che ti rendiamo gloria, o Signore.")
                             ),
                             array(
@@ -341,7 +341,7 @@ class Invocazioni {
                     case 4:
                         $this->testo=array(
                             array(
-                                array('','',"Il Cristo ascolta la voce degli umili che confidano in lui e li salva. Confortati da questa certezza invochiamo il tuo nome:"),
+                                array('','',"Il Cristo ascolta la voce degli umili che confidano in lui e li salva. Confortati da questa certezza invochiamo il suo nome:"),
                                 array('ris','I',"Tu sei la nostra speranza, Signore.")
                             ),
                             array(
@@ -427,7 +427,7 @@ class Invocazioni {
                                 array('ris','I',"O Dio nostro, ascoltaci.")
                             ),
                             array(
-                                array('','',"Cristo, sole di giustizia illumina la tua Chiesa,"),
+                                array('','',"Cristo, sole di giustizia, illumina la tua Chiesa,"),
                                 array('-','',"perché annunzi alle genti il grande mistero del Dio fatto uomo per la nostra liberazione."),
                                 array('','',"Veglia sui sacerdoti e su tutti i ministri della tua Chiesa,"),
                                 array('-','',"la loro vita non sia mai in dissonanza con il Vangelo che proclamano ai fratelli."),
@@ -509,7 +509,7 @@ class Invocazioni {
                                 array('ris','I',"Ascoltaci, Signore, a gloria del tuo nome.")
                             ),
                             array(
-                                array('','',"Ti rendiamo grazie, o Dio e Padre d Gesù nostro Salvatore,"),
+                                array('','',"Ti rendiamo grazie, o Dio e Padre di Gesù nostro Salvatore,"),
                                 array('-','',"per la conoscenza e la vita immortale che ci hai dato per mezzo del tuo Figlio."),
                                 array('','',"Donaci l'umiltà del cuore,"),
                                 array('-','',"perché ci rendiamo disponibili all'aiuto fraterno nel timore di Cristo."),
@@ -532,7 +532,7 @@ class Invocazioni {
                             ),
                             array(
                                 array('','',"Re delle genti, illumina i popoli e coloro che li guidano,"),
-                                array('-','',"perché operino concordamente al bene comune nello spirito del Vangelo."),
+                                array('-','',"perché operino concordemente al bene comune nello spirito del Vangelo."),
                                 array('','',"Tu che hai spezzato le antiche catene,"),
                                 array('-','',"libera i redenti da ogni forma di schiavitù."),
                                 array('','',"Fa' che i nostri giovani si impegnino al servizio del bene,"),
@@ -574,7 +574,7 @@ class Invocazioni {
                                 array('','',"Ti rendiamo grazie, Padre, perché ci hai donato il tuo Figlio,"),
                                 array('-','',"in lui ci hai colmato delle ricchezze della tua parola e della tua scienza."),
                                 array('','',"O Dio, che hai in mano i cuori e le intelligenze di tutti gli uomini,"),
-                                array('-','',"Illumina i governanti perché ispirino le intenzioni e le opere alla sapienza del Vangelo."),
+                                array('-','',"illumina i governanti perché ispirino le intenzioni e le opere alla sapienza del Vangelo."),
                                 array('','',"Agli artisti affidi la missione di rivelare lo splendore del tuo volto,"),
                                 array('-','',"fa' che le loro opere portino all'umanità un messaggio di pace e di speranza."),
                                 array('','',"Sei giusto e non permetti che siamo tentati al di sopra delle nostre forze,"),
@@ -595,7 +595,7 @@ class Invocazioni {
                                 array('-','',"sostieni la nostra fede in mezzo alle prove della vita."),
                                 array('','',"Illumina e guida con il tuo Spirito i legislatori e i governanti,"),
                                 array('-','',"perché promuovano costantemente la giustizia e la pace."),
-                                array('','',"Tu che ha sfamato le folle nel deserto,"),
+                                array('','',"Tu che hai sfamato le folle nel deserto,"),
                                 array('-','',"insegnaci a condividere le nostre risorse con chi è privo del necessario."),
                                 array('','',"Fa' che gli uomini politici non si chiudano nella ricerca egoistica del benessere e del prestigio nazionale,"),
                                 array('-','',"ma abbiano a cuore il progresso e l'ascesa di tutti i popoli."),
@@ -698,7 +698,7 @@ class Invocazioni {
                                 array('','',"Ricordati, Signore, della tua Chiesa,"),
                                 array('-','',"preservala da ogni male e rendila perfetta nel tuo amore."),
                                 array('','',"Fa' che tutte le genti conoscano te, unico vero Dio,"),
-                                array('-','',"e colui che ha mandato, Gesù Cristo tuo Figlio."),
+                                array('-','',"e colui che hai mandato, Gesù Cristo tuo Figlio."),
                                 array('','',"Concedi ai nostri parenti ed amici prosperità e salute,"),
                                 array('-','',"fa' che godano della tua benedizione sulla terra e nel cielo."),
                                 array('','',"Conforta coloro che sono oppressi dalla fatica e dal dolore,"),
@@ -718,7 +718,7 @@ class Invocazioni {
                                 array('','',"Dio eterno, mille anni per te sono come il giorno che è passato,"),
                                 array('-','',"fa' che non dimentichiamo che la nostra vita è come il fiore del campo che spunta al mattino e avvizzisce la sera."),
                                 array('','',"Concedi al popolo cristiano la tua manna, perché non muoia di fame,"),
-                                array('-','',"e l'acqua via, perché non soffra di sete inestinguibile."),
+                                array('-','',"e l'acqua viva, perché non soffra di sete inestinguibile."),
                                 array('','',"Fa' che non perdiamo mai la fede e il senso cristiano della vita,"),
                                 array('-','',"perché il nostro tempo, nella fatica e nel riposo, sia tutto orientato alla tua gloria."),
                                 array('','',"Concedi a noi una stagione favorevole,"),
@@ -779,7 +779,7 @@ class Invocazioni {
                         $this->testo=array(
                             array(
                                 array('','',"Rendiamo grazie al Signore che ci dona la luce di un nuovo giorno e invochiamo la sua benedizione:"),
-                                array('ris','I',"Signore benedici e santifica la tua Chiesa.")
+                                array('ris','I',"Signore, benedici e santifica la tua Chiesa.")
                             ),
                             array(
                                 array('','',"Ti sei fatto vittima per i nostri peccati,"),
@@ -1218,7 +1218,7 @@ class Invocazioni {
 
                         $this->testo=array(
                             array(
-                                array('','',"Invochiamo con fede Dio nostro Padre, che ci da la grazia di celebrare il mistero dell'Avvento:"),
+                                array('','',"Invochiamo con fede Dio nostro Padre, che ci dà la grazia di celebrare il mistero dell'Avvento:"),
                                 array('ris','I',"Mostraci, Signore, la tua misericordia.")
                             ),
                             array(
@@ -1246,7 +1246,7 @@ class Invocazioni {
                                 array('-','',"Figlio dell'Altissimo, vieni e regna sul tuo popolo."),
                                 array('','',"Giovanni il precursore sussultò di gioia per te,"),
                                 array('-','',"Santo di Dio, vieni e dona la salvezza al mondo intero."),
-                                array('','',"Un angelo rivelò i tuo nome a Giuseppe,"),
+                                array('','',"Un angelo rivelò il tuo nome a Giuseppe,"),
                                 array('-','',"Gesù Salvatore, vieni e libera il tuo popolo."),
                                 array('','',"Il vecchio Simeone attese la tua venuta,"),
                                 array('-','',"Luce del mondo, vieni e consola l'umanità."),
@@ -1475,7 +1475,7 @@ class Invocazioni {
                             array('','',"Tu che ignoto al mondo, sei presente in mezzo a noi,"),
                             array('-','',"rivela a tutti gli uomini la luce del tuo volto."),
                             array('','',"Tu che sei più intimo a noi di noi stessi,"),
-                            array('-','',"Ravviva in noi la speranza della salvezza."),
+                            array('-','',"ravviva in noi la speranza della salvezza."),
                             array('','',"Fonte e modello di ogni santità,"),
                             array('-','',"conservaci nella tua amicizia fino al giorno della tua venuta.")
                         )
@@ -1540,7 +1540,7 @@ class Invocazioni {
                             array('','',"Assisti i pastori del tuo popolo,"),
                             array('-','',"perché siano instancabili nel servizio dei fratelli."),
                             array('','',"Suscita autentici messaggeri della tua parola,"),
-                            array('-','',"Il tuo Vangelo sia annunziato sino ai confini della terra."),
+                            array('-','',"il tuo Vangelo sia annunziato sino ai confini della terra."),
                             array('','',"Abbi pietà di coloro che, affaticati e oppressi, vengono meno nel cammino della vita,"),
                             array('-','',"fa' che trovino accanto a sé la presenza confortatrice di un amico."),
                             array('','',"Accogli nei pascoli eterni del cielo coloro che hai chiamato a te,"),
@@ -1590,7 +1590,7 @@ class Invocazioni {
                             array('','',"Apri il nostro cuore all'ascolto della tua parola,"),
                             array('-','',"rendici forti e irreprensibili nella testimonianza della fede."),
                             array('','',"Confermaci nella comunione di amore del tuo Spirito,"),
-                            array('-','',"fa' sappiamo accogliere la venuta del tuo Figlio."),
+                            array('-','',"fa' che sappiamo accogliere la venuta del tuo Figlio."),
                             array('','',"Donaci di perseverare nella tua grazia,"),
                             array('-','',"fedeli e vigilanti fino al giorno del Signore Gesù Cristo.")
                         )
@@ -1671,7 +1671,7 @@ class Invocazioni {
 
                     $this->testo=array(
                         array(
-                            array('','',"Cristo Redentore riscatterà del dominio della morte chi lo attende con cuore sincero. A lui rivolgiamo il grido della nostra fede:"),
+                            array('','',"Cristo Redentore riscatterà dal dominio della morte chi lo attende con cuore sincero. A lui rivolgiamo il grido della nostra fede:"),
                             array('ris','I',"Vieni, Signore Gesù.")
                         ),
                         array(
@@ -1781,11 +1781,11 @@ class Invocazioni {
 
                     $this->testo=array(
                         array(
-                            array('','',"A Cristo, che ci hai liberati dalle tenebre del peccato, rivolgiamo fiduciosi la nostra preghiera:"),
+                            array('','',"A Cristo, che ci ha liberati dalle tenebre del peccato, rivolgiamo fiduciosi la nostra preghiera:"),
                             array('ris','I',"Vieni, Signore Gesù.")
                         ),
                         array(
-                            array('','',"Signore, che raduni in una sola famiglia i popolo della terra,"),
+                            array('','',"Signore, che raduni in una sola famiglia i popoli della terra,"),
                             array('-','',"rinnova con essi il patto di eterna alleanza."),
                             array('','',"Agnello di Dio, che sei venuto a togliere i peccati del mondo,"),
                             array('-','',"liberaci dai fermenti della lussuria, della violenza e dell'orgoglio."),
@@ -1896,7 +1896,7 @@ class Invocazioni {
 
                     $this->testo=array(
                         array(
-                            array('','',"Cristo è la luce che illumina ogni uomo, La santa Chiesa, unita nella preghiera di lode, lo attende e lo invoca:"),
+                            array('','',"Cristo è la luce che illumina ogni uomo. La santa Chiesa, unita nella preghiera di lode, lo attende e lo invoca:"),
                             array('ris','I',"Vieni, Signore Gesù.")
                         ),
                         array(
@@ -1925,7 +1925,7 @@ class Invocazioni {
                     $this->testo=array(
                         array(
                             array('','',"Adoriamo Cristo, che umiliò se stesso, assumendo la condizione di servo, e divenne simile a noi in tutto, fuorché nel peccato. A lui s'innalzi la nostra preghiera:"),
-                            array('ris','I',"Per il mistero della tua nascita, salvaci o Signore.")
+                            array('ris','I',"Per il mistero della tua nascita, salvaci, o Signore.")
                         ),
                         array(
                             array('','',"Entrando nella storia, hai aperto la nuova era predetta dai profeti,"),
@@ -1952,7 +1952,7 @@ class Invocazioni {
                         array(
                             array('','',"Verbo eterno, che hai allietato la terra con la rugiada delle benedizioni celesti,"),
                             array('-','',"rallegra il nostro spirito con la grazia della tua visita."),
-                            array('','',"Salvatore del mondo, che hai mostrato la fedeltà di Dio alle sua promesse,"),
+                            array('','',"Salvatore del mondo, che hai mostrato la fedeltà di Dio alle sue promesse,"),
                             array('-','',"donaci di custodire con lealtà gli impegni del Battesimo."),
                             array('','',"Tu che per mezzo degli angeli hai annunziato la pace agli uomini,"),
                             array('-','',"custodisci la nostra vita nella tua pace."),
@@ -2000,7 +2000,7 @@ class Invocazioni {
                             array('','',"Chiami tutti alla carità perfetta,"),
                             array('-','',"Signore Gesù, santifica il tuo popolo."),
                             array('','',"Hai voluto che i tuoi discepoli siano sale della terra e luce del mondo,"),
-                            array('-','',"Signore Gesù illumina il tuo popolo."),
+                            array('-','',"Signore Gesù, illumina il tuo popolo."),
                             array('','',"Sei venuto per servire e non per essere servito,"),
                             array('-','',"Signore Gesù, insegnaci a servirti nei nostri fratelli."),
                             array('','',"Tu sei l'irradiazione della gloria del Padre e l'impronta della sua sostanza,"),
@@ -2113,7 +2113,7 @@ class Invocazioni {
                             array('-','',"perché vivano in perenne rendimento di grazie."),
                             array('','',"Ravviva la speranza dei poveri, dei malati, degli anziani,"),
                             array('-','',"da' conforto ai sofferenti, fiducia ai disperati."),
-                            array('','',"guarda con bontà i nostri fratelli che sono in carcere,"),
+                            array('','',"Guarda con bontà i nostri fratelli che sono in carcere,"),
                             array('-','',"proteggi gli esuli, gli emarginati e gli oppressi."),
                             array('','',"Tu che nel Natale del tuo Figlio hai fatto risuonare il canto degli angeli,"),
                             array('-','',"fa' che i defunti si uniscano a loro per celebrare in eterno la tua gloria.")
@@ -2591,7 +2591,7 @@ class Invocazioni {
                             array('','',"Custodisci con la protezione dei tuoi angeli coloro che viaggiano,"),
                             array('-','',"preservali da ogni incidente e da morte improvvisa."),
                             array('','',"Accogli i nostri fratelli defunti, che hai illuminato con la luce della verità,"),
-                            array('-','',"dona loro la visione del tuo volto il Paradiso.")
+                            array('-','',"dona loro la visione del tuo volto in Paradiso.")
                         )
                     );
                 }
@@ -2603,7 +2603,7 @@ class Invocazioni {
 
                     $this->testo=array(
                         array(
-                            array('','',"Tutta l'umanità adori e acclami il Verbo eterno del Padre, fatto uomo per pienezza dei tempi:"),
+                            array('','',"Tutta l'umanità adori e acclami il Verbo eterno del Padre, fatto uomo nella pienezza dei tempi:"),
                             array('ris','I',"Tu sei benedetto, Signore.")
                         ),
                         array(
@@ -2722,7 +2722,7 @@ class Invocazioni {
                             array('','',"Estendi in ogni parte della terra la tua Chiesa,"),
                             array('-','',"perché sia rivelata a tutti gli uomini la gloria del tuo Figlio."),
                             array('','',"Eterno Padre, che hai guidato i santi magi alla presenza del tuo Figlio,"),
-                            array('-','',"mostra il tuo Salvatore e quanti cercano la verità."),
+                            array('-','',"mostra il tuo Salvatore a quanti cercano la verità."),
                             array('','',"Chiama tutti i popoli alla luce ammirabile del tuo regno,"),
                             array('-','',"perché ogni ginocchio si pieghi nel nome di Gesù."),
                             array('','',"Manda operai nella tua messe,"),
@@ -2772,7 +2772,7 @@ class Invocazioni {
                         array(
                             array('','',"Verbo eterno del Padre, docile e obbediente a Maria e a Giuseppe,"),
                             array('-','',"insegnaci l'umiltà e la pazienza."),
-                            array('','',"Maestro divino, donaci di ascoltare la tua parola e di custodirla con cuore puro e generoso"),
+                            array('','',"Maestro divino, donaci di ascoltare la tua parola e di custodirla con cuore puro e generoso,"),
                             array('-','',"come Maria tua madre l'accolse e la meditò nel suo cuore."),
                             array('','',"Cristo, artefice dell'universo, che fosti chiamato figlio del falegname,"),
                             array('-','',"fa' che affrontiamo con generoso impegno il nostro lavoro quotidiano."),
@@ -2812,7 +2812,7 @@ class Invocazioni {
                     $this->testo=array(
                         array(
                             array('','',"Adoriamo Cristo, che umiliò se stesso, assumendo la condizione di servo, e divenne simile a noi in tutto, fuorché nel peccato. A lui s'innalzi la nostra preghiera:"),
-                            array('ris','I',"Per il mistero della tua nascita, salvaci o Signore.")
+                            array('ris','I',"Per il mistero della tua nascita, salvaci, o Signore.")
                         ),
                         array(
                             array('','',"Entrando nella storia, hai aperto la nuova era predetta dai profeti,"),
@@ -2839,7 +2839,7 @@ class Invocazioni {
                         array(
                             array('','',"Verbo eterno, che hai allietato la terra con la rugiada delle benedizioni celesti,"),
                             array('-','',"rallegra il nostro spirito con la grazia della tua visita."),
-                            array('','',"Salvatore del mondo, che hai mostrato la fedeltà di Dio alle sua promesse,"),
+                            array('','',"Salvatore del mondo, che hai mostrato la fedeltà di Dio alle sue promesse,"),
                             array('-','',"donaci di custodire con lealtà gli impegni del Battesimo."),
                             array('','',"Tu che per mezzo degli angeli hai annunziato la pace agli uomini,"),
                             array('-','',"custodisci la nostra vita nella tua pace."),
@@ -3145,7 +3145,7 @@ class Invocazioni {
                                 array('','',"Fa' che viviamo la Quaresima nell'ascolto costante della tua parola,"),
                                 array('-','',"per celebrare degnamente il Cristo nostra Pasqua."),
                                 array('','',"Il tuo Spirito sia il nostro maestro,"),
-                                array('-','',"Perché possiamo aiutare i dubbiosi e gli erranti a seguire la via della verità."),
+                                array('-','',"perché possiamo aiutare i dubbiosi e gli erranti a seguire la via della verità."),
                                 array('','',"Donaci di penetrare più profondamente il mistero di Cristo,"),
                                 array('-','',"e di esprimerlo più chiaramente nella vita."),
                                 array('','',"Purifica e rinnova la tua Chiesa in questi giorni di grazia,"),
@@ -3477,7 +3477,7 @@ class Invocazioni {
                                 array('-','',"fa' che sentano accanto a sé la solidarietà dei fratelli."),
                                 array('','',"Insegnaci a portare la nostra croce in unione alle tue sofferenze,"),
                                 array('-','',"perché si manifesti in noi la luce della tua gloria."),
-                                array('','',"Signore, artefice della vita, ricordati dei nostri fratelli stroncati dalla violenza e dalla guerra."),
+                                array('','',"Signore, artefice della vita, ricordati dei nostri fratelli stroncati dalla violenza e dalla guerra,"),
                                 array('-','',"dona loro un'esistenza immortale nel tuo regno.")
                             )
                         );
@@ -3561,7 +3561,7 @@ class Invocazioni {
 
                     $this->testo=array(
                         array(
-                            array('','',"Il Cristo entrando in Gerusalemme, fu acclamato Re e Messia dalla folla osannante. Riconosciamo anche noi la sovranità universale ed eterna del nostro Salvatore:"),
+                            array('','',"Il Cristo, entrando in Gerusalemme, fu acclamato Re e Messia dalla folla osannante. Riconosciamo anche noi la sovranità universale ed eterna del nostro Salvatore:"),
                             array('ris','I',"Benedetto colui che viene nel nome del Signore.")
                         ),
                         array(
@@ -3663,7 +3663,7 @@ class Invocazioni {
                             array('-','',"insegnaci a pregare e vigilare per non cedere alla tentazione."),
                             array('','',"Hai accettato la volontà del Padre, che chiedeva il tuo sacrificio,"),
                             array('-','',"fa' che adoriamo sempre in tutto i voleri divini."),
-                            array('','',"Dio è Giudice universale, trascinato dinanzi ai tribunali degli uomini,"),
+                            array('','',"Dio e Giudice universale, trascinato dinanzi ai tribunali degli uomini,"),
                             array('-','',"donaci sapienza e coraggio nel renderti testimonianza.")
                         )
                     );
@@ -3684,7 +3684,7 @@ class Invocazioni {
                             array('-','',"fa' che nella Chiesa tutti operino all'avvento del tuo regno in gioiosa collaborazione e amore vicendevole."),
                             array('','',"Mentre eri sulla croce i passanti ti insultavano, ignorando che soffrivi e morivi per la loro salvezza,"),
                             array('-','',"rivela agli atei, agli increduli e ai bestemmiatori il tuo amore per loro."),
-                            array('','',"Ne tuo supplizio udisti il sarcasmo oltraggioso di chi ti invitava a scendere dalla croce,"),
+                            array('','',"Nel tuo supplizio udisti il sarcasmo oltraggioso di chi ti invitava a scendere dalla croce,"),
                             array('-','',"mostra a tutti la potenza liberatrice del tuo sacrificio."),
                             array('','',"Alla tua morte si aprirono i sepolcri,"),
                             array('-','',"apri ai nostri fratelli defunti la porta della vita senza fine.")
@@ -3720,7 +3720,7 @@ class Invocazioni {
 
                     $this->testo=array(
                         array(
-                            array('','',"Il calvario rischiara le tenebre del mondo. Preghiamo che i nostri occhi non si chiudano mai alla sua luce:"),
+                            array('','',"Il Calvario rischiara le tenebre del mondo. Preghiamo che i nostri occhi non si chiudano mai alla sua luce:"),
                             array('ris','I',"Per il mistero della croce illuminaci, o Signore.")
                         ),
                         array(
@@ -3873,7 +3873,7 @@ class Invocazioni {
                         array(
                             array('','',"Signore Gesù, che dal tuo fianco squarciato dalla lancia hai fatto scaturire la tua Chiesa, sacramento universale di salvezza,"),
                             array('-','',"per la tua morte, sepoltura e risurrezione rendi sempre pura e santa la tua mistica sposa."),
-                            array('','',"Signore Gesù, che ti sei ricordato di coloro che avevano dimenticato le tue promesse ti risurrezione,"),
+                            array('','',"Signore Gesù, che ti sei ricordato di coloro che avevano dimenticato le tue promesse di risurrezione,"),
                             array('-','',"ricordati di coloro che ignorano il Vangelo e vivono senza speranza."),
                             array('','',"Agnello di Dio, nostra Pasqua, immolato per la salvezza del mondo,"),
                             array('-','',"attira a te l'umanità intera."),
@@ -4123,7 +4123,7 @@ class Invocazioni {
 
                         $this->testo=array(
                             array(
-                                array('','',"La gloria di Dio risplende nella morte e risurrezione di Cristo. Nel tuo nome innalziamo al Padre la nostra preghiera:"),
+                                array('','',"La gloria di Dio risplende nella morte e risurrezione di Cristo. Nel suo nome innalziamo al Padre la nostra preghiera:"),
                                 array('ris','I',"Illumina la nostra vita, Signore."),
                             ),
                             array(
@@ -4186,7 +4186,7 @@ class Invocazioni {
 
                         $this->testo=array(
                             array(
-                                array('','',"Invochiamo Cristo che ha illuminato il mondo col la gloria della tua risurrezione:"),
+                                array('','',"Invochiamo Cristo che ha illuminato il mondo con la gloria della sua risurrezione:"),
                                 array('ris','I',"Cristo, vita nostra, ascoltaci."),
                             ),
                             array(
@@ -4237,7 +4237,7 @@ class Invocazioni {
                         $this->testo=array(
                             array(
                                 array('','',"Glorifichiamo il Cristo, che per virtù propria ricostruì il tempio del suo corpo, distrutto dalla morte, e formuliamo con fiducia la nostra domanda:"),
-                                array('ris','I',"Donaci i frutti della tua risurrezione. Signore."),
+                                array('ris','I',"Donaci i frutti della tua risurrezione, Signore."),
                             ),
                             array(
                                 array('','',"Cristo, che hai annunziato alle pie donne e agli apostoli la gioia della risurrezione,"),
@@ -4260,7 +4260,7 @@ class Invocazioni {
                                 array('ris','I',"O Signore, fonte della vita, salva il tuo popolo."),
                             ),
                             array(
-                                array('','',"Ascolta, o Padre, la voce del tuo Figli crocifisso e risorto per noi,"),
+                                array('','',"Ascolta, o Padre, la voce del tuo Figlio crocifisso e risorto per noi,"),
                                 array('-','',"egli intercede per la nostra salvezza."),
                                 array('','',"Fa' che viviamo il mistero pasquale negli azzimi della sincerità e verità,"),
                                 array('-','',"purificaci dal vecchio lievito della malizia e dell'egoismo."),
@@ -4892,7 +4892,7 @@ class Invocazioni {
 
                     $this->testo=array(
                         array(
-                            array('','',"Cristo, innalzato da terra, attrae tutti a sé, La Chiesa lo saluta e lo invoca:"),
+                            array('','',"Cristo, innalzato da terra, attrae tutti a sé. La Chiesa lo saluta e lo invoca:"),
                             array('ris','I',"Tu sei il re della gloria, o Cristo."),
                         ),
                         array(
@@ -5070,7 +5070,7 @@ class Invocazioni {
                             array('-','',"fa' che resti sempre con noi e ci confermi nella verità."),
                             array('','',"Vieni, o Spirito consolatore, e donaci i tuoi frutti di santità,"),
                             array('-','',"amore, gioia, pace, pazienza, benevolenza, bontà, fedeltà, mitezza, castità."),
-                            array('','',"Eterno Padre, hai effuso nei nostri cuori il tuo Spirito che grida: abba! Padre!"),
+                            array('','',"Eterno Padre, hai effuso nei nostri cuori il tuo Spirito che grida: Abbà, Padre!"),
                             array('-','',"Fa' che ci sentiamo in lui figli tuoi e diveniamo in eterno coeredi di Cristo."),
                             array('','',"O Cristo, hai mandato lo Spirito che procede dal Padre, perché ti rendesse testimonianza davanti al mondo,"),
                             array('-','',"fa' che, illuminati dalla sua verità, professiamo apertamente il tuo Vangelo.")
@@ -5111,7 +5111,7 @@ class Invocazioni {
                             array('ris','I',"Beato chi siede alla mensa del tuo regno, Signore.")
                         ),
                         array(
-                            array('','',"Cristo, sacerdote della nuova ed eterna alleanza, che sulla croce hai offerto al Padre i sacrificio perfetto,"),
+                            array('','',"Cristo, sacerdote della nuova ed eterna alleanza, che sulla croce hai offerto al Padre il sacrificio perfetto,"),
                             array('-','',"insegna anche a noi ad offrirlo degnamente insieme a te."),
                             array('','',"Cristo, re di giustizia e di pace, che sotto i segni del pane e del vino ci hai dato il memoriale della tua immolazione sulla croce,"),
                             array('-','',"accetta anche noi come offerta a Dio gradita."),
@@ -5130,7 +5130,7 @@ class Invocazioni {
                     $this->testo=array(
                         array(
                             array('','',"Cristo nella Cena pasquale ha donato il suo Corpo e il suo Sangue per la vita del mondo. Riuniti nella preghiera di lode, invochiamo il suo nome:"),
-                            array('ris','I',"Cristo, pane del cielo, dà a noi la vita eterna.")
+                            array('ris','I',"Cristo, pane del cielo, da' a noi la vita eterna.")
                         ),
                         array(
                             array('','',"Cristo, Figlio del Dio vivo, che ci hai comandato di celebrare l'Eucaristia in tua memoria,"),
@@ -5180,7 +5180,7 @@ class Invocazioni {
                             array('ris','I',"Signore misericordioso, abbi pietà di noi.")
                         ),
                         array(
-                            array('','',"Signore Gesù che dal tuo petto squarciato hai fatto nascere la Chiesa tua sposa,"),
+                            array('','',"Signore Gesù, che dal tuo petto squarciato hai fatto nascere la Chiesa tua sposa,"),
                             array('-','',"rendila sempre santa e immacolata."),
                             array('','',"Gesù, tempio santo di Dio, distrutto dagli uomini e riedificato dal Padre,"),
                             array('-','',"fa' che la tua Chiesa sia il santuario vivente della tua gloria."),
@@ -5227,7 +5227,7 @@ class Invocazioni {
                             array('ris','I',"Signore, venga il tuo regno.")
                         ),
                         array(
-                            array('','',"Cristo, nostro Re e pastore raduna il tuo gregge da ogni parte della terra,"),
+                            array('','',"Cristo, nostro Re e pastore, raduna il tuo gregge da ogni parte della terra,"),
                             array('-','',"guidalo ai pascoli della verità e della vita."),
                             array('','',"Cristo, nostro capo e salvatore, rinnova e santifica il tuo popolo,"),
                             array('-','',"rafforza i deboli, raccogli i dispersi, richiama gli increduli all'unità della fede."),
@@ -5691,7 +5691,7 @@ class Invocazioni {
 
                 $this->testo=array(
                     array(
-                        array('','',"Celebriamo il nostro Salvatore, che ha scelto di nascere da Maria Vergine e, confidando del suo amore per lei, preghiamo:"),
+                        array('','',"Celebriamo il nostro Salvatore, che ha scelto di nascere da Maria Vergine e, confidando nel suo amore per lei, preghiamo:"),
                         array('ris','I',"Per Maria, piena di grazia, ascoltaci.")
                     ),
                     array(
@@ -5955,7 +5955,7 @@ class Invocazioni {
 
                         $this->testo=array(
                             array(
-                                array('','',"Dio nostro Padre, per mezzo degli apostoli, ci hai fatto eredi del regno dei cieli. Riconosciamo tutti i suoi benefici acclamando:"),
+                                array('','',"Dio nostro Padre, per mezzo degli apostoli, ci ha fatto eredi del regno dei cieli. Riconosciamo tutti i suoi benefici acclamando:"),
                                 array('ris','I',"Ti loda, Signore, il coro degli apostoli.")
                             ),
                             array(
@@ -5964,7 +5964,7 @@ class Invocazioni {
                                 array('','',"Gloria a te, Signore, per la mensa della tua parola preparata a noi dagli apostoli,"),
                                 array('-','',"è il Vangelo del tuo Figlio che ci illumina e ci conforta."),
                                 array('','',"Gloria a te, Signore, per la tua Chiesa santa, costruita sul fondamento degli apostoli,"),
-                                array('-','',"è il tuo tempio santo, che ci unisce in un solo corpo e in solo Spirito."),
+                                array('-','',"è il tuo tempio santo, che ci unisce in un solo corpo e in un solo Spirito."),
                                 array('','',"Gloria a te, Signore, per la grazia del Battesimo e della Penitenza affidata al ministero degli apostoli,"),
                                 array('-','',"è il lavacro istituito dal tuo Figlio, che ci purifica da tutte le nostre colpe.")
                             )
@@ -6021,19 +6021,19 @@ class Invocazioni {
                         $this->testo=array(
                             array(
                                 array('','',"Nell'ora in cui Cristo, re dei martiri, offrì per noi la sua vita nella cena pasquale e nell'oblazione cruenta sulla croce, s'innalzi a lui la lode della Chiesa:"),
-                                array('ris','I',"Noi di lodiamo e ti adoriamo, Signore.")
+                                array('ris','I',"Noi ti lodiamo e ti adoriamo, Signore.")
                             ),
                             array(
                                 array('','',"Noi ti lodiamo e ti adoriamo, o Cristo, causa e modello di ogni martirio, perché ci hai amati sino alla fine,"),
-                                array('ris','I',"Noi di lodiamo e ti adoriamo, Signore."),
+                                array('ris','I',"Noi ti lodiamo e ti adoriamo, Signore."),
                                 array('','',"Perché hai chiamato i peccatori pentiti al premio della vita eterna,"),
-                                array('ris','I',"Noi di lodiamo e ti adoriamo, Signore."),
+                                array('ris','I',"Noi ti lodiamo e ti adoriamo, Signore."),
                                 array('','',"Perché hai comandato alla tua Chiesa di offrire il sangue della nuova ed eterna alleanza, sparso per la remissione dei peccati,"),
-                                array('ris','I',"Noi di lodiamo e ti adoriamo, Signore."),
+                                array('ris','I',"Noi ti lodiamo e ti adoriamo, Signore."),
                                 array('','',"Perché in questo giorno ci hai dato la grazia di perseverare nella fede,"),
-                                array('ris','I',"Noi di lodiamo e ti adoriamo, Signore."),
+                                array('ris','I',"Noi ti lodiamo e ti adoriamo, Signore."),
                                 array('','',"Perché hai associato molti fratelli alla tua morte redentrice,"),
-                                array('ris','I',"Noi di lodiamo e ti adoriamo, Signore.")
+                                array('ris','I',"Noi ti lodiamo e ti adoriamo, Signore.")
                             )
                         );
                     }
@@ -6055,7 +6055,7 @@ class Invocazioni {
                                 array('-','',"apri i nostri cuori ad accogliere nel loro ministero di verità la tua parola."),
                                 array('','',"Tu che abiti nei nostri cuori, facci conoscere il tuo amore che supera ogni conoscenza,"),
                                 array('-','',"per diventarne i testimoni in mezzo ai fratelli."),
-                                array('','',"Fa' che non ci lasciamo guidare dalla sapienza del mondo e dei sui dominatori,"),
+                                array('','',"Fa' che non ci lasciamo guidare dalla sapienza del mondo e dei suoi dominatori,"),
                                 array('-','',"ma dal tuo Spirito che ci rivela la vera sapienza nel mistero della tua croce."),
                                 array('','',"Tu che sei venuto per servire, aiutaci ad usare la nostra scienza e le nostre capacità umane,"),
                                 array('-','',"per un servizio umile, semplice, discreto, silenzioso dei fratelli."),
@@ -6104,7 +6104,7 @@ class Invocazioni {
                                 array('-','',"apri i nostri cuori ad accogliere nel loro ministero di verità la tua parola."),
                                 array('','',"Tu che abiti nei nostri cuori, facci conoscere il tuo amore che supera ogni conoscenza,"),
                                 array('-','',"per diventarne i testimoni in mezzo ai fratelli."),
-                                array('','',"Fa' che non ci lasciamo guidare dalla sapienza del mondo e dei sui dominatori,"),
+                                array('','',"Fa' che non ci lasciamo guidare dalla sapienza del mondo e dei suoi dominatori,"),
                                 array('-','',"ma dal tuo Spirito che ci rivela la vera sapienza nel mistero della tua croce."),
                                 array('','',"Tu che sei venuto per servire, aiutaci ad usare la nostra scienza e le nostre capacità umane,"),
                                 array('-','',"per un servizio umile, semplice, discreto, silenzioso dei fratelli."),
@@ -6263,7 +6263,7 @@ class Invocazioni {
                             array(
                                 array('','',"Padre santo, tu vuoi che ci chiamiamo e siamo realmente tuoi figli,"),
                                 array('-','',"fa' che la Chiesa ti glorifichi su tutta la terra con la luce della sua santità."),
-                                array('','',"Padre santo, che ci inviti a camminare in maniera degna della nostra vocazione, per piacere in te in ogni cosa,"),
+                                array('','',"Padre santo, che ci inviti a camminare in maniera degna della nostra vocazione, per piacere a te in ogni cosa,"),
                                 array('-','',"fa' che portiamo frutti abbondanti di opere buone."),
                                 array('','',"Padre santo, che ci hai riconciliati in Cristo,"),
                                 array('-','',"custodisci quanti credono nel tuo nome, perché formino una cosa sola con te."),
@@ -6648,7 +6648,7 @@ class Invocazioni {
     
                         $this->testo=array(
                             array(
-                                array('','',"Preghiamo Cristo Signore, che in san Francesco, Patrono d'Italia, hai fatto risplendere, trasfigurate dalla santità, le migliori virtù del nostro popolo:"),
+                                array('','',"Preghiamo Cristo Signore, che in san Francesco, Patrono d'Italia, ha fatto risplendere, trasfigurate dalla santità, le migliori virtù del nostro popolo:"),
                                 array('ris','I',"Benedici il tuo popolo nella pace, Signore.")
                             ),
                             array(
