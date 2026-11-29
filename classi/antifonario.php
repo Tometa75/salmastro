@@ -11,7 +11,7 @@ class Antifonario {
     protected static function dati() {
         if (self::$dati===null) {
             self::$dati=array();
-            foreach (array('salterio','ordinario','avvento','solennita') as $f) {
+            foreach (array('salterio','ordinario','avvento','solennita','formule') as $f) {
                 $p=SITE_ROOT.'/antifonario/'.$f.'.php';
                 if (file_exists($p)) self::$dati=array_merge(self::$dati,include($p));
             }
@@ -158,6 +158,60 @@ class Antifonario {
         $a=isset($actual['anno'])?$actual['anno']:'';
         foreach (array("SOL|$sol|$o|$v|$a","SOL|$sol|$o|$v|*") as $k) if (isset($d[$k])) return $d[$k];
         return null;
+    }
+
+    //formule generiche del libro (pp. 3-20): valgono tutto l'anno, basta l'interruttore generale
+    //$voce: PN (Pater noster), DIA (Deus in adiutorium), BEN (Benedicamus Domino; $alleluia = con il doppio alleluia)
+    static function formula($actual,$voce,$alleluia=false) {
+        if (!defined('SAL_ANTIFONARIO') || !SAL_ANTIFONARIO) return null;
+        $d=self::dati();
+        if ($voce=='PN') return isset($d['FORM|PN'])?$d['FORM|PN']:null;
+        $o=$actual['ora'];
+        $lv=($o=='lodi')?'L':(($o=='ves' || $o=='ves1' || $o=='ves2')?'V':'');
+        list($t,$tit)=self::grado($actual);
+        $tempo=isset($actual['tempo'])?$actual['tempo']:'';
+        if ($voce=='DIA') {
+            //tono solenne nelle solennità, festivo nelle feste e domeniche (Lodi e Vespri), feriale altrimenti
+            $k='fer';
+            if ($lv!='') $k=($t=='S')?'sol':(($t=='F' || $t=='D')?'fes':'fer');
+            $k='FORM|DIA|'.$k.($tempo=='Q'?'|Q':'');
+            return isset($d[$k])?$d[$k]:null;
+        }
+        if ($voce!='BEN' || $lv=='') return null;
+        $maria=preg_match('/Beata Vergine Maria|Madre di Dio/',$tit) && !preg_match('/Servi della/',$tit);
+        $aq=($tempo=='A' || $tempo=='Q');
+        if ($alleluia) $k='ALL';
+        elseif ($t=='S') {
+            if ($maria) $k='BVM';
+            elseif (preg_match('/^\d{4}[a-z]$/',$actual['evCode']) && !preg_match('/del Signore/',$tit)) $k='SANT';
+            else $k=($o=='lodi')?'SOLL':(($o=='ves1')?'SOL1':'SOL2');
+        }
+        elseif ($t=='F') $k=$maria?'BVM':'FES'.$lv;
+        elseif ($tempo=='P') $k='PAS';
+        elseif ($tempo=='N') $k='NAT'.$lv;
+        elseif ($t=='D') $k=$aq?'DAQ':'DOM';
+        elseif ($t=='M') $k=$maria?'BVM':($aq?'DAQ':'MEM'.$lv);
+        else $k=$aq?'FAQ':'FER'.$lv;
+        return isset($d['FORM|BEN|'.$k])?$d['FORM|BEN|'.$k]:null;
+    }
+
+    //grado della celebrazione per le formule: S solennità, F festa, D domenica, M memoria, '' feria; e il titolo
+    static function grado($actual) {
+        $c=isset($actual['evCode'])?$actual['evCode']:'';
+        $e=($c!='' && isset($actual['evento'][$c]))?$actual['evento'][$c]:array();
+        $t=isset($e['tipo'])?$e['tipo']:'';
+        $tit=isset($e['titolo'])?$e['titolo']:'';
+        if (preg_match('/^(D|AV|QU|PA)\d+$/',$c) || ((int)$actual['weekDay']==0 && $t!='S' && $t!='F')) $t='D';
+        elseif ($t!='S' && $t!='F') $t='';
+        //memoria o festa scelta dall'utente
+        $f=isset($actual['fesCode'])?$actual['fesCode']:'';
+        if ($f!='' && isset($actual['festa'][$f]['tipo'])) {
+            $ft=$actual['festa'][$f]['tipo'];
+            $ftit=isset($actual['festa'][$f]['titolo'])?$actual['festa'][$f]['titolo']:'';
+            if (($ft=='S' || $ft=='F') && $t!='S') { $t=$ft; $tit=$ftit; }
+            elseif (($ft=='M' || $ft=='R') && $t=='') { $t='M'; $tit=$ftit; }
+        }
+        return array($t,$tit);
     }
 
     static function draw($e,$tipo) {
