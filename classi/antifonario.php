@@ -11,7 +11,7 @@ class Antifonario {
     protected static function dati() {
         if (self::$dati===null) {
             self::$dati=array();
-            foreach (array('salterio') as $f) {
+            foreach (array('salterio','ordinario') as $f) {
                 $p=SITE_ROOT.'/antifonario/'.$f.'.php';
                 if (file_exists($p)) self::$dati=array_merge(self::$dati,include($p));
             }
@@ -50,6 +50,13 @@ class Antifonario {
         $c=self::ciclo($actual,$altra);
         $g=(string)(int)$actual['weekDay'];
         $o=$actual['ora'];
+        //domeniche del Tempo Ordinario: antifone proprie al Benedictus e al Magnificat
+        //(anni A, B, C; ai Primi Vespri anni 1 e 2)
+        if (($voce=='ZAC' || $voce=='MAG') && $g=='0' && isset($actual['settimana'])) {
+            $a=($o=='ves1')?(!empty($actual['pari'])?'2':'1'):$actual['anno'];
+            $k='TO|'.(int)$actual['settimana'].'|'.$o.'|'.$voce.'|'.$a;
+            if (isset($d[$k])) return $d[$k];
+        }
         foreach (array("$c|$g|$o|$voce","*|$g|$o|$voce","$c|*|$o|$voce","*|*|$o|$voce") as $k) {
             if (isset($d[$k])) {
                 $e=$d[$k];
