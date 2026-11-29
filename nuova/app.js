@@ -11,7 +11,7 @@
   // ---------------------------------------------------------------- stato
   var st = {
     today: '', ora: '', festa: '', gruppo: '', scelta: false,
-    ctx: 'solo', inv: '0', scala: 1, tema: 'auto',
+    ctx: 'solo', inv: '0', scala: 1, tema: 'auto', greg: '1', lingua: 'la',
     alt: {}, bvm: null
   };
   var G = null;            // dati del giorno (giorno.php)
@@ -20,11 +20,11 @@
   function leggiPref() {
     try {
       var s = JSON.parse(localStorage.getItem('salmastro') || '{}');
-      ['ctx', 'inv', 'scala', 'tema'].forEach(function (k) { if (s[k] != null) st[k] = s[k]; });
+      ['ctx', 'inv', 'scala', 'tema', 'greg', 'lingua'].forEach(function (k) { if (s[k] != null) st[k] = s[k]; });
     } catch (e) {}
   }
   function salvaPref() {
-    try { localStorage.setItem('salmastro', JSON.stringify({ ctx: st.ctx, inv: st.inv, scala: st.scala, tema: st.tema })); } catch (e) {}
+    try { localStorage.setItem('salmastro', JSON.stringify({ ctx: st.ctx, inv: st.inv, scala: st.scala, tema: st.tema, greg: st.greg, lingua: st.lingua })); } catch (e) {}
   }
 
   // ---------------------------------------------------------------- utilità
@@ -123,8 +123,32 @@
     return '<p class="ant"><span class="al">' + esc(l) + '</span> ' + tx + '</p>';
   }
 
+  // antifona, inno o responsorio latino dell'Antifonale monastico (classi/antifonario.php)
+  function greg(n) {
+    var voci = n.querySelectorAll('.salGregVoce'), tipo = n.getAttribute('data-tipo') || 'ant';
+    var nome = { ant: 'Antifona latina', inno: 'Inno', resp: 'Responsorio' }[tipo] || '';
+    var h = '<div class="greg" data-tipo="' + esc(tipo) + '" lang="la">';
+    if (voci.length > 1) {
+      h += '<div class="gsc" role="group" aria-label="Scegli la melodia">';
+      voci.forEach(function (v, i) {
+        var t = testo(v.querySelector('.salGregTesto') || v).split(/[*,.:;]/)[0].trim();
+        h += '<button type="button" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + (i ? '<small>oppure</small> ' : '') + esc(t) + '</button>';
+      });
+      h += '</div>';
+    }
+    voci.forEach(function (v, i) {
+      h += '<div class="gv" data-i="' + i + '"' + (i ? ' hidden' : '') + '>' +
+        '<div class="gsig">' + nome + ' · <b>' + esc(v.getAttribute('data-sigla') || '') + '</b></div>' +
+        '<div class="spart" data-gabc="' + esc(v.getAttribute('data-gabc') || '') + '"></div>';
+      v.querySelectorAll('.salGregStrofa').forEach(function (x) { h += '<p class="gst">' + esc(testo(x)) + '</p>'; });
+      h += '</div>';
+    });
+    return h + '</div>';
+  }
+
   function nodo(n, out) {
     if (n.nodeType !== 1) return;
+    if (ha(n, 'salGreg')) { out.push(greg(n)); return; }
     var tag = n.tagName, id = n.id || '', s = stile(n);
     if (tag === 'AUDIO' || tag === 'SCRIPT' || tag === 'STYLE') return;
     if (!n.className && n.querySelector('audio') && !n.querySelector('.salResBlock')) return;
@@ -378,6 +402,7 @@
     var t = $('testo');
     t.innerHTML = html;
     t.classList.remove('carica');
+    preparaGreg(t);
     var idx = [];
     t.querySelectorAll('section').forEach(function (s, i) {
       var h = s.querySelector('h2');
@@ -424,6 +449,7 @@
   function mostraAlt(g, i) {
     var t = $('testo');
     t.querySelectorAll('.altblk[data-alt="' + g + '"]').forEach(function (d) { d.hidden = d.dataset.i !== String(i); });
+    disegnaSpartiti(t);
     t.querySelectorAll('.scelta .opt[data-alt="' + g + '"]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.i === String(i) ? 'true' : 'false'); });
   }
   function mostraBvm(k) {
@@ -431,6 +457,114 @@
     t.querySelectorAll('.bvmblk').forEach(function (d) { d.hidden = d.dataset.bvm !== String(k); });
     t.querySelectorAll('.scelta.bvm .opt').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.bvm === String(k) ? 'true' : 'false'); });
   }
+
+  // ---------------------------------------------------------------- canto gregoriano: spartiti, latino, spartito fisso in alto
+  // l'antifona d'apertura ha la barra / tra l'inizio e il resto (Salmo::drawAntifona)
+  function apertura(el) { return el.matches('p.ant') && /\//.test(el.textContent); }
+  function preparaGreg(t) {
+    // inni e responsori: l'italiano o il latino, si cambia quando si vuole
+    t.querySelectorAll('.greg[data-tipo="inno"], .greg[data-tipo="resp"]').forEach(function (g) {
+      var sec = g.closest('section'); if (!sec) return;
+      var h2 = sec.querySelector(':scope > h2');
+      var it = document.createElement('div'); it.className = 'lng-it';
+      Array.prototype.slice.call(sec.children).forEach(function (c) { if (c !== h2 && c !== g) it.appendChild(c); });
+      var sw = document.createElement('div'); sw.className = 'lingua'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Lingua');
+      sw.innerHTML = '<button type="button" data-l="it">Italiano</button><button type="button" data-l="la">Latino · canto</button>';
+      sw.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        st.lingua = b.dataset.l; salvaPref(); applicaLingua();
+      });
+      if (h2) h2.after(sw); else sec.prepend(sw);
+      sec.appendChild(it); sec.appendChild(g);
+      sec.classList.add('bilingue');
+    });
+    // antifone: il blocco va dall'antifona d'apertura a quella di chiusura; dentro, lo spartito resta in alto
+    t.querySelectorAll('.greg[data-tipo="ant"]').forEach(function (g) {
+      var prima = g.previousElementSibling, inizio = prima && prima.matches('p.ant') ? prima : g;
+      var blk = document.createElement('div'); blk.className = 'gblk';
+      inizio.parentNode.insertBefore(blk, inizio);
+      var n = inizio;
+      while (n) {
+        var dopo = n.nextElementSibling;
+        if (n !== inizio && n !== g && (apertura(n) || n.matches('.scelta, .altblk, .greg, .gblk, h2'))) break;
+        blk.appendChild(n); n = dopo;
+      }
+    });
+    // melodie alternative ("oppure")
+    t.querySelectorAll('.greg .gsc').forEach(function (sc) {
+      sc.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        sc.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        sc.parentNode.querySelectorAll('.gv').forEach(function (v) { v.hidden = v.dataset.i !== b.dataset.i; });
+        disegnaSpartiti(t);
+      });
+    });
+    applicaLingua();
+  }
+  function applicaGreg() {
+    root.classList.toggle('no-greg', st.greg !== '1');
+    applicaLingua();
+  }
+  function applicaLingua() {
+    var t = $('testo'), l = st.greg === '1' ? st.lingua : 'it';
+    t.querySelectorAll('section.bilingue').forEach(function (sec) {
+      var it = sec.querySelector(':scope > .lng-it'), g = sec.querySelector(':scope > .greg');
+      if (it) it.hidden = l !== 'it';
+      if (g) g.hidden = l !== 'la';
+      sec.querySelectorAll('.lingua button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false'); });
+    });
+    disegnaSpartiti(t);
+  }
+  var exs = null;
+  function caricaExsurge() {
+    if (!exs) exs = new Promise(function (ok, ko) {
+      var s = document.createElement('script'); s.src = 'nuova/exsurge.min.js?v=0.0.0';
+      s.onload = function () { if (window.exsurge) ok(window.exsurge); else ko(); };
+      s.onerror = function () { exs = null; ko(); };
+      document.head.appendChild(s);
+    });
+    return exs;
+  }
+  function disegnaSpartiti(t) {
+    if (st.greg !== '1') return;
+    var el = Array.prototype.filter.call(t.querySelectorAll('.spart'), function (d) { return !d.closest('[hidden]'); });
+    if (!el.length) return;
+    caricaExsurge().then(function () { el.forEach(disegnaSpartito); })
+      .catch(function () { el.forEach(function (d) { if (!d.firstChild) d.innerHTML = '<span class="nota">Lo spartito non si è caricato.</span>'; }); });
+  }
+  // exsurge non conosce l'oriscus e si blocca su un gruppo di note seguito dal quilisma senza separazione
+  function gabcPerExsurge(g) {
+    return g.replace(/\(([^)]*)\)/g, function (m, x) {
+      if (/^[cf]b?[1-4]$/.test(x)) return m;
+      return '(' + x.replace(/([a-m])o/g, '$1').replace(/([a-m])(?=[a-m]w)/g, '$1!') + ')';
+    });
+  }
+  function disegnaSpartito(d) {
+    var cs = getComputedStyle(d), w = Math.floor(d.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), firma = w + '|' + st.scala;
+    if (!w || d.dataset.w === firma) return;
+    d.dataset.w = firma;
+    try {
+      var c = new exsurge.ChantContext();
+      // exsurge misura il testo con il nome di un solo carattere, senza virgolette
+      var font = (getComputedStyle(d).fontFamily.split(',')[0] || 'serif').replace(/["']/g, '').trim();
+      c.lyricTextFont = font; c.dropCapTextFont = font; c.annotationTextFont = font; c.neumeLineColor = "#000";
+      c.lyricTextSize = Math.round(14 * st.scala); c.dropCapTextSize = Math.round(34 * st.scala);
+      var s = exsurge.Gabc.loadChantScore(c, gabcPerExsurge(d.dataset.gabc), true);
+      s.performLayout(c, function () {
+        s.layoutChantLines(c, w, function () { d.innerHTML = s.createDrawable(c); });
+      });
+    } catch (e) { d.innerHTML = '<span class="nota">Spartito non disponibile.</span>'; if (window.console) console.warn('gabc', e, d.dataset.gabc); }
+  }
+  // lo spartito si ferma sotto la barra delle ore
+  function altezzaOre() {
+    var o = document.querySelector('.ore-wrap');
+    if (o) root.style.setProperty('--oreh', o.offsetHeight + 'px');
+  }
+  var rafLarg = 0;
+  window.addEventListener('resize', function () {
+    if (rafLarg) return;
+    rafLarg = requestAnimationFrame(function () { rafLarg = 0; altezzaOre(); disegnaSpartiti($('testo')); });
+  });
 
   // ---------------------------------------------------------------- indirizzo (si può salvare o mandare il link)
   function aggiornaUrl(nuovo) {
@@ -476,7 +610,7 @@
   }
   function applicaTema() { if (st.tema === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', st.tema); }
   var SCALE = [0.85, 0.92, 1, 1.1, 1.2, 1.35, 1.5, 1.7];
-  function applicaScala() { root.style.setProperty('--scala', st.scala); $('perc').textContent = Math.round(st.scala * 100) + '%'; }
+  function applicaScala() { root.style.setProperty('--scala', st.scala); $('perc').textContent = Math.round(st.scala * 100) + '%'; disegnaSpartiti($('testo')); altezzaOre(); }
   function passo(d) {
     var i = SCALE.indexOf(Number(st.scala)); if (i < 0) i = 2;
     i = Math.max(0, Math.min(SCALE.length - 1, i + d)); st.scala = SCALE[i]; applicaScala(); salvaPref();
@@ -634,7 +768,11 @@
     document.querySelectorAll('.leggo').forEach(function (x) { x.classList.remove('leggo'); });
     barra.hidden = true;
   }
-  function leggiSezione(sec, nome) { avvia(righe(sec.querySelectorAll('.v:not(.la), p.ant')), nome); }
+  function leggiSezione(sec, nome) {
+    var l = righe(sec.querySelectorAll('.v:not(.la), p.ant'));
+    if (!l.length) { toast('Il testo latino non si legge ad alta voce.'); return; }
+    avvia(l, nome);
+  }
   function leggiSalmo(h, nome) {
     var nodi = [], n = h.nextElementSibling;
     while (n && !n.matches('h3.ps') && !(n.matches('p.ant') && nodi.length && n.nextElementSibling && n.nextElementSibling.matches('h3.ps'))) {
@@ -714,6 +852,8 @@
   leggiPref(); applicaTema(); applicaScala();
   seg('opz-ctx', 'ctx', function () { caricaTesto(); });
   seg('opz-tema', 'tema', applicaTema);
+  if ($('opz-greg')) seg('opz-greg', 'greg', applicaGreg);
+  applicaGreg(); altezzaOre();
   daUrl();
   caricaGiorno();
 })();

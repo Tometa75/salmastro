@@ -13,6 +13,10 @@ ini_set('log_errors', '1');
 //define ('SITE_ROOT',$_SERVER['DOCUMENT_ROOT'].'/github/salmastro');
 define ('SITE_ROOT',$_SERVER['DOCUMENT_ROOT'].dirname($_SERVER['PHP_SELF']));
 
+// INTERRUTTORE dell'antifonale latino (antifone, inni e responsori in latino con lo spartito, solo nella nuova pagina).
+// Per spegnerlo e tornare al sito di prima: false. I testi italiani non cambiano in nessun caso.
+define ('SAL_ANTIFONARIO', true);
+
 include_once (SITE_ROOT.'/classi/main_func.php');
 
 if (isset($_SERVER['HTTPS']) &&

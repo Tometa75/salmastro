@@ -87,6 +87,16 @@ $v=function($f) { return @filemtime(SITE_ROOT.'/'.$f); };
                     <button type="button" data-v="dark" aria-pressed="false">Scuro</button>
                 </div>
             </div>
+<?php if (SAL_ANTIFONARIO) { ?>
+            <div class="gruppo">
+                <span class="et">Antifonale latino</span>
+                <div class="seg" id="opz-greg" role="group" aria-label="Antifonale latino">
+                    <button type="button" data-v="1" aria-pressed="true">Sì</button>
+                    <button type="button" data-v="0" aria-pressed="false">No</button>
+                </div>
+                <span class="nota-opz">Sotto le antifone italiane, l'antifona latina con lo spartito e la finale del salmo; inni e responsori anche in latino.</span>
+            </div>
+<?php } ?>
             <div class="gruppo">
                 <span class="et">Canto gregoriano di sottofondo</span>
                 <div class="musica">

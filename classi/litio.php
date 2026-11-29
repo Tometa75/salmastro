@@ -8,6 +8,7 @@ require_once('lettura.php');
 require_once('orazione.php');
 require_once('responsorio.php');
 require_once('cantico.php');
+require_once('antifonario.php');
 require_once('invocazioni.php');
 require_once('padrenostro.php');
 require_once('beata.php');

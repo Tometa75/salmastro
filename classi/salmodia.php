@@ -1597,6 +1597,8 @@ class Salmodia {
 
         foreach ($lista as $k=>$s) {
             $this->res[$k]=new Salmo($this->litio,$s,(is_int($k)?'':'b'));
+            //antifona latina: il salmo dell'altra settimana prende quella dell'altra settimana
+            $this->res[$k]->setLatina(Antifonario::cerca($this->actual,$s[2],!is_int($k)));
 
             //////////////////////////////////////////////////////////////////////////
             //modifica ANTIFONE in base al TEMPO LITURGICO

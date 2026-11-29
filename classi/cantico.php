@@ -7897,6 +7897,7 @@ class Cantico {
     function draw() {
 
         $this->drawAntifona(true);
+        Antifonario::draw(Antifonario::cerca($this->actual,$this->tipo),'ant');
 
         echo '<div class="salResBlockTitle" >';
             echo $this->titolo;

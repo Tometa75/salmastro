@@ -3362,6 +3362,8 @@ class Inno {
                 echo $this->info['testo']->draw();
             }
         echo '</div>';
+
+        Antifonario::draw(Antifonario::cerca($this->actual,'INNO'),'inno');
     }
     
 }
