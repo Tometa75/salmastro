@@ -11,7 +11,7 @@ class Antifonario {
     protected static function dati() {
         if (self::$dati===null) {
             self::$dati=array();
-            foreach (array('salterio','ordinario') as $f) {
+            foreach (array('salterio','ordinario','avvento') as $f) {
                 $p=SITE_ROOT.'/antifonario/'.$f.'.php';
                 if (file_exists($p)) self::$dati=array_merge(self::$dati,include($p));
             }
@@ -19,16 +19,16 @@ class Antifonario {
         return self::$dati;
     }
 
-    //per ora solo il salterio del Tempo Ordinario, nei giorni senza feste e solennità
-    //(gli altri tempi e il proprio hanno antifone loro, che si aggiungeranno)
+    //Tempo Ordinario e Avvento, nei giorni senza feste e solennità
+    //(gli altri tempi e le feste hanno antifone loro, che si aggiungeranno)
     static function attivo($actual) {
         //interruttore generale in baseline.php
         if (!defined('SAL_ANTIFONARIO') || !SAL_ANTIFONARIO) return false;
-        if (!isset($actual['tempo']) || $actual['tempo']!='O') return false;
+        if (!isset($actual['tempo']) || ($actual['tempo']!='O' && $actual['tempo']!='A')) return false;
         if (isset($actual['evento']) && is_array($actual['evento'])) {
             foreach ($actual['evento'] as $k=>$e) {
-                //le domeniche (D1, D2...) sono segnate come feste, ma seguono il salterio
-                if (isset($e['tipo']) && ($e['tipo']=='S' || ($e['tipo']=='F' && !preg_match('/^D\d+$/',$k)))) return false;
+                //le domeniche (D1, D2... e AV1, AV2...) sono segnate come feste, ma seguono il salterio
+                if (isset($e['tipo']) && ($e['tipo']=='S' || ($e['tipo']=='F' && !preg_match('/^(D|AV)\d+$/',$k)))) return false;
             }
         }
         if (isset($actual['fesCode']) && $actual['fesCode']!='') return false;
@@ -43,10 +43,14 @@ class Antifonario {
         return $pari?'S24':'S13';
     }
 
-    //$voce: tag del salmo ('65', 'AT47'...) oppure INNO, RES, MAG, BEN, SIM
-    static function cerca($actual,$voce,$altra=false) {
+    //$voce: tag del salmo ('65', 'AT47'...) oppure INNO, RES, MAG, ZAC, SIM; $pos: posizione del salmo (1-5)
+    static function cerca($actual,$voce,$altra=false,$pos='') {
         if (!self::attivo($actual)) return null;
         $d=self::dati();
+        if ($actual['tempo']=='A') {
+            $r=self::avvento($actual,$voce,$pos,$d);
+            if ($r!==false) return $r;
+        }
         $c=self::ciclo($actual,$altra);
         $g=(string)(int)$actual['weekDay'];
         $o=$actual['ora'];
@@ -64,6 +68,61 @@ class Antifonario {
                 return $e;
             }
         }
+        return null;
+    }
+
+    //Avvento: proprio del libro (pp. 23-79). Restituisce false se vale il salterio (antifone dei salmi nelle ferie e a Compieta)
+    protected static function avvento($actual,$voce,$pos,$d) {
+        $o=$actual['ora'];
+        $g=(int)$actual['weekDay'];
+        $w=(int)$actual['settimana'];
+        $md=substr($actual['today'],4,4);
+        $dal17=(substr($md,0,2)=='12' && $md>='1217');
+        $salmo=!in_array($voce,array('INNO','RES','MAG','ZAC','SIM'));
+        $v=($o=='ves1' || $o=='ves2')?'ves':$o;
+        $k=array();
+        //giorno precedente (Primi Vespri della domenica: antifona della data del sabato)
+        $ieri=date('md',strtotime(substr($actual['today'],0,8).' -1 day'));
+
+        if ($o=='terza' || $o=='sesta' || $o=='nona') {
+            //ore minori: come la domenica, un'antifona per l'ora (sul primo salmo); inno dell'ordinario fino al 16 dicembre
+            if ($voce=='INNO') { if (!$dal17) $k[]="AV|O|*|$o|INNO"; }
+            elseif ($salmo && (string)$pos==='1') $k[]="AV|O|dom|$o|ANT";
+        }
+        elseif ($o=='comp') {
+            if ($voce=='RES') $k[]='AV|O|*|comp|RES';
+            else return false;
+        }
+        elseif ($voce=='INNO') {
+            $k[]='AV|O|'.($dal17?'dom17':'dom').'|'.$v.'|INNO';
+        }
+        elseif ($voce=='RES') {
+            if ($md=='1224' && $o=='lodi') $k[]='AV|X|1224|lodi|RES';
+            $k[]='AV|O|'.($g==0?'dom':'fer').'|'.$v.'|RES';
+        }
+        elseif ($voce=='MAG' || $voce=='ZAC') {
+            $a=($o=='ves1')?'*':$actual['anno'];
+            if ($g==0) {
+                if ($o=='ves1' && $w==4) $k[]="AV|X|$ieri|ves|MAG";
+                if ($o=='ves2' && $w==4) $k[]="AV|X|$md|ves|MAG";
+                $k[]="AV|D|$w|$o|$voce|$a";
+                $k[]="AV|D|$w|$o|$voce|*";
+            }
+            else {
+                if ($dal17) $k[]="AV|X|$md|$v|$voce";
+                $k[]="AV|F|$w|$g|$v|$voce";
+            }
+        }
+        elseif ($salmo && $pos!=='' && ($o=='lodi' || $v=='ves')) {
+            //24 dicembre: antifone della vigilia; dal 17 al 23: antifone del giorno della settimana
+            if ($md=='1224' && $o=='lodi') $k[]="AV|X|1224|lodi|p$pos";
+            elseif ($g==0) $k[]="AV|D|$w|lodi|p$pos|*";
+            elseif ($dal17 && $md!='1224') $k[]="AV|G|$g|*|p$pos";
+            else return false;
+        }
+        else return false;
+
+        foreach ($k as $x) if (isset($d[$x])) return $d[$x];
         return null;
     }
 
