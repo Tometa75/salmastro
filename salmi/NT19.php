@@ -40,7 +40,7 @@ $this->closure['load']=function() {
                 array('','2',"e regneranno sopra la terra.")
             ),
             array(
-                array('','+',"L'agnello che fu immolato è degno di potenza,"),
+                array('','+',"L'Agnello che fu immolato è degno di potenza,"),
                 array('','*',"ricchezza, sapienza e forza,"),
                 array('','2',"onore, gloria e benedizione.")
             ),

@@ -45,7 +45,7 @@ $this->closure['load']=function() {
                 array('','*',"Io non ho parlato in segreto,"),
                 array('','2',"in un angolo oscuro della terra."),
                 array('','*',"Non ho detto alla discendenza di Giacobbe:"),
-                array('','2',"Cercatemi in un orrida regione!"),
+                array('','2',"Cercatemi in un'orrida regione!"),
                 array('','*',"Io sono il Signore, che parlo con giustizia,"),
                 array('','2',"che annunzio cose rette.")
             ),

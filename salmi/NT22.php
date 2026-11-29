@@ -45,7 +45,7 @@ $this->closure['load']=function() {
             ),
             array(
                 array('','',"Alleluia."),
-                array('','*',"sono giunte le nozze dell'Agnello;"),
+                array('','*',"Sono giunte le nozze dell'Agnello;"),
                 array('','2',"la sua sposa è pronta."),
             )
         )

@@ -30,7 +30,7 @@ $this->closure['load']=function() {
                 array('','2',"degno di lode e di gloria nei secoli.") 
             ),
             array(
-                array('','*',"Benedetto sei tu, nel tuo tempio santo glorioso,"),
+                array('','*',"Benedetto sei tu nel tuo tempio santo glorioso,"),
                 array('','2',"degno di lode e di gloria nei secoli."),
                 array('','*',"Benedetto sei tu sul trono del tuo regno,"),
                 array('','2',"degno di lode e di gloria nei secoli.") 
@@ -43,7 +43,7 @@ $this->closure['load']=function() {
                 array('','2',"degno di lode e di gloria nei secoli.") 
             ),
             array(
-                array('','*',"Benedite opere tutte del Signore, il Signore,"),
+                array('','*',"Benedite, opere tutte del Signore, il Signore,"),
                 array('','2',"lodatelo ed esaltatelo nei secoli.")
             ),
             array(
