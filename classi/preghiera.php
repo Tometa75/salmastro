@@ -12,6 +12,8 @@ class Preghiera {
     );
 
     protected $litio;
+    //formula latina in canto (Antifonale monastico, pp. 3-20)
+    protected $canto=null;
 
     function __construct($tipo,$caller) {
 
@@ -57,6 +59,8 @@ class Preghiera {
             );
             $this->info['testo']->addBlock($b);
         }
+
+        $this->canto=array(Antifonario::formula($this->litio->actual,'DIA'),'dia');
     }
 
     function setFine() {
@@ -142,6 +146,7 @@ class Preghiera {
                 if ($ora=='ves' && array_key_exists('CEN',$this->litio->vig['evento'])) $alleluia=true;
 
                 $this->setComunita($this->info['testo'],$alleluia?'alleluia':'');
+                $this->canto=array(Antifonario::formula($this->litio->actual,'BEN',$alleluia),'ben');
 
                 //il giorno di Pasqua, invece di Benediciamo il Signore, si può dire "Voi, che dopo i giorni della Passione..." (p. 466)
                 if ($ev=='PAS') {
@@ -237,6 +242,8 @@ class Preghiera {
                 echo $this->info['testo']->draw();
             }
         echo '</div>';
+
+        if ($this->canto) Antifonario::draw($this->canto[0],$this->canto[1]);
 
 
         /*echo '<div>'.json_encode($this->litio->map).'</div>';

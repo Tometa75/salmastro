@@ -126,7 +126,7 @@
   // antifona, inno o responsorio latino dell'Antifonale monastico (classi/antifonario.php)
   function greg(n) {
     var voci = n.querySelectorAll('.salGregVoce'), tipo = n.getAttribute('data-tipo') || 'ant';
-    var nome = { ant: 'Antifona latina', inno: 'Inno', resp: 'Responsorio' }[tipo] || '';
+    var nome = { ant: 'Antifona latina', inno: 'Inno', resp: 'Responsorio', pn: 'Pater noster', dia: 'Tono', ben: 'Benedicamus Domino' }[tipo] || '';
     var h = '<div class="greg" data-tipo="' + esc(tipo) + '" lang="la">';
     if (voci.length > 1) {
       h += '<div class="gsc" role="group" aria-label="Scegli la melodia">';
@@ -138,7 +138,7 @@
     }
     voci.forEach(function (v, i) {
       h += '<div class="gv" data-i="' + i + '"' + (i ? ' hidden' : '') + '>' +
-        '<div class="gsig">' + nome + ' · <b>' + esc(v.getAttribute('data-sigla') || '') + '</b></div>' +
+        '<div class="gsig">' + nome + (v.getAttribute('data-sigla') ? ' · <b>' + esc(v.getAttribute('data-sigla')) + '</b>' : '') + '</div>' +
         '<div class="spart" data-gabc="' + esc(v.getAttribute('data-gabc') || '') + '"></div>';
       v.querySelectorAll('.salGregStrofa').forEach(function (x) { h += '<p class="gst">' + esc(testo(x)) + '</p>'; });
       h += '</div>';
@@ -462,8 +462,8 @@
   // l'antifona d'apertura ha la barra / tra l'inizio e il resto (Salmo::drawAntifona)
   function apertura(el) { return el.matches('p.ant') && /\//.test(el.textContent); }
   function preparaGreg(t) {
-    // inni e responsori: l'italiano o il latino, si cambia quando si vuole
-    t.querySelectorAll('.greg[data-tipo="inno"], .greg[data-tipo="resp"]').forEach(function (g) {
+    // inni, responsori, Pater noster e Deus in adiutorium: l'italiano o il latino, si cambia quando si vuole
+    t.querySelectorAll('.greg[data-tipo="inno"], .greg[data-tipo="resp"], .greg[data-tipo="pn"], .greg[data-tipo="dia"]').forEach(function (g) {
       var sec = g.closest('section'); if (!sec) return;
       var h2 = sec.querySelector(':scope > h2');
       var it = document.createElement('div'); it.className = 'lng-it';

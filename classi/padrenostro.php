@@ -52,6 +52,9 @@ class PadreNostro {
         echo '<div class="salResBlockBody" >';
             echo $this->res->draw();
         echo '</div>';
+
+        //Pater noster latino in canto (Antifonale monastico, p. 13), in alternativa all'italiano
+        Antifonario::draw(Antifonario::formula($this->litio->actual,'PN'),'pn');
     }
 
 }

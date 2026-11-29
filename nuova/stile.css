@@ -349,7 +349,9 @@ h3.ps .ascolta { justify-self: start; margin-left: -6px; }
   border-bottom: 1px solid var(--line);
 }
 #testo section.evang .gblk > .greg[data-tipo="ant"] { margin-top: .2em; }
-.no-greg #testo .greg[data-tipo="ant"], .no-greg #testo .lingua { display: none; }
+.no-greg #testo .greg[data-tipo="ant"], .no-greg #testo .greg[data-tipo="ben"], .no-greg #testo .lingua { display: none; }
+/* Benedicamus Domino in canto, sotto la conclusione di Lodi e Vespri */
+#testo .greg[data-tipo="ben"] { margin-top: .8em; padding-top: .5em; border-top: 1px solid var(--line); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #testo .spart svg { filter: invert(.88); } }
 :root[data-theme="dark"] #testo .spart svg { filter: invert(.88); }
 /* inno latino: lo spartito della prima strofa resta in alto mentre si leggono le altre */
