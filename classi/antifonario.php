@@ -537,6 +537,7 @@ class Antifonario {
         echo '<div class="salGreg" data-tipo="'.$tipo.'">';
         foreach ($voci as $i=>$v) {
             echo '<div class="salGregVoce" data-i="'.$i.'" data-sigla="'.htmlspecialchars($v['s']).'" data-gabc="'.htmlspecialchars($v['g']).'"'.
+                (isset($v['n'])?' data-nome="'.htmlspecialchars($v['n']).'"':'').
                 ' data-fonte="'.htmlspecialchars('Antifonale monastico, p. '.$v['p'].' · melodia: '.$v['f']).'">';
                 echo '<div class="salGregTesto" lang="la">'.htmlspecialchars($v['t']).'</div>';
                 if (isset($v['st'])) {

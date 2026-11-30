@@ -131,7 +131,7 @@
     if (voci.length > 1) {
       h += '<div class="gsc" role="group" aria-label="Scegli la melodia">';
       voci.forEach(function (v, i) {
-        var t = testo(v.querySelector('.salGregTesto') || v).split(/[*,.:;]/)[0].trim();
+        var t = v.getAttribute('data-nome') || testo(v.querySelector('.salGregTesto') || v).split(/[*,.:;]/)[0].trim();
         h += '<button type="button" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + (i ? '<small>oppure</small> ' : '') + esc(t) + '</button>';
       });
       h += '</div>';
