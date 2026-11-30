@@ -11,7 +11,7 @@ class Antifonario {
     protected static function dati() {
         if (self::$dati===null) {
             self::$dati=array();
-            foreach (array('salterio','ordinario','avvento','solennita','formule','natale','quaresima') as $f) {
+            foreach (array('salterio','ordinario','avvento','solennita','formule','natale','quaresima','pasqua') as $f) {
                 $p=SITE_ROOT.'/antifonario/'.$f.'.php';
                 if (file_exists($p)) self::$dati=array_merge(self::$dati,include($p));
             }
@@ -26,6 +26,7 @@ class Antifonario {
         if (!defined('SAL_ANTIFONARIO') || !SAL_ANTIFONARIO) return false;
         if (self::natale($actual)) return true;
         if (self::quaresima($actual)) return true;
+        if (self::pasqua($actual)) return true;
         if (!isset($actual['tempo']) || ($actual['tempo']!='O' && $actual['tempo']!='A')) return false;
         if (self::solennita($actual)) return true;
         if (isset($actual['evento']) && is_array($actual['evento'])) {
@@ -58,6 +59,20 @@ class Antifonario {
         $d=self::dati();
         $nat=self::natale($actual);
         if ($nat) return self::cercaNat($actual,$nat,$voce,$pos,$d);
+        $pas=self::pasqua($actual);
+        if ($pas) {
+            $r=self::cercaPas($actual,$pas,$voce,$pos,$d);
+            if (is_array($r) && isset($r['_salterio'])) {
+                //vale il salterio, con l'alternativa propria del tempo di Pasqua
+                $alt=$r['_salterio'];
+                $e=self::cercaSalterio($actual,$voce,$altra,$d);
+                if ($e===null) return $alt;
+                $e['alt']=array_merge(isset($e['alt'])?$e['alt']:array(),array($alt));
+                return $e;
+            }
+            if ($r!==false) return $r;
+            return self::cercaSalterio($actual,$voce,$altra,$d);
+        }
         $qua=self::quaresima($actual);
         if ($qua) {
             $r=self::cercaQua($actual,$qua,$voce,$pos,$d);
@@ -72,6 +87,11 @@ class Antifonario {
             $r=self::cercaSol($actual,$sol,$voce,$pos,$d);
             if ($r!==false) return $r;
         }
+        return self::cercaSalterio($actual,$voce,$altra,$d);
+    }
+
+    //salterio (settimane I-III / II-IV) e Proprio del Tempo Ordinario
+    protected static function cercaSalterio($actual,$voce,$altra,$d) {
         $c=self::ciclo($actual,$altra);
         $g=(string)(int)$actual['weekDay'];
         $o=$actual['ora'];
@@ -250,6 +270,112 @@ class Antifonario {
         return null;
     }
 
+    //Tempo di Pasqua (libro pp. 241-342): codice del giorno (PAS, PA11-PA16 ottava, PA2-PA7 domeniche, PAwg ferie, ASC, PEN);
+    //false nelle feste e solennità dei santi e se l'utente sceglie una memoria
+    static function pasqua($actual) {
+        $c=isset($actual['evCode'])?$actual['evCode']:'';
+        if ($c=='PEN') return (isset($actual['fesCode']) && $actual['fesCode']!='')?false:'PEN';
+        if (!isset($actual['tempo']) || $actual['tempo']!='P') return false;
+        if (isset($actual['fesCode']) && $actual['fesCode']!='') return false;
+        return preg_match('/^(PAS|PA1[1-6]|PA[2-7]|PA[2-7][1-6]|ASC)$/',$c)?$c:false;
+    }
+
+    //Pasqua: restituisce false dove vale il salterio, array('_salterio'=>x) per il salterio con l'alternativa x,
+    //null dove il libro non dà il latino
+    protected static function cercaPas($actual,$g,$voce,$pos,$d) {
+        $o=$actual['ora'];
+        $a=isset($actual['anno'])?$actual['anno']:'';
+        $ott=($g=='PAS' || preg_match('/^PA1\d$/',$g));     //domenica di Risurrezione e ottava
+        $dom=preg_match('/^PA[2-7]$/',$g);                   //domeniche
+        $fer=preg_match('/^PA([2-7])([1-6])$/',$g,$m);       //ferie
+        $sol=($g=='ASC' || $g=='PEN');
+        $dopo=($g=='PA7' || ($fer && $m[1]=='7'));          //dopo l'Ascensione
+        $wd=(int)$actual['weekDay'];
+        $salmo=!in_array($voce,array('INNO','RES','MAG','ZAC','SIM'));
+        $p=($salmo && $pos!=='' && $pos!==null)?'p'.$pos:'';
+        if ($o=='ves' && ($ott || $dom || $sol) && $wd==0) $o='ves2';
+        $v=($o=='ves1' || $o=='ves2')?'ves':$o;
+        $chiave=function($r) use ($d,$a) {
+            foreach ($r as $x) foreach (array("PA|$x|$a","PA|$x|*") as $k) if (isset($d[$k])) return $d[$k];
+            return null;
+        };
+        //la sera del Sabato santo (Veglia) il libro non dà nulla
+        if ($g=='PAS' && ($o=='ves1' || $o=='comp1')) return null;
+        //Compieta: Alleluia del giorno, In manus pasquale; inno del salterio oppure Iesu, redemptor
+        if ($o=='comp' || $o=='comp1') {
+            if ($g=='PEN') return false;                         //Pentecoste: tutto nel Salterio
+            if ($voce=='RES') return $chiave(array('PAS|comp|RES'));
+            if ($voce=='SIM') return false;                      //antifona al Nunc dimittis: come nel salterio
+            if ($voce=='INNO') {
+                if ($ott) return $chiave(array('PAS|comp|INNO'));
+                $e=$chiave(array('PAS|comp|INNO'));
+                return $e?array('_salterio'=>$e):false;
+            }
+            if (!$salmo) return null;
+            if ((string)$pos!=='1') return null;
+            if ($o=='comp1') return $chiave(array('ODOM|comp|ANT'));   //sabato sera (I Compieta della domenica)
+            if ($ott || $dom || $g=='ASC') return $chiave(array('PAS|comp|ANT'));
+            return $chiave(array("OF$wd|comp|ANT"));
+        }
+        //ore minori
+        if ($o=='terza' || $o=='sesta' || $o=='nona') {
+            if ($voce=='INNO') {
+                if ($g=='PEN' && $o=='terza') return $chiave(array('PEN|terza|INNO'));
+                if ($ott || $g=='PEN') return $chiave(array("PAS|$o|INNO"));
+                $e=$chiave(array("PAS|$o|INNO"));
+                return $e?array('_salterio'=>$e):false;
+            }
+            if (!$salmo) return null;
+            if ((string)$pos!=='1') return null;
+            if ($g=='PEN' && $o=='nona') return $chiave(array('PEN|nona|ANT'));
+            if ($ott || $sol) {
+                //antifona dalle Lodi (2a a Terza, 3a a Sesta, 5a a Nona)
+                $n=array('terza'=>'p2','sesta'=>'p3','nona'=>'p5');
+                return $chiave(array(($ott?'PAS':$g)."|lodi|".$n[$o]));
+            }
+            if ($dom) return $chiave(array("ODOM|$o|ANT"));
+            return $chiave(array("OF$wd|$o|ANT"));
+        }
+        if ($o!='lodi' && $v!='ves') return null;
+        if ($voce=='INNO') {
+            if ($sol) return $chiave(array("$g|$v|INNO"));     //Ascensione: alle Lodi l'inno non è riportato
+            if ($dopo) return ($v=='ves')?$chiave(array('PEN|ves|INNO')):null;
+            if ($ott || $dom) return $chiave(array("PAS|$v|INNO"));
+            return $chiave(array("OFER|$v|INNO"));
+        }
+        if ($voce=='RES') {
+            if ($sol) return $chiave(array("$g|$v|RES"));
+            if ($ott) return $chiave(array("PAS|$v|RES"));
+            if ($dom) return $chiave(array($v=='lodi'?'PAS|lodi|RES':($dopo?'ODOM|ves|RES2':'ODOM|ves|RES')));
+            return $chiave(array(($v=='ves' && $dopo)?'OFER|ves|RES2':"OFER|$v|RES"));
+        }
+        if ($voce=='ZAC' || $voce=='MAG') {
+            if ($o=='ves1') return $chiave(array("$g|ves1|MAG"));
+            return $chiave(array("$g|$v|$voce"));
+        }
+        if (!$salmo || $p=='') return null;
+        //salmodia
+        if ($ott) {
+            if ($v=='lodi') return $chiave(array("PAS|lodi|$p"));
+            $e=$chiave(array("PAS|ves|$p"));
+            //nell'ottava la 5a antifona dei Vespri ha anche l'alternativa Crucifixus surrexit
+            if ($e && $g!='PAS' && $p=='p5' && isset($d['PA|OTT|ves|p5c|*'])) $e['alt']=array_merge(isset($e['alt'])?$e['alt']:array(),array($d['PA|OTT|ves|p5c|*']));
+            return $e;
+        }
+        if ($dom) return $chiave(array("ODOM|lodi|$p"));    //le cinque antifone della domenica, anche ai Vespri
+        if ($sol) return $chiave(($o=='ves1')?array("$g|lodi|$p"):array("$g|$v|$p","$g|lodi|$p"));   //Primi Vespri: antifone delle Lodi
+        //ferie: Alleluia alla 1a e alla 5a, salmi e cantico del Salterio nel mezzo
+        if ($v=='lodi') {
+            if ($p=='p1') return $chiave(array("OF$wd|lodi|ALL1"));
+            if ($p=='p5') return $chiave(array("OF$wd|lodi|ALL3"));
+            if ($p=='p4') return false;
+            return null;
+        }
+        if ($p=='p1') return $chiave(array("OF$wd|ves|ALL1"));
+        if ($p=='p5') return $chiave(array("OF$wd|ves|ALL2"));
+        return null;
+    }
+
     //Tempo di Quaresima (libro pp. 147-240): codice del giorno (CEN, QC4-QC6, QU1-QU5, Qwg, PAL, SS1-SS6); false nelle feste e se l'utente sceglie una memoria
     static function quaresima($actual) {
         if (!isset($actual['tempo']) || $actual['tempo']!='Q') return false;
@@ -389,7 +515,8 @@ class Antifonario {
         $e=($c!='' && isset($actual['evento'][$c]))?$actual['evento'][$c]:array();
         $t=isset($e['tipo'])?$e['tipo']:'';
         $tit=isset($e['titolo'])?$e['titolo']:'';
-        if (preg_match('/^(D|AV|QU|PA)\d+$/',$c) || ((int)$actual['weekDay']==0 && $t!='S' && $t!='F')) $t='D';
+        if (preg_match('/^(D\d+|AV\d|QU\d|PA\d|PA1\d)$/',$c) ||   //domeniche e ottava di Pasqua (le ferie PAwg no)
+            ((int)$actual['weekDay']==0 && $t!='S' && $t!='F')) $t='D';
         elseif ($t!='S' && $t!='F') $t='';
         //memoria o festa scelta dall'utente
         $f=isset($actual['fesCode'])?$actual['fesCode']:'';
@@ -410,6 +537,7 @@ class Antifonario {
         echo '<div class="salGreg" data-tipo="'.$tipo.'">';
         foreach ($voci as $i=>$v) {
             echo '<div class="salGregVoce" data-i="'.$i.'" data-sigla="'.htmlspecialchars($v['s']).'" data-gabc="'.htmlspecialchars($v['g']).'"'.
+                (isset($v['n'])?' data-nome="'.htmlspecialchars($v['n']).'"':'').
                 ' data-fonte="'.htmlspecialchars('Antifonale monastico, p. '.$v['p'].' · melodia: '.$v['f']).'">';
                 echo '<div class="salGregTesto" lang="la">'.htmlspecialchars($v['t']).'</div>';
                 if (isset($v['st'])) {
