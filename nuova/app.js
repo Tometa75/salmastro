@@ -711,6 +711,12 @@
   }
   function chiudiCal() { foglio.hidden = true; document.body.style.overflow = ''; if (ultimoFuoco) ultimoFuoco.focus(); }
   $('btn-cal').addEventListener('click', apriCal);
+  // torna al giorno di oggi e all'ora di adesso, come quando si apre il sito
+  $('btn-oggi').addEventListener('click', function () {
+    st.today = ''; st.festa = ''; st.alt = {}; st.ora = ''; st.gruppo = ''; st.scelta = false;
+    try { history.pushState({ s: 1 }, '', location.pathname); } catch (e) {}
+    caricaGiorno(); window.scrollTo({ top: 0 });
+  });
   $('giorno').addEventListener('click', apriCal);
   $('cal-chiudi').addEventListener('click', chiudiCal);
   $('cal-oggi').addEventListener('click', function () {
