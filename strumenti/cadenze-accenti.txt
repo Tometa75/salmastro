@@ -1,0 +1,4 @@
+# Correzioni a mano degli accenti per la colorazione della finale dei salmi (strumenti/cadenze.py).
+# Una parola per riga, con l'accento sulla vocale tonica, quando il dizionario automatico sbaglia.
+# Esempi:  prìncipi   (i capi)      princìpi  (gli inizi)
+# Dopo una modifica: python3 strumenti/cadenze.py

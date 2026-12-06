@@ -96,6 +96,14 @@ $v=function($f) { return @filemtime(SITE_ROOT.'/'.$f); };
                 </div>
                 <span class="nota-opz">Sotto le antifone italiane, l'antifona latina con lo spartito e la finale del salmo; inni e responsori anche in latino.</span>
             </div>
+            <div class="gruppo">
+                <span class="et">Finale del salmo colorata</span>
+                <div class="seg" id="opz-fin" role="group" aria-label="Finale del salmo colorata">
+                    <button type="button" data-v="1" aria-pressed="true">Sì</button>
+                    <button type="button" data-v="0" aria-pressed="false">No</button>
+                </div>
+                <span class="nota-opz">Dopo l'asterisco, in rosso le sillabe su cui si canta la finale del tono (Euouae), con gli accenti sottolineati. Solo con l'antifona latina.</span>
+            </div>
 <?php } ?>
             <div class="gruppo">
                 <span class="et">Canto gregoriano di sottofondo</span>
@@ -149,6 +157,6 @@ $v=function($f) { return @filemtime(SITE_ROOT.'/'.$f); };
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="nuova/app.js?v=<?php echo $v('nuova/app.js'); ?>"></script>
+<script src="nuova/app.js?v=<?php echo $v('nuova/app.js'); ?>"<?php if (SAL_ANTIFONARIO) echo ' data-cadenze="nuova/cadenze.json?v='.$v('nuova/cadenze.json').'"'; ?>></script>
 </body>
 </html>
