@@ -390,3 +390,17 @@ h3.ps .ascolta { justify-self: start; margin-left: -6px; }
 .mus-pent { color: var(--ink); min-height: 80px; min-width: 0; }
 .mus-pent svg { display: block; max-width: 100%; height: auto; overflow: visible; }
 .mus .gst { margin: 0 0 .6em; font-style: italic; font-size: calc(1rem * var(--scala)); }
+/* vista Musica: ascolto */
+.mus-play { margin-top: 2px; }
+.mus-play button { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 5px 12px; font: 600 .78rem var(--f-ui); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.mus-play button:hover { background: var(--surface); }
+.mus-play button svg { width: 14px; height: 14px; }
+.mus-play .mus-suona { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.mus-play .mus-suona:hover { background: var(--ink); opacity: .9; }
+.mus-play .mus-rip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.mus-vel { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--muted); }
+.mus-vel input { width: 96px; accent-color: var(--rubric); }
+.mus-stato { font-size: .8rem; color: var(--muted); }
+.mus-pent .abcjs-note, .mus-pent .abcjs-lyric { cursor: pointer; }
+.mus-pent .mus-suona-nota, .mus-pent .mus-suona-nota * { fill: var(--rubric); stroke: var(--rubric); }
+.mus.in-ascolto { background: color-mix(in srgb, var(--giorno, var(--tempo)) 7%, transparent); border-radius: 12px; margin-inline: -10px; padding-inline: 10px; }

@@ -190,8 +190,10 @@
   }
 
   // ================================================================ nomi delle note
-  var NOME_IT = ['Do', 'Do♯', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'La♭', 'La', 'Si♭', 'Si'];
-  function nomeNota(m) { return NOME_IT[((m % 12) + 12) % 12]; }
+  var NOME_B = ['Do', 'Re♭', 'Re', 'Mi♭', 'Mi', 'Fa', 'Sol♭', 'Sol', 'La♭', 'La', 'Si♭', 'Si'];
+  var NOME_D = ['Do', 'Do♯', 'Re', 'Re♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'];
+  // con i diesis in chiave la nota si chiama col diesis, come sul pentagramma
+  function nomeNota(m, diesis) { return (diesis ? NOME_D : NOME_B)[((m % 12) + 12) % 12]; }
 
   var API = { abc: abc, analizza: analizza, nomeNota: nomeNota };
   if (typeof module !== 'undefined' && module.exports) { module.exports = API; return; }
@@ -242,7 +244,7 @@
         out.push({
           tipo: tipo, nome: NOMI_TIPO[tipo] || 'Canto', dove: dove, sigla: sig ? testo(sig) : '',
           alt: bott.length > 1 ? testo(bott[i]).replace(/^oppure\s*/, '') : '', oppure: i > 0,
-          gabc: gabc, strofe: Array.prototype.map.call(v.querySelectorAll('.gst'), testo), tr: 0
+          gabc: gabc, strofe: Array.prototype.map.call(v.querySelectorAll('.gst'), testo), tr: 0, vel: 100, rip: false
         });
       });
     });
@@ -278,6 +280,7 @@
     doc.querySelectorAll('.vista button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === vista ? 'true' : 'false'); });
   }
   function imposta(v) {
+    if (v !== 'musica') ferma();
     vista = v;
     root.classList.toggle('vista-musica', v === 'musica');
     var t = $('testo'), m = contenitore();
@@ -313,6 +316,13 @@
           '<button type="button" class="mus-b" data-d="1" aria-label="Un semitono più alto">+</button>' +
           '<button type="button" class="mus-zero" hidden>Originale</button>' +
           '<span class="mus-parte"></span></div>' +
+          '<div class="mus-ctl mus-play" role="group" aria-label="Ascolto">' +
+          '<button type="button" class="mus-suona" data-az="suona">' + ICONA_PLAY + '<span>Ascolta</span></button>' +
+          '<button type="button" class="mus-ferma" data-az="ferma" hidden>Ferma</button>' +
+          '<button type="button" class="mus-nota1" data-az="nota">Nota di partenza</button>' +
+          '<label class="mus-vel">Velocità <input type="range" min="50" max="160" step="10" value="' + p.vel + '" aria-label="Velocità"></label>' +
+          '<button type="button" class="mus-rip" data-az="ripeti" aria-pressed="false">Ripeti</button>' +
+          '<span class="mus-stato" aria-live="polite"></span></div>' +
           (p.prova ? '<div class="mus-prova">' + esc(p.prova) + '</div><div class="spart" data-gabc="' + esc(p.gabc) + '"></div>' : '') +
           '<div class="mus-pent"></div>' +
           p.strofe.map(function (s) { return '<p class="gst">' + esc(s) + '</p>'; }).join('') +
@@ -324,11 +334,36 @@
     doc.addEventListener('click', function (e) {
       var b = e.target.closest('.mus .mus-b, .mus .mus-zero'); if (!b) return;
       var a = b.closest('.mus'), p = pezzi[+a.dataset.i]; if (!p) return;
+      ferma();
       if (b.classList.contains('mus-zero')) p.tr = 0;
       else p.tr = Math.max(-12, Math.min(12, p.tr + parseInt(b.dataset.d, 10)));
       disegna(a, p, true);
     });
   }
+
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest('.mus [data-az]'); if (!b) return;
+    var a = b.closest('.mus'), p = pezzi[+a.dataset.i]; if (!p) return;
+    var az = b.dataset.az;
+    if (az === 'suona') {
+      if (player && player.p === p && player.stato === 'suona') pausa();
+      else if (player && player.p === p && player.stato === 'pausa') riprendi();
+      else suona(a, p, 0);
+    } else if (az === 'ferma') ferma();
+    else if (az === 'nota') notaPartenza(p);
+    else if (az === 'ripeti') { p.rip = !p.rip; b.setAttribute('aria-pressed', p.rip ? 'true' : 'false'); }
+  });
+  doc.addEventListener('change', function (e) {
+    var r = e.target.closest('.mus-vel input'); if (!r) return;
+    var a = r.closest('.mus'), p = pezzi[+a.dataset.i]; if (!p) return;
+    p.vel = +r.value;
+    // a melodia in corso si riparte dallo stesso punto con la nuova velocità
+    if (player && player.p === p && player.stato !== 'carica') {
+      var ms = player.timer ? player.timer.currentMillisecond() * player.qpm / (p.vel / 2) : 0;
+      var era = player.stato;
+      suona(a, p, ms, era === 'pausa');
+    }
+  });
 
   function disegnaTutto() {
     var m = contenitore();
@@ -348,6 +383,8 @@
     var firma = w + '|' + p.tr + '|' + scala;
     if (!w || (!forza && d.dataset.w === firma)) return;
     d.dataset.w = firma;
+    if (player && player.p === p) ferma();
+    p.prima = null;
     // abcjs disegna su una larghezza "virtuale", poi il disegno si adatta alla scheda (sul telefono un po' più piccolo)
     var sc = Math.max(0.7, Math.min(1.15, (w < 520 ? 0.82 : 1) * scala));
     var larg = Math.floor(w / sc) - 12;
@@ -359,16 +396,20 @@
       // se il testo sotto le note esce dal rigo, si va a capo prima e si ridisegna (al massimo tre volte)
       for (var giro = 0; giro < 3; giro++) {
         r = abc(p.gabc, { larghezza: stima });
-        glob.ABCJS.renderAbc(d, r.abc, {
+        p.tune = glob.ABCJS.renderAbc(d, r.abc, {
+          clickListener: function (el) { daNota(a, p, el); },
           staffwidth: larg, responsive: 'resize', visualTranspose: p.tr, paddingleft: 0, paddingright: 0, paddingtop: 4, paddingbottom: 4,
-          foregroundColor: 'currentColor', add_classes: true,
+          foregroundColor: 'currentColor', selectionColor: 'currentColor', add_classes: true,
           format: { vocalfont: 'Literata 14', annotationfont: 'Lato 12' }
-        });
+        })[0];
         var fuori = sporge(d, sc);
         if (fuori <= 0) break;
         stima = Math.floor(stima * larg / (larg + fuori + 10));
       }
-      a.querySelector('.mus-parte').textContent = r.prima != null ? 'parte da ' + nomeNota(r.prima + p.tr) : '';
+      p.prima = r.prima;
+      var ks = p.tune && p.tune.getKeySignature ? p.tune.getKeySignature() : null;
+      var diesis = !!(ks && ks.accidentals && ks.accidentals.length && ks.accidentals[0].acc === 'sharp');
+      a.querySelector('.mus-parte').textContent = r.prima != null ? 'parte da ' + nomeNota(r.prima + p.tr, diesis) : '';
       var svg = d.querySelector('svg'); if (svg) svg.setAttribute('aria-label', 'Pentagramma: ' + (p.alt || incipit(p)));
     } catch (e) {
       d.innerHTML = '<span class="nota">Questa melodia non si riesce a scrivere in note moderne.</span>';
@@ -384,6 +425,126 @@
     return (max - dx) / sc;
   }
 
+  // ================================================================ ascolto (suono d'organo, campioni in nuova/organo/)
+  var ICONA_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  var ICONA_PAUSA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  var SUONI = 'nuova/organo/', ORGANO = 19;    // General MIDI: Church organ
+  var player = null;          // la melodia che suona: una sola alla volta
+
+  function contesto() {
+    var A = glob.AudioContext || glob.webkitAudioContext;
+    if (!A) return null;
+    if (!glob.abcjsAudioContext) glob.ABCJS.synth.registerAudioContext(new A());
+    var c = glob.abcjsAudioContext;
+    if (c.state === 'suspended' && c.resume) c.resume();     // Safari: il suono parte solo dopo un tocco
+    return c;
+  }
+  function stato(pl) {
+    var a = pl ? pl.a : null;
+    doc.querySelectorAll('.mus').forEach(function (x) {
+      var mio = x === a, st = mio ? pl.stato : '';
+      var b = x.querySelector('.mus-suona');
+      if (!b) return;
+      b.innerHTML = (st === 'suona' ? ICONA_PAUSA + '<span>Pausa</span>' : ICONA_PLAY + '<span>' + (st === 'pausa' ? 'Riprendi' : 'Ascolta') + '</span>');
+      b.setAttribute('aria-pressed', st === 'suona' ? 'true' : 'false');
+      x.querySelector('.mus-ferma').hidden = !(st === 'suona' || st === 'pausa');
+      x.querySelector('.mus-stato').textContent = st === 'carica' ? 'Preparo il suono…' : (mio && pl.errore) || '';
+      x.classList.toggle('in-ascolto', st === 'suona' || st === 'pausa');
+    });
+  }
+  function evidenzia(pl, els) {
+    pl.a.querySelectorAll('.mus-suona-nota').forEach(function (e) { e.classList.remove('mus-suona-nota'); });
+    var primo = null;
+    (els || []).forEach(function (g) { g.forEach(function (e) { e.classList.add('mus-suona-nota'); primo = primo || e; }); });
+    // la nota che suona resta sullo schermo
+    if (primo) {
+      var r = primo.getBoundingClientRect(), h = glob.innerHeight;
+      if (r.top < 90 || r.bottom > h - 40) primo.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }
+  // msDa: da dove partire (millisecondi); fermo: prepara e resta in pausa lì
+  function suona(a, p, msDa, fermo) {
+    ferma();
+    if (!glob.ABCJS || !p.tune) return;
+    var ctx = contesto();
+    if (!ctx || !glob.ABCJS.synth.supportsAudio()) { var s0 = a.querySelector('.mus-stato'); if (s0) s0.textContent = 'Questo browser non può suonare.'; return; }
+    var qpm = p.vel / 2;      // la velocità è in crome al minuto, abcjs conta le semiminime
+    var pl = { a: a, p: p, stato: 'carica', qpm: qpm, synth: new glob.ABCJS.synth.CreateSynth() };
+    player = pl; stato(pl);
+    pl.synth.init({
+      visualObj: p.tune, audioContext: ctx,
+      options: { soundFontUrl: SUONI, program: ORGANO, midiTranspose: p.tr, qpm: qpm, soundFontVolumeMultiplier: 2.5 }
+    }).then(function () { return pl.synth.prime(); }).then(function () {
+      if (player !== pl) return;
+      pl.timer = new glob.ABCJS.TimingCallbacks(p.tune, {
+        qpm: qpm,
+        eventCallback: function (ev) {
+          if (player !== pl) return;
+          if (!ev) { finito(pl); return; }
+          evidenzia(pl, ev.elements);
+        }
+      });
+      var sec = (msDa || 0) / 1000;
+      if (fermo) { pl.synth.seek(sec, 'seconds'); pl.timer.setProgress(sec, 'seconds'); pl.stato = 'pausa'; stato(pl); return; }
+      if (sec) pl.synth.seek(sec, 'seconds');
+      pl.synth.start();
+      pl.timer.start(sec || undefined, 'seconds');
+      pl.stato = 'suona'; stato(pl);
+    }).catch(function (e) {
+      if (player !== pl) return;
+      pl.stato = ''; pl.errore = 'Il suono non si è caricato. Controlla la connessione.'; stato(pl); player = null;
+      if (glob.console) console.warn('musica audio', e);
+    });
+  }
+  function finito(pl) {
+    if (pl.p.rip) {          // ripeti: si ricomincia da capo, dopo un respiro
+      pl.synth.stop(); pl.timer.stop();
+      setTimeout(function () {
+        if (player !== pl) return;
+        pl.synth.seek(0, 'seconds'); pl.synth.start(); pl.timer.start(0);
+      }, 900);
+      return;
+    }
+    setTimeout(function () { if (player === pl) ferma(); }, 600);
+  }
+  function pausa() {
+    var pl = player; if (!pl || pl.stato !== 'suona') return;
+    var sec = pl.synth.pause();
+    pl.timer.pause();
+    pl.sec = sec; pl.stato = 'pausa'; stato(pl);
+  }
+  function riprendi() {
+    var pl = player; if (!pl || pl.stato !== 'pausa') return;
+    contesto();
+    pl.synth.resume(); pl.timer.start();
+    pl.stato = 'suona'; stato(pl);
+  }
+  function ferma() {
+    var pl = player; player = null;
+    if (pl) {
+      try { if (pl.synth) pl.synth.stop(); } catch (e) {}
+      try { if (pl.timer) pl.timer.stop(); } catch (e) {}
+      pl.a.querySelectorAll('.mus-suona-nota').forEach(function (e) { e.classList.remove('mus-suona-nota'); });
+    }
+    stato(null);
+  }
+  // toccando una nota si ascolta da lì
+  function daNota(a, p, el) {
+    if (!el || el.el_type !== 'note' || !p.tune) return;
+    var qpm = p.vel / 2;
+    p.tune.setTiming(qpm);
+    var ms = el.currentTrackMilliseconds;
+    if (Array.isArray(ms)) ms = ms[0];
+    if (typeof ms !== 'number') return;
+    suona(a, p, ms);
+  }
+  function notaPartenza(p) {
+    if (!glob.ABCJS || p.prima == null) return;
+    var ctx = contesto(); if (!ctx) return;
+    glob.ABCJS.synth.playEvent([{ pitch: p.prima + p.tr, volume: 105, start: 0, duration: 1, instrument: ORGANO, gap: 0 }], [], 1800, SUONI)
+      .catch(function (e) { if (glob.console) console.warn('musica nota', e); });
+  }
+
   var rafLarg = 0;
   glob.addEventListener('resize', function () {
     if (vista !== 'musica' || rafLarg) return;
@@ -392,6 +553,7 @@
 
   // chiamata da app.js ogni volta che il testo di un'ora è pronto
   function prepara(t, testa) {
+    ferma();
     pezzi = raccogli(t);
     var m = contenitore(); m.innerHTML = '';
     interruttore(testa);
@@ -407,7 +569,7 @@
   // per la pagina di controllo: mostra un elenco di melodie già pronto
   API.mostra = function (el, lista) {
     esterno = el; vista = 'musica';
-    pezzi = lista.map(function (p) { return Object.assign({ tipo: 'ant', nome: 'Antifona', dove: '', sigla: '', alt: '', oppure: false, strofe: [], tr: 0 }, p); });
+    pezzi = lista.map(function (p) { return Object.assign({ tipo: 'ant', nome: 'Antifona', dove: '', sigla: '', alt: '', oppure: false, strofe: [], tr: 0, vel: 100, rip: false }, p); });
     schede(); disegnaTutto();
   };
   API.ridisegna = function () { if (vista === 'musica') disegnaTutto(); };
