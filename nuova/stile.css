@@ -342,14 +342,16 @@ h3.ps .ascolta { justify-self: start; margin-left: -6px; }
 #testo .gsc button[aria-pressed="true"], #testo .lingua button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 #testo .gsc button[aria-pressed="true"] small { color: inherit; }
 #testo .lingua { display: flex; gap: 6px; margin: -.2em 0 .8em; }
-/* l'antifona latina resta in alto, sotto la barra delle ore, finché non finisce il salmo */
-#testo .gblk > .greg[data-tipo="ant"] {
+/* l'antifona latina scorre con il testo; resta in alto, sotto la barra delle ore, solo la riga della finale (Euouae) finché non finisce il salmo */
+#testo .gblk > .greg[data-tipo="ant"] { margin: 0 0 .2em; }
+#testo section.evang .gblk > .greg[data-tipo="ant"] { margin-top: .2em; }
+#testo .gblk > .geuw {
   position: sticky; top: var(--oreh, 58px); z-index: 3; background: var(--paper);
-  margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) .6em; padding: 6px max(16px, env(safe-area-inset-left, 0px)) 0;
+  margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) .6em; padding: 4px max(16px, env(safe-area-inset-left, 0px)) 0;
   border-bottom: 1px solid var(--line);
 }
-#testo section.evang .gblk > .greg[data-tipo="ant"] { margin-top: .2em; }
-.no-greg #testo .greg[data-tipo="ant"], .no-greg #testo .greg[data-tipo="ben"], .no-greg #testo .lingua { display: none; }
+#testo .geuw .spart { min-height: 0; padding-bottom: 6px; }
+.no-greg #testo .greg[data-tipo="ant"], .no-greg #testo .geuw, .no-greg #testo .greg[data-tipo="ben"], .no-greg #testo .lingua { display: none; }
 /* Benedicamus Domino in canto, sotto la conclusione di Lodi e Vespri */
 #testo .greg[data-tipo="ben"] { margin-top: .8em; padding-top: .5em; border-top: 1px solid var(--line); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #testo .spart svg { filter: invert(.88); } }

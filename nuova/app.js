@@ -136,14 +136,25 @@
       });
       h += '</div>';
     }
+    var eu = '';
     voci.forEach(function (v, i) {
+      var gabc = v.getAttribute('data-gabc') || '', fin = tipo === 'ant' ? finale(gabc) : null;
+      if (fin) { gabc = fin[0]; eu += '<div class="geu" data-i="' + i + '"' + (i ? ' hidden' : '') + '><div class="spart" data-nodc="1" data-gabc="' + esc(fin[1]) + '"></div></div>'; }
       h += '<div class="gv" data-i="' + i + '"' + (i ? ' hidden' : '') + '>' +
         '<div class="gsig">' + nome + (v.getAttribute('data-sigla') ? ' · <b>' + esc(v.getAttribute('data-sigla')) + '</b>' : '') + '</div>' +
-        '<div class="spart" data-gabc="' + esc(v.getAttribute('data-gabc') || '') + '"></div>';
+        '<div class="spart" data-gabc="' + esc(gabc) + '"></div>';
       v.querySelectorAll('.salGregStrofa').forEach(function (x) { h += '<p class="gst">' + esc(testo(x)) + '</p>'; });
       h += '</div>';
     });
-    return h + '</div>';
+    // la finale (Euouae) va su una riga a parte, subito dopo l'antifona: è l'unica cosa che resta in alto durante il salmo
+    return h + '</div>' + (eu ? '<div class="geuw" lang="la">' + eu + '</div>' : '');
+  }
+  // divide il gabc dell'antifona dalla finale Euouae (dopo la doppia barra), che riceve la stessa chiave
+  function finale(g) {
+    var m = /\(::\s*\)\s*(?=E(?:<[^>]*>)*\s*\([^)]*\)\s*u\s*\()/.exec(g), k = /\(([cf]b?[1-4])\)/.exec(g);
+    if (!m || !k || k.index > m.index) return null;
+    var i = m.index + m[0].length;
+    return [g.slice(0, i).trim(), '(' + k[1] + ') ' + g.slice(i).trim()];
   }
 
   function nodo(n, out) {
@@ -496,6 +507,8 @@
         var b = e.target.closest('button'); if (!b) return;
         sc.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         sc.parentNode.querySelectorAll('.gv').forEach(function (v) { v.hidden = v.dataset.i !== b.dataset.i; });
+        var eu = sc.parentNode.nextElementSibling;
+        if (eu && eu.matches('.geuw')) eu.querySelectorAll('.geu').forEach(function (v) { v.hidden = v.dataset.i !== b.dataset.i; });
         disegnaSpartiti(t);
       });
     });
@@ -549,7 +562,7 @@
       var font = (getComputedStyle(d).fontFamily.split(',')[0] || 'serif').replace(/["']/g, '').trim();
       c.lyricTextFont = font; c.dropCapTextFont = font; c.annotationTextFont = font; c.neumeLineColor = "#000";
       c.lyricTextSize = Math.round(14 * st.scala); c.dropCapTextSize = Math.round(34 * st.scala);
-      var s = exsurge.Gabc.loadChantScore(c, gabcPerExsurge(d.dataset.gabc), true);
+      var s = exsurge.Gabc.loadChantScore(c, gabcPerExsurge(d.dataset.gabc), !d.dataset.nodc);
       s.performLayout(c, function () {
         s.layoutChantLines(c, w, function () { d.innerHTML = s.createDrawable(c); });
       });
