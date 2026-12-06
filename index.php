@@ -149,6 +149,7 @@ $v=function($f) { return @filemtime(SITE_ROOT.'/'.$f); };
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
+<script src="nuova/musica.js?v=<?php echo $v('nuova/musica.js'); ?>"></script>
 <script src="nuova/app.js?v=<?php echo $v('nuova/app.js'); ?>"></script>
 </body>
 </html>

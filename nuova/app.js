@@ -449,6 +449,8 @@
       mostraBvm(k);
       bvm.forEach(function (b) { b.addEventListener('click', function () { st.bvm = b.dataset.bvm; mostraBvm(b.dataset.bvm); }); });
     }
+    // vista Musica: le melodie dell'ora in chiave di violino (nuova/musica.js)
+    if (window.SalmastroMusica) window.SalmastroMusica.prepara(t, $('testa-ora'));
     var o = trovaOra(st.ora);
     $('indice').innerHTML = '<div class="et">' + esc(o ? o.titolo : '') + '</div>' +
       idx.map(function (x) { return '<a href="#' + x.id + '" data-salta="' + x.id + '">' + esc(x.n) + '</a>'; }).join('');
@@ -517,6 +519,7 @@
   function applicaGreg() {
     root.classList.toggle('no-greg', st.greg !== '1');
     applicaLingua();
+    if (window.SalmastroMusica && $('testo').firstChild) window.SalmastroMusica.aggiorna();
   }
   function applicaLingua() {
     var t = $('testo'), l = st.greg === '1' ? st.lingua : 'it';
@@ -623,7 +626,7 @@
   }
   function applicaTema() { if (st.tema === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', st.tema); }
   var SCALE = [0.85, 0.92, 1, 1.1, 1.2, 1.35, 1.5, 1.7];
-  function applicaScala() { root.style.setProperty('--scala', st.scala); $('perc').textContent = Math.round(st.scala * 100) + '%'; disegnaSpartiti($('testo')); altezzaOre(); }
+  function applicaScala() { root.style.setProperty('--scala', st.scala); $('perc').textContent = Math.round(st.scala * 100) + '%'; disegnaSpartiti($('testo')); altezzaOre(); if (window.SalmastroMusica) window.SalmastroMusica.ridisegna(); }
   function passo(d) {
     var i = SCALE.indexOf(Number(st.scala)); if (i < 0) i = 2;
     i = Math.max(0, Math.min(SCALE.length - 1, i + d)); st.scala = SCALE[i]; applicaScala(); salvaPref();
