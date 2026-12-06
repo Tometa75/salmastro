@@ -11,7 +11,7 @@
   // ---------------------------------------------------------------- stato
   var st = {
     today: '', ora: '', festa: '', gruppo: '', scelta: false,
-    ctx: 'solo', inv: '0', scala: 1, tema: 'auto', greg: '1', lingua: 'la',
+    ctx: 'solo', inv: '0', scala: 1, tema: 'auto', greg: '1', lingua: 'la', fin: '1',
     alt: {}, bvm: null
   };
   var G = null;            // dati del giorno (giorno.php)
@@ -20,11 +20,11 @@
   function leggiPref() {
     try {
       var s = JSON.parse(localStorage.getItem('salmastro') || '{}');
-      ['ctx', 'inv', 'scala', 'tema', 'greg', 'lingua'].forEach(function (k) { if (s[k] != null) st[k] = s[k]; });
+      ['ctx', 'inv', 'scala', 'tema', 'greg', 'lingua', 'fin'].forEach(function (k) { if (s[k] != null) st[k] = s[k]; });
     } catch (e) {}
   }
   function salvaPref() {
-    try { localStorage.setItem('salmastro', JSON.stringify({ ctx: st.ctx, inv: st.inv, scala: st.scala, tema: st.tema, greg: st.greg, lingua: st.lingua })); } catch (e) {}
+    try { localStorage.setItem('salmastro', JSON.stringify({ ctx: st.ctx, inv: st.inv, scala: st.scala, tema: st.tema, greg: st.greg, lingua: st.lingua, fin: st.fin })); } catch (e) {}
   }
 
   // ---------------------------------------------------------------- utilità
@@ -140,7 +140,7 @@
     voci.forEach(function (v, i) {
       var gabc = v.getAttribute('data-gabc') || '', fin = tipo === 'ant' ? finale(gabc) : null;
       if (fin) { gabc = fin[0]; eu += '<div class="geu" data-i="' + i + '"' + (i ? ' hidden' : '') + '><div class="spart" data-nodc="1" data-gabc="' + esc(fin[1]) + '"></div></div>'; }
-      h += '<div class="gv" data-i="' + i + '"' + (i ? ' hidden' : '') + '>' +
+      h += '<div class="gv" data-i="' + i + '" data-sigla="' + esc(v.getAttribute('data-sigla') || '') + '"' + (i ? ' hidden' : '') + '>' +
         '<div class="gsig">' + nome + (v.getAttribute('data-sigla') ? ' · <b>' + esc(v.getAttribute('data-sigla')) + '</b>' : '') + '</div>' +
         '<div class="spart" data-gabc="' + esc(gabc) + '"></div>';
       v.querySelectorAll('.salGregStrofa').forEach(function (x) { h += '<p class="gst">' + esc(testo(x)) + '</p>'; });
@@ -512,14 +512,62 @@
         var eu = sc.parentNode.nextElementSibling;
         if (eu && eu.matches('.geuw')) eu.querySelectorAll('.geu').forEach(function (v) { v.hidden = v.dataset.i !== b.dataset.i; });
         disegnaSpartiti(t);
+        coloraFinali(t);
       });
     });
     applicaLingua();
+    coloraFinali(t);
   }
   function applicaGreg() {
     root.classList.toggle('no-greg', st.greg !== '1');
     applicaLingua();
+    coloraFinali($('testo'));
     if (window.SalmastroMusica && $('testo').firstChild) window.SalmastroMusica.aggiorna();
+  }
+
+  // finale del salmo colorata: nel secondo emistichio, le sillabe su cui si canta la finale del tono (Euouae),
+  // con gli accenti sottolineati. Il tono è quello dell'antifona latina del blocco; sillabe e accenti delle righe
+  // sono in nuova/cadenze.json (strumenti/cadenze.py), i testi restano com'erano.
+  var cadUrl = (document.currentScript && document.currentScript.getAttribute('data-cadenze')) || '', cad = null;
+  function caricaCadenze() {
+    if (!cad) cad = fetch(cadUrl).then(function (r) { if (!r.ok) throw r; return r.json(); }).catch(function (e) { cad = null; throw e; });
+    return cad;
+  }
+  function coloraFinali(t) {
+    if (!cadUrl || !t) return;
+    t.querySelectorAll('.v.b[data-o]').forEach(function (v) { v.innerHTML = v.dataset.o; v.removeAttribute('data-o'); });
+    if (st.greg !== '1' || st.fin !== '1') return;
+    caricaCadenze().then(function (C) {
+      t.querySelectorAll('.gblk').forEach(function (blk) {
+        var g = blk.querySelector('.greg[data-tipo="ant"]');
+        if (!g) return;
+        var h2 = blk.closest('section') && blk.closest('section').querySelector('h2');
+        if (h2 && /^Cantico d/.test(h2.textContent)) return;   // Benedictus, Magnificat: hanno i toni dei cantici
+        var gv = Array.prototype.filter.call(g.querySelectorAll('.gv'), function (x) { return !x.hidden; })[0];
+        var k = gv ? C.toni[(gv.dataset.sigla || '').split(/\s+/)[0]] : null;
+        if (k == null) return;
+        blk.querySelectorAll('.v.b').forEach(function (v) { if (!v.dataset.o) coloraRiga(v, C.righe, k); });
+      });
+    }).catch(function () {});
+  }
+  function coloraRiga(v, righe, k) {
+    var n = null;
+    v.childNodes.forEach(function (c) { if (c.nodeType === 3 && (!n || c.nodeValue.length > n.nodeValue.length)) n = c; });
+    if (!n) return;
+    var x = n.nodeValue, lead = x.length - x.replace(/^\s+/, '').length, tx = x.trim(), e = righe[tx];
+    if (!e || !e[1 + k] || !e[1 + k].length) return;
+    // c = [prima sillaba che lascia la nota di recita, accento/i..., prima delle sei sillabe dell'Euouae]
+    var b = e[0], c = e[1 + k], e6 = c[c.length - 1], acc = c.slice(1, -1), da = b[e6];
+    var h = esc(x.slice(0, lead) + tx.slice(0, da)) + '<span class="fin">';
+    for (var i = e6; i < b.length; i++) {
+      var s = esc(tx.slice(b[i], i + 1 < b.length ? b[i + 1] : tx.length));
+      h += acc.indexOf(i) >= 0 ? '<span class="acc">' + s + '</span>' : i < c[0] ? '<span class="rec">' + s + '</span>' : s;
+    }
+    h += '</span>' + esc(x.slice(lead + tx.length));
+    v.dataset.o = v.innerHTML;
+    var sp = document.createElement('span'); sp.innerHTML = h;
+    while (sp.firstChild) v.insertBefore(sp.firstChild, n);
+    v.removeChild(n);
   }
   function applicaLingua() {
     var t = $('testo'), l = st.greg === '1' ? st.lingua : 'it';
@@ -875,6 +923,7 @@
   seg('opz-ctx', 'ctx', function () { caricaTesto(); });
   seg('opz-tema', 'tema', applicaTema);
   if ($('opz-greg')) seg('opz-greg', 'greg', applicaGreg);
+  if ($('opz-fin')) seg('opz-fin', 'fin', function () { coloraFinali($('testo')); });
   applicaGreg(); altezzaOre();
   daUrl();
   caricaGiorno();

@@ -363,6 +363,11 @@ h3.ps .ascolta { justify-self: start; margin-left: -6px; }
   border-bottom: 1px solid var(--line); margin-bottom: .6em;
 }
 
+/* finale del salmo colorata (nuova/app.js, coloraFinali): sillabe della finale del tono e accenti */
+.v .fin { color: var(--rubric); }
+.v .fin .rec { opacity: .6; }   /* sillabe dell'Euouae ancora sulla nota di recita */
+.v .fin .acc { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; font-weight: 600; }
+
 /* vista Musica (nuova/musica.js): le melodie dell'ora in chiave di violino, per l'organo */
 .vista { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .vista .ora-tit { margin-top: 0; }
