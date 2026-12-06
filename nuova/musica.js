@@ -303,7 +303,9 @@
   function schede() {
     var m = contenitore();
     if (!pezzi.length) { m.innerHTML = '<p class="stato">Quest’ora non ha melodie latine.</p>'; return; }
-    m.innerHTML = '<p class="mus-nota">Melodie dell’Antifonale monastico in chiave di violino. Ogni brano si traspone per conto suo; il do della chiave gregoriana è il Do.</p>' +
+    m.innerHTML = '<div class="mus-barra"><p class="mus-nota">Melodie dell’Antifonale monastico in chiave di violino. Ogni brano si traspone per conto suo; il do della chiave gregoriana è il Do.</p>' +
+      '<button type="button" class="mus-stampa" data-az="stampa">' + ICONA_STAMPA + 'Stampa / PDF</button></div>' +
+      intestazioneStampa() +
       pezzi.map(function (p, i) {
         return '<article class="mus" data-i="' + i + '">' +
           '<header><div class="mus-dove">' + esc(p.dove || p.nome) + '</div>' +
@@ -324,6 +326,7 @@
           '<button type="button" class="mus-rip" data-az="ripeti" aria-pressed="false">Ripeti</button>' +
           '<span class="mus-stato" aria-live="polite"></span></div>' +
           (p.prova ? '<div class="mus-prova">' + esc(p.prova) + '</div><div class="spart" data-gabc="' + esc(p.gabc) + '"></div>' : '') +
+          '<div class="mus-trst"></div>' +
           '<div class="mus-pent"></div>' +
           p.strofe.map(function (s) { return '<p class="gst">' + esc(s) + '</p>'; }).join('') +
           '</article>';
@@ -342,6 +345,8 @@
   }
 
   doc.addEventListener('click', function (e) {
+    var st = e.target.closest('.mus-stampa');
+    if (st) { ferma(); glob.print(); return; }
     var b = e.target.closest('.mus [data-az]'); if (!b) return;
     var a = b.closest('.mus'), p = pezzi[+a.dataset.i]; if (!p) return;
     var az = b.dataset.az;
@@ -380,7 +385,7 @@
     var d = a.querySelector('.mus-pent');
     var cs = glob.getComputedStyle(d), w = Math.floor(d.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
     var scala = parseFloat(glob.getComputedStyle(root).getPropertyValue('--scala')) || 1;
-    var firma = w + '|' + p.tr + '|' + scala;
+    var firma = w + '|' + p.tr + '|' + scala + '|' + stampa;
     if (!w || (!forza && d.dataset.w === firma)) return;
     d.dataset.w = firma;
     if (player && player.p === p) ferma();
@@ -388,6 +393,7 @@
     // abcjs disegna su una larghezza "virtuale", poi il disegno si adatta alla scheda (sul telefono un po' più piccolo)
     var sc = Math.max(0.7, Math.min(1.15, (w < 520 ? 0.82 : 1) * scala));
     var larg = Math.floor(w / sc) - 12;
+    if (stampa) larg = 860;      // sulla carta più note per riga, più piccole
     sc = w / (larg + 12);
     var stima = larg - 20 - Math.abs(p.tr) * 3, r;
     a.querySelector('.mus-tr').textContent = p.tr > 0 ? '+' + p.tr : String(p.tr);
@@ -410,6 +416,9 @@
       var ks = p.tune && p.tune.getKeySignature ? p.tune.getKeySignature() : null;
       var diesis = !!(ks && ks.accidentals && ks.accidentals.length && ks.accidentals[0].acc === 'sharp');
       a.querySelector('.mus-parte').textContent = r.prima != null ? 'parte da ' + nomeNota(r.prima + p.tr, diesis) : '';
+      // sulla carta stampata, al posto dei comandi
+      a.querySelector('.mus-trst').textContent = (p.tr ? 'Trasposto di ' + (p.tr > 0 ? '+' : '−') + Math.abs(p.tr) + (Math.abs(p.tr) === 1 ? ' semitono' : ' semitoni') + ' · ' : '') +
+        (r.prima != null ? 'parte da ' + nomeNota(r.prima + p.tr, diesis) : '');
       var svg = d.querySelector('svg'); if (svg) svg.setAttribute('aria-label', 'Pentagramma: ' + (p.alt || incipit(p)));
     } catch (e) {
       d.innerHTML = '<span class="nota">Questa melodia non si riesce a scrivere in note moderne.</span>';
@@ -423,6 +432,17 @@
     var dx = d.getBoundingClientRect().right, max = -1e9;
     svg.querySelectorAll('.abcjs-lyric, .abcjs-note').forEach(function (e) { max = Math.max(max, e.getBoundingClientRect().right); });
     return (max - dx) / sc;
+  }
+
+  // intestazione che si vede solo stampando: ora, giorno, celebrazione
+  var ICONA_STAMPA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>';
+  function intestazioneStampa() {
+    var ora = doc.querySelector('#testa-ora .ora-tit'), sel = doc.querySelector('#testa-ora .varianti button[aria-pressed="true"]');
+    var nomeOra = sel ? testo(sel) : ora ? testo(ora) : '';
+    var giorno = testo($('giorno-txt')), tit = testo($('giornata'));
+    if (!nomeOra && !giorno && !tit) return '';
+    return '<div class="mus-intesta"><div class="mus-i-ora">' + esc(nomeOra) + '</div>' +
+      '<div class="mus-i-giorno">' + esc([giorno, tit].filter(Boolean).join(' · ')) + '</div></div>';
   }
 
   // ================================================================ ascolto (suono d'organo, campioni in nuova/organo/)
@@ -545,9 +565,18 @@
       .catch(function (e) { if (glob.console) console.warn('musica nota', e); });
   }
 
+  // stampa: si ridisegna su una riga più lunga, poi si torna come prima
+  var stampa = false;
+  glob.addEventListener('beforeprint', function () { if (vista !== 'musica') return; stampa = true; ridisegnaOra(); });
+  glob.addEventListener('afterprint', function () { if (!stampa) return; stampa = false; ridisegnaOra(); });
+  function ridisegnaOra() {
+    if (!glob.ABCJS) return;
+    contenitore().querySelectorAll('.mus').forEach(function (a) { var p = pezzi[+a.dataset.i]; if (p) disegna(a, p, true); });
+  }
+
   var rafLarg = 0;
   glob.addEventListener('resize', function () {
-    if (vista !== 'musica' || rafLarg) return;
+    if (vista !== 'musica' || rafLarg || stampa) return;
     rafLarg = glob.requestAnimationFrame(function () { rafLarg = 0; disegnaTutto(); });
   });
 
