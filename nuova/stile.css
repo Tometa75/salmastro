@@ -409,3 +409,31 @@ h3.ps .ascolta { justify-self: start; margin-left: -6px; }
 .mus-pent .abcjs-note, .mus-pent .abcjs-lyric { cursor: pointer; }
 .mus-pent .mus-suona-nota, .mus-pent .mus-suona-nota * { fill: var(--rubric); stroke: var(--rubric); }
 .mus.in-ascolto { background: color-mix(in srgb, var(--giorno, var(--tempo)) 7%, transparent); border-radius: 12px; margin-inline: -10px; padding-inline: 10px; }
+
+/* vista Musica: stampa (anche in PDF) */
+.mus-barra { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; }
+.mus-barra .mus-nota { flex: 1; }
+.mus-stampa { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 5px 12px; font: 600 .78rem var(--f-ui); cursor: pointer; }
+.mus-stampa:hover { background: var(--surface); }
+.mus-stampa svg { width: 15px; height: 15px; }
+.mus-intesta, .mus-trst { display: none; }
+@media print {
+  :root:not(#stampa), :root[data-theme="dark"]:not(#stampa) { --paper: #fff; --surface: #fff; --ink: #000; --ink-2: #333; --muted: #444; --rubric: #a3261b; --line: #ccc; color-scheme: light; }
+  @page { margin: 14mm 14mm 16mm; }
+  html, body { background: #fff !important; color: #000; }
+  .vista-musica .testata, .vista-musica .ore-wrap, .vista-musica .indice, .vista-musica #testa-ora, .vista-musica .piede,
+  .vista-musica .bordo, .vista-musica .nastro, .vista-musica #barra, .vista-musica .toast, .vista-musica #testo,
+  .vista-musica .pagina:first-of-type, .mus-barra, .mus-ctl { display: none !important; }
+  .vista-musica .pagina { max-width: none; padding: 0; margin: 0; }
+  .musica-vista { padding-top: 0; }
+  .mus-intesta { display: block; margin-bottom: 6mm; padding-bottom: 3mm; border-bottom: 1px solid #999; font-family: var(--f-ui); }
+  .mus-i-ora { font-size: 15pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .mus-i-giorno { font-size: 10pt; color: #444; margin-top: 1mm; }
+  .mus { padding: 4mm 0 2mm; border-top: 1px solid #ccc; break-inside: avoid; page-break-inside: avoid; }
+  .mus.in-ascolto { background: none; margin-inline: 0; padding-inline: 0; }
+  .mus header { break-after: avoid; page-break-after: avoid; margin-bottom: 1mm; }
+  .mus-trst { display: block; font: 9pt var(--f-ui); color: #444; break-after: avoid; page-break-after: avoid; }
+  .mus-pent { break-inside: avoid; page-break-inside: avoid; color: #000; }
+  .mus-pent .mus-suona-nota, .mus-pent .mus-suona-nota * { fill: #000; stroke: #000; }
+  .mus .gst { font-size: 10pt; margin: 0 0 1.5mm; }
+}
