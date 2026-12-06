@@ -1,0 +1,5 @@
+Suono d'organo della vista Musica: campioni "church_organ" del soundfont FluidR3_GM
+(Frank Wen), convertiti in mp3 dal progetto midi-js-soundfonts
+(https://github.com/gleitz/midi-js-soundfonts, copia usata da abcjs: https://github.com/paulrosen/midi-js-soundfonts).
+Licenza: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Note da La2 a Do7 (MIDI 45-96): bastano per tutte le melodie trasposte di ±12 semitoni.
