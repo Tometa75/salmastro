@@ -365,4 +365,5 @@ h3.ps .ascolta { justify-self: start; margin-left: -6px; }
 
 /* finale del salmo colorata (nuova/app.js, coloraFinali): sillabe della finale del tono e accenti */
 .v .fin { color: var(--rubric); }
+.v .fin .rec { opacity: .6; }   /* sillabe dell'Euouae ancora sulla nota di recita */
 .v .fin .acc { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; font-weight: 600; }

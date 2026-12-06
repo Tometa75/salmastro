@@ -231,7 +231,7 @@ def html(syl, start, accs):
 
 # combinazioni (accenti, preparatorie) dei toni, nell'ordine usato in nuova/cadenze.json
 COMBO = [(1, 1), (1, 2), (1, 3), (2, 0)]
-CODA = 10   # sillabe finali conservate per riga
+CODA = 12   # sillabe finali conservate per riga
 
 def righe_sito(base):
     """tutte le righe del secondo emistichio ('2') dei salmi e dei cantici"""
@@ -254,7 +254,9 @@ def voce(testo):
         r = cadenza_n(syl, nacc, prep)
         if not r: v.append([]); continue
         st, accs = r
-        v.append([max(st, t0) - t0] + [a - t0 for a in accs if a >= t0])
+        # inizio delle sei sillabe dell'Euouae: 4 prima dell'accento (E-u-o-u-A-e), 2 prima del primo accento (E-u-O-u-A-e)
+        e6 = max(accs[0] - (4 if nacc == 1 else 2), t0)
+        v.append([max(st, t0) - t0] + [a - t0 for a in accs if a >= t0] + [min(e6, st) - t0])
     return v
 
 def cadenza_n(syl, nacc, prep):

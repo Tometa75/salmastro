@@ -553,11 +553,12 @@
     if (!n) return;
     var x = n.nodeValue, lead = x.length - x.replace(/^\s+/, '').length, tx = x.trim(), e = righe[tx];
     if (!e || !e[1 + k] || !e[1 + k].length) return;
-    var b = e[0], c = e[1 + k], acc = c.slice(1), da = b[c[0]];
+    // c = [prima sillaba che lascia la nota di recita, accento/i..., prima delle sei sillabe dell'Euouae]
+    var b = e[0], c = e[1 + k], e6 = c[c.length - 1], acc = c.slice(1, -1), da = b[e6];
     var h = esc(x.slice(0, lead) + tx.slice(0, da)) + '<span class="fin">';
-    for (var i = c[0]; i < b.length; i++) {
+    for (var i = e6; i < b.length; i++) {
       var s = esc(tx.slice(b[i], i + 1 < b.length ? b[i + 1] : tx.length));
-      h += acc.indexOf(i) >= 0 ? '<span class="acc">' + s + '</span>' : s;
+      h += acc.indexOf(i) >= 0 ? '<span class="acc">' + s + '</span>' : i < c[0] ? '<span class="rec">' + s + '</span>' : s;
     }
     h += '</span>' + esc(x.slice(lead + tx.length));
     v.dataset.o = v.innerHTML;
