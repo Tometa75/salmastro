@@ -37,6 +37,10 @@ $v=function($f) { return @filemtime(SITE_ROOT.'/'.$f); };
         <div class="riga1">
             <span class="marchio">Liturgia delle ore benedettina</span>
             <span class="btns">
+                <button class="btn-opz" id="btn-oggi" type="button" aria-label="Torna a oggi">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+                    <span class="lbl">Oggi</span>
+                </button>
                 <button class="btn-opz" id="btn-cal" type="button" aria-label="Calendario liturgico">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
                     <span class="lbl">Calendario</span>
@@ -157,6 +161,7 @@ $v=function($f) { return @filemtime(SITE_ROOT.'/'.$f); };
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
+<script src="nuova/musica.js?v=<?php echo $v('nuova/musica.js'); ?>"></script>
 <script src="nuova/app.js?v=<?php echo $v('nuova/app.js'); ?>"<?php if (SAL_ANTIFONARIO) echo ' data-cadenze="nuova/cadenze.json?v='.$v('nuova/cadenze.json').'"'; ?>></script>
 </body>
 </html>

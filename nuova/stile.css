@@ -367,3 +367,31 @@ h3.ps .ascolta { justify-self: start; margin-left: -6px; }
 .v .fin { color: var(--rubric); }
 .v .fin .rec { opacity: .6; }   /* sillabe dell'Euouae ancora sulla nota di recita */
 .v .fin .acc { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; font-weight: 600; }
+
+/* vista Musica (nuova/musica.js): le melodie dell'ora in chiave di violino, per l'organo */
+.vista { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.vista .ora-tit { margin-top: 0; }
+.vista .seg { margin-left: auto; font-family: var(--f-ui); }
+.vista .seg button { padding: 5px 14px; font-size: .82rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
+.vista .seg button[aria-pressed="true"] { color: var(--paper); }
+.vista-musica .indice { visibility: hidden; }
+.musica-vista { font-family: var(--f-testo); padding-top: 10px; min-width: 0; }
+.musica-vista .mus-nota { font-family: var(--f-ui); font-size: .82rem; color: var(--muted); margin: 4px 0 10px; }
+.mus { padding: 18px 0 8px; border-top: 1px solid var(--line); }
+.mus:first-of-type { border-top: 0; }
+.mus header { margin-bottom: 8px; }
+.mus-dove { font-family: var(--f-ui); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--rubric); }
+.mus h3 { margin: 2px 0 0; font: 600 1rem var(--f-ui); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.mus h3 b { color: var(--rubric); }
+.mus h3 small { font-weight: 400; color: var(--muted); }
+.mus-inc { font-family: var(--f-testo); font-style: italic; font-weight: 400; color: var(--muted); }
+.mus-ctl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: var(--f-ui); margin: 6px 0 4px; }
+.mus-et { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.mus-b { width: 36px; height: 32px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; font: 700 1.05rem var(--f-ui); }
+.mus-b:hover, .mus-zero:hover { background: var(--surface); }
+.mus-tr { min-width: 2.4em; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+.mus-zero { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: 600 .75rem var(--f-ui); cursor: pointer; }
+.mus-parte { font-size: .85rem; color: var(--muted); margin-left: 6px; }
+.mus-pent { color: var(--ink); min-height: 80px; min-width: 0; }
+.mus-pent svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.mus .gst { margin: 0 0 .6em; font-style: italic; font-size: calc(1rem * var(--scala)); }

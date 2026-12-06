@@ -449,6 +449,8 @@
       mostraBvm(k);
       bvm.forEach(function (b) { b.addEventListener('click', function () { st.bvm = b.dataset.bvm; mostraBvm(b.dataset.bvm); }); });
     }
+    // vista Musica: le melodie dell'ora in chiave di violino (nuova/musica.js)
+    if (window.SalmastroMusica) window.SalmastroMusica.prepara(t, $('testa-ora'));
     var o = trovaOra(st.ora);
     $('indice').innerHTML = '<div class="et">' + esc(o ? o.titolo : '') + '</div>' +
       idx.map(function (x) { return '<a href="#' + x.id + '" data-salta="' + x.id + '">' + esc(x.n) + '</a>'; }).join('');
@@ -520,6 +522,7 @@
     root.classList.toggle('no-greg', st.greg !== '1');
     applicaLingua();
     coloraFinali($('testo'));
+    if (window.SalmastroMusica && $('testo').firstChild) window.SalmastroMusica.aggiorna();
   }
 
   // finale del salmo colorata: nel secondo emistichio, le sillabe su cui si canta la finale del tono (Euouae),
@@ -671,7 +674,7 @@
   }
   function applicaTema() { if (st.tema === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', st.tema); }
   var SCALE = [0.85, 0.92, 1, 1.1, 1.2, 1.35, 1.5, 1.7];
-  function applicaScala() { root.style.setProperty('--scala', st.scala); $('perc').textContent = Math.round(st.scala * 100) + '%'; disegnaSpartiti($('testo')); altezzaOre(); }
+  function applicaScala() { root.style.setProperty('--scala', st.scala); $('perc').textContent = Math.round(st.scala * 100) + '%'; disegnaSpartiti($('testo')); altezzaOre(); if (window.SalmastroMusica) window.SalmastroMusica.ridisegna(); }
   function passo(d) {
     var i = SCALE.indexOf(Number(st.scala)); if (i < 0) i = 2;
     i = Math.max(0, Math.min(SCALE.length - 1, i + d)); st.scala = SCALE[i]; applicaScala(); salvaPref();
@@ -759,6 +762,12 @@
   }
   function chiudiCal() { foglio.hidden = true; document.body.style.overflow = ''; if (ultimoFuoco) ultimoFuoco.focus(); }
   $('btn-cal').addEventListener('click', apriCal);
+  // torna al giorno di oggi e all'ora di adesso, come quando si apre il sito
+  $('btn-oggi').addEventListener('click', function () {
+    st.today = ''; st.festa = ''; st.alt = {}; st.ora = ''; st.gruppo = ''; st.scelta = false;
+    try { history.pushState({ s: 1 }, '', location.pathname); } catch (e) {}
+    caricaGiorno(); window.scrollTo({ top: 0 });
+  });
   $('giorno').addEventListener('click', apriCal);
   $('cal-chiudi').addEventListener('click', chiudiCal);
   $('cal-oggi').addEventListener('click', function () {
