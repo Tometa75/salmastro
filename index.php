@@ -101,12 +101,12 @@ $v=function($f) { return @filemtime(SITE_ROOT.'/'.$f); };
                 <span class="nota-opz">Sotto le antifone italiane, l'antifona latina con lo spartito e la finale del salmo; inni e responsori anche in latino.</span>
             </div>
             <div class="gruppo">
-                <span class="et">Finale del salmo colorata</span>
-                <div class="seg" id="opz-fin" role="group" aria-label="Finale del salmo colorata">
+                <span class="et">Finale del salmo sottolineata</span>
+                <div class="seg" id="opz-fin" role="group" aria-label="Finale del salmo sottolineata">
                     <button type="button" data-v="1" aria-pressed="true">Sì</button>
                     <button type="button" data-v="0" aria-pressed="false">No</button>
                 </div>
-                <span class="nota-opz">Dopo l'asterisco, in rosso le sillabe su cui si canta la finale del tono (Euouae), con gli accenti sottolineati. Solo con l'antifona latina.</span>
+                <span class="nota-opz">Dopo l'asterisco, sottolineate le sillabe su cui si canta la finale del tono (Euouae). Solo con l'antifona latina.</span>
             </div>
 <?php } ?>
             <div class="gruppo">
