@@ -60,6 +60,8 @@ class Antifonario {
         if (!self::attivo($actual)) return null;
         $d=self::dati();
         $pr=self::proprio($actual);
+        //26-28 dicembre: il Proprio dei santi ha solo le Lodi (e le ore minori), i Vespri sono quelli del Tempo di Natale
+        if ($pr && in_array($pr,array('1226a','1227a','1228a')) && !in_array($actual['ora'],array('lodi','terza','sesta','nona'))) $pr=false;
         if ($pr) {
             $r=self::cercaPro($actual,$pr,$voce,$pos,$d);
             if ($r!==false) return $r;
