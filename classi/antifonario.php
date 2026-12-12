@@ -11,7 +11,7 @@ class Antifonario {
     protected static function dati() {
         if (self::$dati===null) {
             self::$dati=array();
-            foreach (array('salterio','ordinario','avvento','solennita','formule','natale','quaresima','pasqua','comune') as $f) {
+            foreach (array('salterio','ordinario','avvento','solennita','formule','natale','quaresima','pasqua','comune','proprio') as $f) {
                 $p=SITE_ROOT.'/antifonario/'.$f.'.php';
                 if (file_exists($p)) self::$dati=array_merge(self::$dati,include($p));
             }
@@ -24,6 +24,7 @@ class Antifonario {
     static function attivo($actual) {
         //interruttore generale in baseline.php
         if (!defined('SAL_ANTIFONARIO') || !SAL_ANTIFONARIO) return false;
+        if (self::proprio($actual)) return true;
         if (self::comune($actual)) return true;
         if (self::natale($actual)) return true;
         if (self::quaresima($actual)) return true;
@@ -58,6 +59,18 @@ class Antifonario {
     static function cerca($actual,$voce,$altra=false,$pos='') {
         if (!self::attivo($actual)) return null;
         $d=self::dati();
+        $pr=self::proprio($actual);
+        if ($pr) {
+            $r=self::cercaPro($actual,$pr,$voce,$pos,$d);
+            if ($r!==false) return $r;
+            //quello che il Proprio non ha viene dal Comune indicato dal calendario, altrimenti dal salterio
+            $co=self::comune(self::conFesta($actual,$pr),true);
+            if ($co) {
+                $r=self::cercaCom(self::conFesta($actual,$pr),$co,$voce,$pos,$d);
+                if ($r!==false) return $r;
+            }
+            return self::cercaSalterio($actual,$voce,$altra,$d);
+        }
         $co=self::comune($actual);
         if ($co) {
             $r=self::cercaCom($actual,$co,$voce,$pos,$d);
@@ -483,11 +496,12 @@ class Antifonario {
 
     //Comune dei santi (libro pp. 951-...): per la celebrazione scelta (fesCode) con il comune che il libro ha già;
     //restituisce i codici da provare in ordine (il primo è il più specifico), oppure false
-    static function comune($actual) {
+    //$proprio=true: chiamata dal Proprio dei santi, per le voci che il Proprio non ha
+    static function comune($actual,$proprio=false) {
         $f=isset($actual['fesCode'])?$actual['fesCode']:'';
         if ($f=='' || !isset($actual['festa'][$f]['comune'])) return false;
-        //solennità con ufficio proprio nel libro (Proprio dei santi, ancora da inserire): niente Comune
-        if (in_array(substr($f,0,4),array('0210','0321','0325','0624','0629'))) return false;
+        //solennità con ufficio proprio nel libro: senza il Proprio, niente Comune
+        if (!$proprio && in_array(substr($f,0,4),array('0210','0321','0325','0624','0629'))) return false;
         $c=$actual['festa'][$f]['comune'];
         $tit=isset($actual['festa'][$f]['titolo'])?$actual['festa'][$f]['titolo']:'';
         $piu=preg_match('/^Sant[ie] |compagn|\) e /',$tit);       //più santi
@@ -585,6 +599,76 @@ class Antifonario {
         //Dedicazione, Vespri: 5a antifona dalle Lodi oppure "Laetamini cum Ierusalem"
         if ($c=='DED' && $v=='p5' && ($o=='ves1' || $o=='ves2') && isset($d['CO|DED|ves2|p5b|*']))
             $e['alt']=array_merge(isset($e['alt'])?$e['alt']:array(),array($d['CO|DED|ves2|p5b|*']));
+        return $e;
+    }
+
+    //Proprio dei santi (libro pp. 649-...): codice della celebrazione con voci proprie, oppure false.
+    //Prima la memoria o festa scelta (fesCode), poi la celebrazione del giorno (evCode: Presentazione,
+    //solennità come Santa Scolastica o San Giuseppe); ai Primi Vespri evCode è già quella del giorno dopo
+    static function proprio($actual) {
+        $d=self::dati();
+        if (self::$codiciPro===null) {
+            self::$codiciPro=array();
+            foreach ($d as $k=>$v) if (strpos($k,'PR|')===0) self::$codiciPro[explode('|',$k)[1]]=true;
+        }
+        foreach (array('fesCode','evCode') as $x) {
+            $c=isset($actual[$x])?$actual[$x]:'';
+            if ($c!='' && isset(self::$codiciPro[$c])) return $c;
+            if ($x=='fesCode' && $c!='') return false;          //memoria scelta senza Proprio: vale il Comune
+        }
+        return false;
+    }
+    protected static $codiciPro=null;
+
+    //per il Comune: la celebrazione del Proprio come festa scelta (le solennità sono un evento del giorno)
+    protected static function conFesta($actual,$c) {
+        if (isset($actual['festa'][$c])) { $actual['fesCode']=$c; return $actual; }
+        if (isset($actual['evento'][$c])) {
+            $e=$actual['evento'][$c];
+            //solennità spostate: il calendario non sempre riporta il comune
+            $com=array('0210a'=>'vergini','0319a'=>'santi','0321a'=>'monaci','0325a'=>'BVM','0629a'=>'apostoli');
+            if (!isset($e['comune']) && isset($com[$c])) $e['comune']=$com[$c];
+            $actual['festa']=array($c=>$e);
+            $actual['fesCode']=$c;
+        }
+        return $actual;
+    }
+
+    //Proprio dei santi: false dove il Proprio non dà la voce (allora Comune o salterio)
+    protected static function cercaPro($actual,$c,$voce,$pos,$d) {
+        $o=$actual['ora'];
+        if ($o=='ves') $o='ves2';
+        if ($o=='comp') return false;
+        $salmo=!in_array($voce,array('INNO','RES','MAG','ZAC','SIM'));
+        $pasqua=(isset($actual['tempo']) && $actual['tempo']=='P');
+        $tempi=$pasqua?array('P','*'):array('*');
+        //responsori: nel tempo di Pasqua solo la forma con l'alleluia, fuori solo l'altra
+        if ($voce=='RES') $tempi=$pasqua?array('P'):array('*');
+        $trova=function($ore,$v) use ($c,$d,$tempi) {
+            foreach ($tempi as $t) foreach ($ore as $x) {
+                $k="PR|$c|$x|$v|$t";
+                if (array_key_exists($k,$d)) return $d[$k];
+            }
+            return false;
+        };
+        if (in_array($o,array('terza','sesta','nona'))) {
+            //ore minori: antifona dalle Lodi (2a a Terza, 3a a Sesta, 5a a Nona), inno del salterio
+            if (!$salmo || (string)$pos!=='1') return false;
+            $v=array('terza'=>'p2','sesta'=>'p3','nona'=>'p5');
+            return $trova(array('lodi'),$v[$o]);
+        }
+        if ($salmo) {
+            if ($pos==='' || $pos===null) return null;
+            $v='p'.$pos;
+        }
+        else $v=$voce;
+        if ($o=='lodi') return $trova(array('lodi'),$v);
+        //Primi Vespri "come i Secondi, eccetto quanto segue"; l'Annunciazione invece come i Primi Vespri del Comune
+        if ($o=='ves1') $ore=($c=='0325a')?array('ves1','ves'):array('ves1','ves','ves2');
+        else $ore=array('ves2','ves');
+        $e=$trova($ore,$v);
+        //salmodia dei Vespri: se il Proprio non ha antifone proprie, quelle delle Lodi
+        if ($e===false && $salmo && !($o=='ves1' && $c=='0325a') && $trova(array('ves2','ves1'),'p1')===false) $e=$trova(array('lodi'),$v);
         return $e;
     }
 
