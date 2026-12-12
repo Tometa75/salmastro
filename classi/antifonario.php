@@ -486,8 +486,12 @@ class Antifonario {
     static function comune($actual) {
         $f=isset($actual['fesCode'])?$actual['fesCode']:'';
         if ($f=='' || !isset($actual['festa'][$f]['comune'])) return false;
+        //solennità con ufficio proprio nel libro (Proprio dei santi, ancora da inserire): niente Comune
+        if (in_array(substr($f,0,4),array('0210','0321','0325','0624','0629'))) return false;
         $c=$actual['festa'][$f]['comune'];
         $tit=isset($actual['festa'][$f]['titolo'])?$actual['festa'][$f]['titolo']:'';
+        $piu=preg_match('/^Sant[ie] |compagn|\) e /',$tit);       //più santi
+        $donna=preg_match('/^(Santa|Beata) /',$tit);
         switch ($c) {
             case 'dedica': return array('DED');
             case 'BVM': return array('BVM');
@@ -498,6 +502,23 @@ class Antifonario {
                 //inni della vergine martire; il resto come per un martire
                 if (preg_match('/^Santa |Vergine e martire/',$tit)) return array('MRV','MRF','MR1','MRS');
                 return array('MR1','MRS');
+            case 'pastori':
+            case 'dottori':
+                $r=array();
+                if ($c=='dottori') $r[]='DOT';
+                if ($piu) $r[]='PPL';
+                elseif (preg_match('/Papa/',$tit)) $r[]='PAP';
+                elseif (preg_match('/Vescovo/',$tit)) $r[]='VES';
+                elseif (preg_match('/Sacerdote|Presbitero/',$tit)) $r[]='SAC';
+                $r[]='PAS';
+                return $r;
+            case 'monaci': return $donna?array('MOA','MON'):array('MON');
+            case 'vergini': return $piu?array('VPL','VER'):array('VER');
+            case 'santi': return $piu?array('SPL','SAN'):array('SAN');
+            case 'religiosi': return $piu?array('RPL','REL','SPL','SAN'):array('REL','SAN');
+            case 'sante': return $piu?array('SEP','STE'):array('STE');
+            case 'religiose': return array('RLA','STE');
+            case 'DEF': return array('DEF');
         }
         return false;
     }
@@ -508,43 +529,63 @@ class Antifonario {
         if ($o=='ves') $o='ves2';
         if ($o=='comp') return false;
         $salmo=!in_array($voce,array('INNO','RES','MAG','ZAC','SIM'));
-        $base=current(array_diff($codici,array('MRV','MRF','EVA')));   //comune principale, senza le varianti
+        $base=end($codici);                                   //comune principale (gli altri sono varianti)
+        if (in_array('MR1',$codici)) $base='MR1';
+        $pasqua=(isset($actual['tempo']) && $actual['tempo']=='P');
+        $tempi=$pasqua?array('P','*'):array('*');
+        //chiave dalla variante più specifica al comune principale; nel tempo di Pasqua prima le voci pasquali
+        $trova=function($ore,$v,$tempi) use ($codici,$d) {
+            foreach ($tempi as $t) foreach ($codici as $c) foreach ($ore as $x) {
+                $k="CO|$c|$x|$v|$t";
+                if (array_key_exists($k,$d)) return array($k,$d[$k]);
+            }
+            return array(null,null);
+        };
         if (in_array($o,array('terza','sesta','nona'))) {
-            //ore minori: antifona dalle Lodi (2a a Terza, 3a a Sesta, 5a a Nona), sul primo salmo; inno dell'ordinario
-            if (!$salmo) return false;
+            if (!$salmo) {
+                //inni propri delle ore minori (Ufficio dei defunti), altrimenti quelli del salterio
+                if ($voce!='INNO') return false;
+                list($k,$e)=$trova(array($o),'INNO',array('*'));
+                if ($k) return $e?:null;
+                return ($base=='DEF')?null:false;
+            }
             if ((string)$pos!=='1') return null;
+            //antifona propria dell'ora (monaci), altrimenti dalle Lodi (2a a Terza, 3a a Sesta, 5a a Nona;
+            //per i defunti la 2a serie)
+            list($k,$e)=$trova(array($o),'ANT',$tempi);
+            if ($k) return $e?:null;
             $v=array('terza'=>'p2','sesta'=>'p3','nona'=>'p5');
-            $v=$v[$o];
-            $ore=array('lodi');
+            $v=$v[$o].($base=='DEF'?'b':'');
+            list($k,$e)=$trova(array('lodi'),$v,$tempi);
+            return $k?($e?:null):null;
         }
-        else {
-            if ($salmo) {
-                if ($pos==='' || $pos===null) return null;
-                $v='p'.$pos;
-            }
-            else $v=$voce;
-            if ($o=='lodi') $ore=array('lodi');
-            elseif ($o=='ves1') $ore=($salmo && in_array($base,array('MRS','MR1')))?array('ves1','lodi'):array('ves1','ves2','lodi');
-            else $ore=array('ves2','lodi');
-            //inno dei Secondi Vespri della B. V. Maria: melodia secondo il grado
-            if ($v=='INNO' && $o=='ves2' && $base=='BVM') {
-                $f=$actual['fesCode'];
-                $t=isset($actual['festa'][$f]['tipo'])?$actual['festa'][$f]['tipo']:'';
-                $v=($t=='S')?'INNOS':(($t=='F')?'INNOF':'INNOM');
-            }
+        if ($salmo) {
+            if ($pos==='' || $pos===null) return null;
+            $v='p'.$pos;
         }
-        $tempi=(isset($actual['tempo']) && $actual['tempo']=='P')?array('P','*'):array('*');
-        foreach ($tempi as $t) foreach ($codici as $c) foreach ($ore as $x) {
-            $k="CO|$c|$x|$v|$t";
-            if (!array_key_exists($k,$d)) continue;
-            if ($d[$k]===false) return null;
-            $e=$d[$k];
-            //Dedicazione, Vespri: 5a antifona dalle Lodi oppure "Laetamini cum Ierusalem"
-            if ($c=='DED' && $v=='p5' && ($o=='ves1' || $o=='ves2') && isset($d['CO|DED|ves2|p5b|*']))
-                $e['alt']=array_merge(isset($e['alt'])?$e['alt']:array(),array($d['CO|DED|ves2|p5b|*']));
-            return $e;
+        else $v=$voce;
+        //salmodia dei Vespri presa dalle Lodi: più martiri e un martire ai Primi Vespri, pastori, vergini e sante sempre
+        $vesLodi=in_array($base,array('PAS','VER','STE'));
+        if ($o=='lodi') $ore=array('lodi');
+        elseif ($o=='ves1') $ore=($salmo && (in_array($base,array('MRS','MR1')) || $vesLodi))?array('ves1','lodi'):array('ves1','ves2','lodi');
+        else $ore=($salmo && $vesLodi)?array('ves2','lodi'):array('ves2','lodi');
+        if (!$salmo && $o!='lodi') $ore=array_values(array_diff($ore,array('lodi')));   //inno, responsorio e Magnificat non dalle Lodi
+        if (!$salmo && $voce=='RES' && $o!='lodi' && in_array($base,array('STE'))) $ore[]='lodi';   //sante: responsorio come alle Lodi
+        //inno dei Secondi Vespri della B. V. Maria: melodia secondo il grado
+        if ($v=='INNO' && $o=='ves2' && $base=='BVM') {
+            $f=$actual['fesCode'];
+            $t=isset($actual['festa'][$f]['tipo'])?$actual['festa'][$f]['tipo']:'';
+            $v=($t=='S')?'INNOS':(($t=='F')?'INNOF':'INNOM');
         }
-        return null;
+        //responsori: nel tempo di Pasqua solo la forma con l'alleluia
+        if ($voce=='RES' && $pasqua) $tempi=array('P');
+        list($k,$e)=$trova($ore,$v,$tempi);
+        if (!$k || $e===false) return null;
+        $c=explode('|',$k)[1];
+        //Dedicazione, Vespri: 5a antifona dalle Lodi oppure "Laetamini cum Ierusalem"
+        if ($c=='DED' && $v=='p5' && ($o=='ves1' || $o=='ves2') && isset($d['CO|DED|ves2|p5b|*']))
+            $e['alt']=array_merge(isset($e['alt'])?$e['alt']:array(),array($d['CO|DED|ves2|p5b|*']));
+        return $e;
     }
 
     //formule generiche del libro (pp. 3-20): valgono tutto l'anno, basta l'interruttore generale
