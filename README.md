@@ -67,3 +67,6 @@ Added text to speech
 
 15.11.2026
 fix and new version
+
+12.12.2026
+Beta 2.0 with all latin, antiphon, music score
