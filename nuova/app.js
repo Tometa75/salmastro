@@ -542,9 +542,10 @@
         var g = blk.querySelector('.greg[data-tipo="ant"]');
         if (!g) return;
         var h2 = blk.closest('section') && blk.closest('section').querySelector('h2');
-        if (h2 && /^Cantico d/.test(h2.textContent)) return;   // Benedictus, Magnificat: hanno i toni dei cantici
+        // Benedictus e Magnificat hanno i toni dei cantici (Antifonale monastico pp. 10-12), il Nunc dimittis quelli dei salmi
+        var toni = h2 && /^Cantico (della B|di Zaccaria)/.test(h2.textContent) && C.cantici ? C.cantici : C.toni;
         var gv = Array.prototype.filter.call(g.querySelectorAll('.gv'), function (x) { return !x.hidden; })[0];
-        var k = gv ? C.toni[(gv.dataset.sigla || '').split(/\s+/)[0]] : null;
+        var k = gv ? toni[(gv.dataset.sigla || '').split(/\s+/)[0]] : null;
         if (k == null) return;
         blk.querySelectorAll('.v.b').forEach(function (v) { if (!v.dataset.o) coloraRiga(v, C.righe, k); });
       });
@@ -596,11 +597,12 @@
     caricaExsurge().then(function () { el.forEach(disegnaSpartito); })
       .catch(function () { el.forEach(function (d) { if (!d.firstChild) d.innerHTML = '<span class="nota">Lo spartito non si è caricato.</span>'; }); });
   }
-  // exsurge non conosce l'oriscus e si blocca su un gruppo di note seguito dal quilisma senza separazione
+  // exsurge non conosce l'oriscus, si blocca su un gruppo di note seguito dal quilisma senza separazione
+  // e disegna male il rombo liquescente (es. H~G~): il segno di liquescenza sul rombo si toglie solo nel disegno
   function gabcPerExsurge(g) {
     return g.replace(/\(([^)]*)\)/g, function (m, x) {
       if (/^[cf]b?[1-4]$/.test(x)) return m;
-      return '(' + x.replace(/([a-m])o/g, '$1').replace(/([a-m])(?=[a-m]w)/g, '$1!') + ')';
+      return '(' + x.replace(/([a-m])o/g, '$1').replace(/([a-m])(?=[a-m]w)/g, '$1!').replace(/([A-M][_']*)~/g, '$1') + ')';
     });
   }
   function disegnaSpartito(d) {

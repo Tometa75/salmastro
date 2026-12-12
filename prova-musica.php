@@ -59,7 +59,7 @@ foreach ($scelte as $s) {
     function perExsurge(g) {
         return g.replace(/\(([^)]*)\)/g, function (m, x) {
             if (/^[cf]b?[1-4]$/.test(x)) return m;
-            return '(' + x.replace(/([a-m])o/g, '$1').replace(/([a-m])(?=[a-m]w)/g, '$1!') + ')';
+            return '(' + x.replace(/([a-m])o/g, '$1').replace(/([a-m])(?=[a-m]w)/g, '$1!').replace(/([A-M][_']*)~/g, '$1') + ')';
         });
     }
     document.querySelectorAll('.spart').forEach(function (d) {

@@ -23,6 +23,11 @@ ATONI = set('il lo la i gli le l un uno una d di a da in con su per tra fra e ed
 TONI = {'I': (1, 2), 'II': (1, 1), 'III': (2, 0), 'IV': (1, 3), 'II*': (1, 3), 'D': (1, 3),
         'IV*': (1, 2), 'V': (2, 0), 'VI': (1, 2), 'VII': (2, 0), 'VIII': (1, 2), 'per.': (1, 1), 'E': (1, 2)}
 
+# Toni dei cantici evangelici (Magnificat, Benedictus), pp. 10-12: I e VI, II IV V VIII con un accento
+# e tre preparatorie, III e VII con due accenti. Gli altri toni come nei salmi.
+TONI_CANTICI = dict(TONI, **{'I': (1, 3), 'VI': (1, 3), 'II': (1, 3), 'IV': (1, 3), 'V': (1, 3), 'VIII': (1, 3),
+                             'III': (2, 0), 'VII': (2, 0)})
+
 def tono(sigla):
     return TONI.get(sigla.split()[0])
 
@@ -281,7 +286,8 @@ if __name__ == '__main__':
         if v: dati[s] = v
     dest = os.path.join(base, 'nuova', 'cadenze.json')
     with open(dest, 'w', encoding='utf-8') as f:
-        f.write('{"toni":' + json.dumps({k: COMBO.index(v) for k, v in TONI.items()}, ensure_ascii=False) + ',\n"righe":{\n')
+        f.write('{"toni":' + json.dumps({k: COMBO.index(v) for k, v in TONI.items()}, ensure_ascii=False) + ',\n')
+        f.write('"cantici":' + json.dumps({k: COMBO.index(v) for k, v in TONI_CANTICI.items()}, ensure_ascii=False) + ',\n"righe":{\n')
         f.write(',\n'.join(json.dumps(k, ensure_ascii=False) + ':' + json.dumps(v, separators=(',', ':')) for k, v in dati.items()))
         f.write('\n}}\n')
     if '-v' in sys.argv:
