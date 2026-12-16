@@ -106,7 +106,7 @@ $this->closure['load']=function() {
                 array('','2',"e teso le mani verso un dio straniero,"),
                 array('','*',"forse che Dio non lo avrebbe scoperto,"),
                 array('','2',"lui che conosce i segreti del cuore?"),
-                array('','*',"Per te ogni giorno siamo messia a morte,"),
+                array('','*',"Per te ogni giorno siamo messi a morte,"),
                 array('','2',"stimati come pecore da macello.")
             ),
             array(
