@@ -1595,8 +1595,12 @@ class Salmodia {
             $lista['alt'.$k]=$s;
         }
 
+        //antifone scritte nei salmi, prima di quelle proprie del tempo o della celebrazione
+        $salterio=array();
+
         foreach ($lista as $k=>$s) {
             $this->res[$k]=new Salmo($this->litio,$s,(is_int($k)?'':'b'));
+            $salterio[$k]=$this->res[$k]->getAntifona()[0];
             //antifona latina: il salmo dell'altra settimana prende quella dell'altra settimana
             $this->res[$k]->setLatina(Antifonario::cerca($this->actual,$s[2],!is_int($k),$s[0]));
 
@@ -8004,12 +8008,12 @@ class Salmodia {
             }
         }
 
-        $this->antifonaUnica();
+        $this->antifoneOreMinori($salterio);
     }
 
-    //ORE MINORI: l'antifona è una sola, si dice prima del primo salmo e si ripete dopo l'ultimo.
-    //Vale quella del primo salmo, in ogni tempo e in ogni celebrazione
-    function antifonaUnica() {
+    //ORE MINORI: se i salmi hanno antifone distinte e proprie ognuno tiene la sua, prima e dopo il salmo.
+    //Altrimenti l'antifona è una sola: quella del primo salmo, che si ripete dopo l'ultimo
+    function antifoneOreMinori($salterio) {
 
         if (!in_array($this->actual['ora'],array('terza','sesta','nona'))) return;
         if (count($this->res)==0) return;
@@ -8017,9 +8021,15 @@ class Salmodia {
         $chiavi=array_keys($this->res);
         $unica=$this->res[$chiavi[0]]->getAntifona()[0];
 
+        if ($this->antifoneDistinte($salterio)) {
+            foreach ($chiavi as $k) $this->res[$k]->setAntifona($this->res[$k]->getAntifona()[0]);
+            return;
+        }
+
         foreach ($chiavi as $k) {
             $this->res[$k]->setUnica();
             $this->res[$k]->setAntifona(array("",""));
+            if ($k!==$chiavi[0]) $this->res[$k]->setLatina(null);
         }
 
         $this->res[$chiavi[0]]->setAntifonaIndex(0,$unica);
@@ -8030,6 +8040,22 @@ class Salmodia {
             if ($s[0]!='') $ultimo=$k;
         }
         $this->res[$ultimo]->setAntifonaIndex(1,$unica);
+    }
+
+    //true se ogni salmo dell'ora ha un'antifona scritta e diversa dalle altre
+    function antifoneDistinte($salterio) {
+
+        $testi=array();
+        foreach ($this->salmi as $k=>$s) {
+            if ($s[0]=='') continue;
+            $a=$this->res[$k]->getAntifona()[0];
+            if ($a[0]=="") return false;
+            //le antifone scritte nei salmi valgono solo per il Tempo Ordinario:
+            //negli altri tempi il primo salmo ha quella del tempo, unica per tutta l'ora
+            if ($this->actual['tempo']!='O' && $a==$salterio[$k]) return false;
+            $testi[]=$a[0].' '.$a[1];
+        }
+        return count($testi)>1 && count(array_unique($testi))==count($testi);
     }
 
     function draw() {
