@@ -655,9 +655,11 @@ class Antifonario {
         };
         if (in_array($o,array('terza','sesta','nona'))) {
             //ore minori: antifona dalle Lodi (2a a Terza, 3a a Sesta, 5a a Nona), inno del salterio
-            if (!$salmo || (string)$pos!=='1') return false;
+            if (!$salmo) return false;
             $v=array('terza'=>'p2','sesta'=>'p3','nona'=>'p5');
-            return $trova(array('lodi'),$v[$o]);
+            $e=$trova(array('lodi'),$v[$o]);
+            //l'antifona propria è una sola per tutta l'ora: sugli altri salmi non torna quella del salterio
+            return ($e!==false && (string)$pos!=='1')?null:$e;
         }
         if ($salmo) {
             if ($pos==='' || $pos===null) return null;
