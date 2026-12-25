@@ -8003,6 +8003,33 @@ class Salmodia {
                 $this->res[$k]->setAntifona($this->res[$k-1]->getAntifona()[0]);
             }
         }
+
+        $this->antifonaUnica();
+    }
+
+    //ORE MINORI: l'antifona è una sola, si dice prima del primo salmo e si ripete dopo l'ultimo.
+    //Vale quella del primo salmo, in ogni tempo e in ogni celebrazione
+    function antifonaUnica() {
+
+        if (!in_array($this->actual['ora'],array('terza','sesta','nona'))) return;
+        if (count($this->res)==0) return;
+
+        $chiavi=array_keys($this->res);
+        $unica=$this->res[$chiavi[0]]->getAntifona()[0];
+
+        foreach ($chiavi as $k) {
+            $this->res[$k]->setUnica();
+            $this->res[$k]->setAntifona(array("",""));
+        }
+
+        $this->res[$chiavi[0]]->setAntifonaIndex(0,$unica);
+
+        //il salmo "di seguito" non ha un'antifona sua: la chiude il salmo a cui è agganciato (vedi draw)
+        $ultimo=$chiavi[0];
+        foreach ($this->salmi as $k=>$s) {
+            if ($s[0]!='') $ultimo=$k;
+        }
+        $this->res[$ultimo]->setAntifonaIndex(1,$unica);
     }
 
     function draw() {

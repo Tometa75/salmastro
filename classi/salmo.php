@@ -19,6 +19,8 @@ class Salmo {
     protected $suf="";
     //antifona latina dell'Antifonale monastico (vedi antifonario.php)
     protected $latina=null;
+    //antifona unica per tutta l'ora (ore minori): si scrive "Ant." senza il numero del salmo
+    protected $unica=false;
 
     //definizione di nuovi metodi in maniera dinamica
     protected $methods = array();
@@ -42,18 +44,6 @@ class Salmo {
 
         //definito in CLOSURE
         $this->load();
-		
-		////////////////////////////////////////
-		if ($this->actual['ora']=='nona') {
-			if ($s[0]==1) {
-				$this->setAntifonaIndex(1,array("",""));
-			}
-			elseif ($s[0]==3) {
-				$this->setAntifonaIndex(0,array("",""));
-			}
-			else $this->setAntifona(array("",""));
-        }
-		///////////////////////////////////////
 
         $this->res=new Saltesto();
         $this->res->setParte('SAL'.$this->pos.$this->suf);
@@ -128,6 +118,10 @@ class Salmo {
 		}
     }
 
+    function setUnica() {
+        $this->unica=true;
+    }
+
     function setLatina($e) {
         $this->latina=$e;
     }
@@ -166,7 +160,7 @@ class Salmo {
         }
 
         echo '<div style="position:relative;margin-top:5px;margin-bottom:10px;font-size:1.1em;" >';
-            echo '<div class="salAntifona" >'.$this->pos.' ant.</div>';
+            echo '<div class="salAntifona" >'.($this->unica?'Ant.':$this->pos.' ant.').'</div>';
             echo '<div id="salParteAnt_SAL'.$this->pos.$this->suf.'_'.($flag?0:1).'" class="salAntifona2" >';
                 echo $this->antifona[$index][0];
                 if ($flag) echo ' / ';
