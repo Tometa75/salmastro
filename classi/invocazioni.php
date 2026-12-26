@@ -4466,7 +4466,7 @@ class Invocazioni {
                                 array('-','',"aiuta i figli d'Israele a riconoscere in Cristo il compimento delle tue promesse."),
                                 array('','',"Ricordati degli emarginati, degli orfani, delle vedove,"),
                                 array('-','',"non abbandonare nessuno di quelli che Cristo ha redento con il suo sangue."),
-                                array('','',"Hai chiamato il promartire Stefano a condividere la gloria del tuo Figlio,"),
+                                array('','',"Hai chiamato il protomartire Stefano a condividere la gloria del tuo Figlio,"),
                                 array('-','',"accogli nel tuo regno tutti i defunti che hanno lottato e sofferto a causa della fede.")
                             )
                         );

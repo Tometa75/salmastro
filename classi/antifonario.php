@@ -61,7 +61,13 @@ class Antifonario {
         $d=self::dati();
         $pr=self::proprio($actual);
         //26-28 dicembre: il Proprio dei santi ha solo le Lodi (e le ore minori), i Vespri sono quelli del Tempo di Natale
-        if ($pr && in_array($pr,array('1226a','1227a','1228a')) && !in_array($actual['ora'],array('lodi','terza','sesta','nona'))) $pr=false;
+        //(Santo Stefano scelto come solennità, fesCode: antifone e responsorio delle Lodi, il resto dal Comune)
+        $stefano=($pr=='1226a' && isset($actual['fesCode']) && $actual['fesCode']=='1226a');
+        if ($stefano && $actual['ora']=='ves2') {
+            if ($voce=='RES') return $d['PR|1226a|lodi|RES|*'];
+            if ($voce=='MAG') return $d['PR|1226a|lodi|ZAC|*'];
+        }
+        if ($pr && !$stefano && in_array($pr,array('1226a','1227a','1228a')) && !in_array($actual['ora'],array('lodi','terza','sesta','nona'))) $pr=false;
         if ($pr) {
             $r=self::cercaPro($actual,$pr,$voce,$pos,$d);
             if ($r!==false) return $r;
@@ -117,6 +123,8 @@ class Antifonario {
         $c=self::ciclo($actual,$altra);
         $g=(string)(int)$actual['weekDay'];
         $o=$actual['ora'];
+        //la Compieta di una solennità di sabato ha i salmi del sabato sera
+        if ($o=='comp' && $g=='6') { $o='comp1'; $g='0'; }
         //domeniche del Tempo Ordinario: antifone proprie al Benedictus e al Magnificat
         //(anni A, B, C; ai Primi Vespri anni 1 e 2)
         if (($voce=='ZAC' || $voce=='MAG') && $g=='0' && isset($actual['settimana'])) {

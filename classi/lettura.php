@@ -1763,8 +1763,8 @@ class Lettura {
                 }
                 elseif($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') {
                     $this->info=array(
-                        "titolo"=>"At 6,2b-5a",
-                        "testo"=>"Gli apostoli dissero: « Non è giusto che noi trascuriamo la parola di Dio per il servizio delle mense. Cercate dunque, fratelli, tra di voi sette uomini di buona reputazione, pieni di Spirito e di saggezza, ai quali affideremo quest'incarico. Noi, invece, ci dedicheremo alla preghiera e al ministero della parola ». Piacque questa proposta a tutto il gruppo ed elessero Stefano, uomo pieno di fede e di Spirito Santo."
+                        "titolo"=>"1Gv 1,5b.7",
+                        "testo"=>"Dio è luce e in lui non ci sono tenebre. Se camminiamo nella luce, come egli è nella luce, siamo in comunione gli uni con gli altri, e il sangue di Gesù, suo Figlio, ci purifica da ogni peccato."
                     );
                 }
             }
@@ -4273,7 +4273,17 @@ class Lettura {
 
                 //#######################################################################
 
-                if ($this->actual["fesCode"]=='0121a') {
+                if ($this->actual["fesCode"]=='1226a') {
+                    //Santo Stefano come solennità: ai Vespri come alle Lodi
+                    if($this->actual['ora']=='ves2') {
+                        $this->info=array(
+                            "titolo"=>"At 6,2b-5a",
+                            "testo"=>"Gli apostoli dissero: « Non è giusto che noi trascuriamo la parola di Dio per il servizio delle mense. Cercate dunque, fratelli, tra di voi sette uomini di buona reputazione, pieni di Spirito e di saggezza, ai quali affideremo quest'incarico. Noi, invece, ci dedicheremo alla preghiera e al ministero della parola ». Piacque questa proposta a tutto il gruppo ed elessero Stefano, uomo pieno di fede e di Spirito Santo."
+                        );
+                    }
+                }
+
+                elseif ($this->actual["fesCode"]=='0121a') {
                     //sant'Agnese
                     if($this->actual['ora']=='lodi') {
                         $this->info=array(

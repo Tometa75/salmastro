@@ -428,6 +428,14 @@ class Salmodia {
                         array('3','S','53','','G')
                     );
                 break;
+                //solennità di sabato che prevale sui Primi Vespri della domenica: i salmi della Compieta del sabato sera
+                case 'comp': 
+                    $this->salmi=array(
+                        array('1','S','14','','G'),
+                        array('2','S','16','','G'),
+                        array('3','S','15','','G')
+                    );
+                break;
             }
         }
 
@@ -2257,7 +2265,7 @@ class Salmodia {
                             break;
                             case 4: $this->res[$k]->setAntifona(array(
                                 "Stefano",
-                                "vide i cieli aperti, e vi entrò: beato l'uomo, a cui i cielo si schiude."
+                                "vide i cieli aperti, e vi entrò: beato l'uomo, a cui il cielo si schiude."
                             ));
                             break;
                             case 5: $this->res[$k]->setAntifona(array(
@@ -2319,7 +2327,7 @@ class Salmodia {
                             break;
                             case 2: $this->res[$k]->setAntifona(array(
                                 "Stefano",
-                                "vide i cieli aperti, e vi entrò: beato l'uomo, a cui i cielo si schiude."
+                                "vide i cieli aperti, e vi entrò: beato l'uomo, a cui il cielo si schiude."
                             ));
                             break;
                             case 3: $this->res[$k]->setAntifona(array(
@@ -7933,6 +7941,37 @@ class Salmodia {
                             ));
                             break;
                         }
+                    }
+                }
+
+                //Santo Stefano come solennità: ai Vespri le antifone delle Lodi
+                if ($this->actual['fesCode']=='1226a' && $this->actual['ora']=='ves2') {
+                    switch ($s[0]) {
+                        case 1: $this->res[$k]->setAntifona(array(
+                            "Lapidarono Stefano,",
+                            "ed egli pregava il Signore dicendo: Non imputare loro questo peccato."
+                        ));
+                        break;
+                        case 2: $this->res[$k]->setAntifona(array(
+                            "Dolci",
+                            "furono per lui le pietre del torrente: le anime dei giusti gli fanno corona."
+                        ));
+                        break;
+                        case 3: $this->res[$k]->setAntifona(array(
+                            "A te",
+                            "si stringe l'anima mia, o Dio, mentre il mio corpo è lapidato per te."
+                        ));
+                        break;
+                        case 4: $this->res[$k]->setAntifona(array(
+                            "Stefano",
+                            "vide i cieli aperti, e vi entrò: beato l'uomo, a cui il cielo si schiude."
+                        ));
+                        break;
+                        case 5: $this->res[$k]->setAntifona(array(
+                            "Vedo",
+                            "i cieli aperti, e Gesù alla destra della potenza di Dio."
+                        ));
+                        break;
                     }
                 }
 
