@@ -49,7 +49,8 @@ class Calendario {
 	//TABELLA DEI GIORNI LITURGICI (Norme generali sull'anno liturgico, n. 59)
 	//- grado: 1 = il più alto. Qui solo le celebrazioni il cui grado non si ricava dal tipo, dal giorno e dal tempo (vedi grado())
 	//- vespri: nelle feste dell'ottava di Natale i Vespri sono quelli del tempo
-	//- solennita: comune da cui si completano i Vespri dove la festa si celebra come solennità (libro p. 1450)
+	//- solennita: comune da cui si completano i Vespri dove la festa si celebra come solennità (libro pp. 1450, 1454, 1458)
+	//- inno: in quei Vespri l'inno è quello delle Lodi, non del comune (libro p. 1458)
 	protected static $proprieta=array(
 		"NAT"=>array("grado"=>1),
 		"PAS"=>array("grado"=>2),
@@ -71,7 +72,7 @@ class Calendario {
 		//feste dell'ottava di Natale
 		"1226a"=>array("grado"=>7,"vespri"=>"Tempo di Natale","solennita"=>"martire"),
 		"1227a"=>array("grado"=>7,"vespri"=>"Tempo di Natale","solennita"=>"apostoli"),
-		"1228a"=>array("grado"=>7,"vespri"=>"Tempo di Natale","solennita"=>"martiri")
+		"1228a"=>array("grado"=>7,"vespri"=>"Tempo di Natale","solennita"=>"martiri","inno"=>"lodi")
 	);
 
 	static function proprieta($codice) {

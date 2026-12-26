@@ -464,12 +464,13 @@ class Litio {
             $this->actual=$vespri;
         }
 
-        //come solennità, dalle Lodi: antifone (anche al Magnificat), lettura breve e responsorio (libro p. 1450)
+        //come solennità, dalle Lodi: antifone (anche al Magnificat), lettura breve e responsorio (libro pp. 1450, 1454, 1458)
         if ($come && $this->actual['ora']=='ves2') {
             $vespri=$this->actual;
             $this->actual['ora']='lodi';
             $this->actual['festa']=array();
             $this->actual['fesCode']='';
+            if (isset($p['inno'])) $this->res['INNO']=new Inno($this);
             $this->res['SAL']->antifoneDa(new Salmodia($this));
             $this->res['LB']=new Lettura($this);
             $this->res['RB']=new Responsorio($this,'RB');
