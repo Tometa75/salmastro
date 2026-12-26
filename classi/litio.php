@@ -225,19 +225,36 @@ class Litio {
         if ($this->map['evCode']=='1226a') {
             if ($this->map['ppvv']) {
                 $this->map['actual']['ves1']['titolo']='Primi Vespri della Santa Famiglia';
+                $this->map['actual']['ves1']['nota']='regolare · la festa del Signore di domenica prevale';
                 $this->map['actual']['ves|1226a']=$this->base['ves'];
                 $this->map['actual']['ves|1226a']['titolo']='Vespri del Tempo di Natale';
+                $this->map['actual']['ves|1226a']['nota']='quelli del 26 dicembre quando non è sabato';
+            }
+            else {
+                $this->map['actual']['ves']['titolo']='Vespri del Tempo di Natale';
+                $this->map['actual']['ves']['nota']='regolare · nell\'ottava di Natale i Vespri sono dell\'ottava';
             }
             $this->map['actual']['ves2|1226a']=$this->base['ves2'];
             $this->map['actual']['ves2|1226a']['titolo']='Vespri di Santo Stefano (come solennità)';
+            $this->map['actual']['ves2|1226a']['nota']='dove il santo è patrono o titolare';
             //di sabato la Compieta resta quella dopo i Primi Vespri della domenica
             if (!$this->map['ppvv']) {
                 $this->map['actual']['comp|1226a']=$this->base['comp'];
                 $this->map['actual']['comp|1226a']['titolo']='Compieta (Santo Stefano come solennità)';
+                $this->map['actual']['comp|1226a']['nota']='dopo i Vespri della solennità';
             }
             $stefano=in_array($this->config['oraKey'],array('ves2|1226a','comp|1226a'));
         }
         $this->config['stefano']=$stefano;
+
+        //dove c'è una scelta, la seconda riga del pulsante segnala quella regolare (le altre hanno il codice con '|')
+        foreach (array('ves','com') as $g) {
+            $scelte=array_filter(array_keys($this->map['actual']),function($k) use ($g) { return substr($k,0,3)==$g; });
+            if (count($scelte)<2) continue;
+            foreach ($scelte as $k) {
+                if (strpos($k,'|')===false && !isset($this->map['actual'][$k]['nota'])) $this->map['actual'][$k]['nota']='regolare · come da calendario';
+            }
+        }
 
         //i Primi Vespri scelti: la celebrazione spostata diventa l'evento di domani
         if ($vigAlt!='') {

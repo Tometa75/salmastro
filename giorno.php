@@ -88,7 +88,7 @@ foreach ($map['evento'] as $e) { $res['titoloCalendario']=$e['titolo']; break; }
 
 //ore del giorno, già calcolate da Litio (Primi/Secondi Vespri, celebrazioni spostate)
 foreach ($litio->map['actual'] as $k=>$a) {
-    $res['ore'][]=array("codice"=>$k,"titolo"=>$a['titolo'],"gruppo"=>substr($k,0,3));
+    $res['ore'][]=array("codice"=>$k,"titolo"=>$a['titolo'],"gruppo"=>substr($k,0,3),"nota"=>isset($a['nota'])?$a['nota']:'');
 }
 
 //ora proposta: stessa regola di Litio::drawHead (ora scelta, altrimenti la fascia oraria di adesso)
