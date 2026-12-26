@@ -123,6 +123,8 @@ class Antifonario {
         $c=self::ciclo($actual,$altra);
         $g=(string)(int)$actual['weekDay'];
         $o=$actual['ora'];
+        //la Compieta di una solennità di sabato ha i salmi del sabato sera
+        if ($o=='comp' && $g=='6') { $o='comp1'; $g='0'; }
         //domeniche del Tempo Ordinario: antifone proprie al Benedictus e al Magnificat
         //(anni A, B, C; ai Primi Vespri anni 1 e 2)
         if (($voce=='ZAC' || $voce=='MAG') && $g=='0' && isset($actual['settimana'])) {

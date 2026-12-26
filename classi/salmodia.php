@@ -428,6 +428,14 @@ class Salmodia {
                         array('3','S','53','','G')
                     );
                 break;
+                //solennità di sabato che prevale sui Primi Vespri della domenica: i salmi della Compieta del sabato sera
+                case 'comp': 
+                    $this->salmi=array(
+                        array('1','S','14','','G'),
+                        array('2','S','16','','G'),
+                        array('3','S','15','','G')
+                    );
+                break;
             }
         }
 
