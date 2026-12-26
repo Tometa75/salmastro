@@ -168,11 +168,16 @@ class Litio {
         if ($this->map['weekDay']==0 && !$this->map['ppvv']) $this->map['ssvv']=true;
         $ssvvOggi=$this->map['ssvv'];
 
-        //se oggi ci sono i Secondi Vespri e domani i Primi Vespri, prevale la celebrazione
-        //di grado più alto nella tabella dei giorni liturgici; a parità prevale oggi
-        //(Norme generali sull'anno liturgico, n. 61)
-        if ($this->map['ppvv'] && $this->map['ssvv']) {
-            if ($this->grado($this->vig,$this->vig['evCode']) < $this->grado($this->map,$this->map['evCode'])) $this->map['ssvv']=false;
+        //se domani ci sono i Primi Vespri, prevale la celebrazione di grado più alto nella tabella dei giorni liturgici;
+        //a parità prevale oggi (Norme generali sull'anno liturgico, n. 61). Vale anche quando oggi non ha Secondi Vespri propri
+        //di solennità: le feste del Signore di sabato prevalgono sulla domenica ordinaria, il Mercoledì delle Ceneri su tutto
+        $incontro=$this->map['ppvv'];
+        $gradoOggi=$this->grado($this->map,$this->map['evCode']);
+        $gradoDomani=$this->grado($this->vig,$this->vig['evCode']);
+        $scelta=(isset($this->config['festa']) && isset($this->map['festa'][$this->config['festa']]))?$this->config['festa']:'';
+        if ($scelta!='') $gradoOggi=min($gradoOggi,Calendario::gradoScelta($scelta,$this->map['festa'][$scelta]));
+        if ($incontro) {
+            if ($gradoDomani<$gradoOggi) $this->map['ssvv']=false;
             else $this->map['ppvv']=false;
         }
         //################################
@@ -219,40 +224,17 @@ class Litio {
             $this->map['actual']['comp1|'.$k]['titolo']='Compieta dopo i Primi Vespri: '.$a['titolo'].' ('.$a['nota'].')';
         }
 
-        //26 dicembre: i Vespri sono quelli del Tempo di Natale (di sabato, i Primi Vespri della Santa Famiglia);
-        //dove Santo Stefano si celebra come solennità ha Vespri propri, e la sua Compieta (libro p. 1450)
-        $stefano=false;
-        if ($this->map['evCode']=='1226a') {
-            if ($this->map['ppvv']) {
-                $this->map['actual']['ves1']['titolo']='Primi Vespri della Santa Famiglia';
-                $this->map['actual']['ves1']['nota']='regolare · la festa del Signore di domenica prevale';
-                $this->map['actual']['ves|1226a']=$this->base['ves'];
-                $this->map['actual']['ves|1226a']['titolo']='Vespri del Tempo di Natale';
-                $this->map['actual']['ves|1226a']['nota']='quelli del 26 dicembre quando non è sabato';
-            }
-            else {
-                $this->map['actual']['ves']['titolo']='Vespri del Tempo di Natale';
-                $this->map['actual']['ves']['nota']='regolare · nell\'ottava di Natale i Vespri sono dell\'ottava';
-            }
-            $this->map['actual']['ves2|1226a']=$this->base['ves2'];
-            $this->map['actual']['ves2|1226a']['titolo']='Vespri di Santo Stefano (come solennità)';
-            $this->map['actual']['ves2|1226a']['nota']='dove il santo è patrono o titolare';
-            //di sabato la Compieta resta quella dopo i Primi Vespri della domenica
-            if (!$this->map['ppvv']) {
-                $this->map['actual']['comp|1226a']=$this->base['comp'];
-                $this->map['actual']['comp|1226a']['titolo']='Compieta (Santo Stefano come solennità)';
-                $this->map['actual']['comp|1226a']['nota']='dopo i Vespri della solennità';
-            }
-            $stefano=in_array($this->config['oraKey'],array('ves2|1226a','comp|1226a'));
-        }
-        $this->config['stefano']=$stefano;
+        //quando due celebrazioni si incontrano il sito decide, e offre l'altra come alternativa
+        if ($incontro) $this->offriVespri($scelta,min($gradoOggi,$gradoDomani),$ssvvOggi);
+
+        $this->offriSolennita($scelta);
 
         //dove c'è una scelta, la seconda riga del pulsante segnala quella regolare (le altre hanno il codice con '|')
         foreach (array('ves','com') as $g) {
             $scelte=array_filter(array_keys($this->map['actual']),function($k) use ($g) { return substr($k,0,3)==$g; });
             if (count($scelte)<2) continue;
             foreach ($scelte as $k) {
-                if (strpos($k,'|')===false && !isset($this->map['actual'][$k]['nota'])) $this->map['actual'][$k]['nota']='regolare · come da calendario';
+                if (strpos($k,'|')===false && !isset($this->map['actual'][$k]['nota'])) $this->map['actual'][$k]['nota']='regolare · secondo la tabella dei giorni liturgici';
             }
         }
 
@@ -264,13 +246,119 @@ class Litio {
         }
 
         //Vespri del giorno: 'ves' e 'ves2' si equivalgono se l'ora richiesta non c'è (es. dopo aver scelto una celebrazione)
-        if (isset($this->config['ora']) && $vigAlt=='' && !$stefano) {
+        if (isset($this->config['ora']) && $vigAlt=='' && strpos($this->config['oraKey'],'|')===false) {
             if ($this->config['ora']=='ves' && !isset($this->map['actual']['ves']) && isset($this->map['actual']['ves2'])) $this->config['ora']='ves2';
             elseif ($this->config['ora']=='ves2' && !isset($this->map['actual']['ves2']) && isset($this->map['actual']['ves'])) $this->config['ora']='ves';
         }
 
         //$this->build();
 
+    }
+
+    //la celebrazione (di oggi o di domani) che ha ceduto i Vespri all'altra resta a disposizione nel menu delle ore:
+    //'ves|oggi', 'ves2|oggi' e 'comp|oggi', oppure 'ves1|domani' e 'comp1|domani'.
+    //Regolare è quello che decide la tabella dei giorni liturgici; le altre sono opzioni che ognuno può scegliere
+    //secondo il santo, la festa o l'ordine monastico. Una domenica o una festa del Signore non si offre invece
+    //contro i giorni più alti (Natale, Epifania, Ascensione, Pentecoste, domeniche di Avvento, Quaresima e Pasqua, Ceneri)
+    protected function offriVespri($scelta,$grado,$ssvvOggi) {
+
+        $oggi=$this->celebrazione($this->map,$this->map['evCode'],$scelta);
+        $domani=$this->celebrazione($this->vig,$this->vig['evCode'],'');
+        $cede=$this->map['ppvv']?$oggi:$domani;
+        $offri=($cede && ($grado>2 || !in_array($cede['genere'],array('domenica','signore'))));
+
+        if ($this->map['ppvv']) {
+            //i giorni feriali cedono e basta
+            if (!$oggi) return;
+            $this->map['actual']['ves1']['titolo']='Primi Vespri: '.$domani['titolo'];
+            $this->map['actual']['ves1']['nota']=$this->motivo($domani,$oggi);
+            if (!$offri || isset($this->vig['alternative']['feria'])) return;
+            $v=$ssvvOggi?'ves2':'ves';
+            $this->map['actual'][$v.'|oggi']=$this->base[$v];
+            $this->map['actual'][$v.'|oggi']['titolo']=($ssvvOggi?'Secondi Vespri: ':'Vespri: ').$oggi['titolo'];
+            $this->map['actual'][$v.'|oggi']['nota']=$oggi['nota'];
+            //il sabato la Compieta è comunque quella della domenica
+            if ($this->map['weekDay']!=6) {
+                $this->map['actual']['comp|oggi']=$this->base['comp'];
+                $this->map['actual']['comp|oggi']['titolo']='Compieta del giorno';
+                $this->map['actual']['comp|oggi']['nota']='dopo i Vespri di oggi';
+            }
+        }
+        else {
+            $v=$this->map['ssvv']?'ves2':'ves';
+            if (!$oggi || !$offri) return;
+            $this->map['actual'][$v]['titolo']=($v=='ves2'?'Secondi Vespri: ':'Vespri: ').$oggi['titolo'];
+            //una memoria scelta in un giorno che da calendario ha una celebrazione più alta: la sceglie l'utente, non la tabella
+            $calendario=$this->grado($this->map,$this->map['evCode']);
+            $this->map['actual'][$v]['nota']=($scelta!='' && Calendario::gradoScelta($scelta,$this->map['festa'][$scelta])>$calendario)
+                ?'la celebrazione che hai scelto':$this->motivo($oggi,$domani);
+            $this->map['actual']['ves1|domani']=$this->base['ves1'];
+            $this->map['actual']['ves1|domani']['titolo']='Primi Vespri: '.$domani['titolo'];
+            $this->map['actual']['ves1|domani']['nota']='la celebrazione di domani';
+            $this->map['actual']['comp1|domani']=$this->base['comp1'];
+            $this->map['actual']['comp1|domani']['nota']='la celebrazione di domani';
+        }
+    }
+
+    //una festa che qualche comunità celebra come solennità (patrono o titolare) offre anche quei Vespri e quella Compieta
+    protected function offriSolennita($scelta) {
+
+        $c=$this->map['evCode'];
+        $p=Calendario::proprieta($c);
+        if (!isset($p['solennita']) || $scelta!='') return;
+        if (isset($this->map['actual']['ves']) && !isset($this->map['actual']['ves']['nota'])) {
+            $this->map['actual']['ves']['titolo']='Vespri: '.$p['vespri'];
+            $this->map['actual']['ves']['nota']='regolare · nell\'ottava di Natale i Vespri sono dell\'ottava';
+        }
+        $this->map['actual']['ves2|solennita']=$this->base['ves2'];
+        $this->map['actual']['ves2|solennita']['titolo']='Vespri: '.$this->senzaNota($this->map['evento'][$c]['titolo']);
+        $this->map['actual']['ves2|solennita']['nota']='dove si celebra come solennità';
+        //il sabato la Compieta è comunque quella della domenica
+        if ($this->map['weekDay']==6) return;
+        $this->map['actual']['comp|solennita']=$this->base['comp'];
+        $this->map['actual']['comp|solennita']['nota']='dopo i Vespri della solennità';
+    }
+
+    //il titolo senza la parentesi finale: "Santo Stefano (Protomartire)" -> "Santo Stefano"
+    protected function senzaNota($titolo) {
+        return preg_replace('/\s*\([^)]*\)\s*$/','',$titolo);
+    }
+
+    //titolo e genere di una celebrazione che ha i Vespri; false nei giorni feriali
+    protected function celebrazione($m,$evCode,$scelta) {
+
+        if ($scelta!='') {
+            $ev=$m['festa'][$scelta];
+            $grado=Calendario::gradoScelta($scelta,$ev);
+        }
+        else {
+            $ev=($evCode!='' && isset($m['evento'][$evCode]))?$m['evento'][$evCode]:array();
+            $grado=$this->grado($m,$evCode);
+            if ($grado>7) return false;
+        }
+
+        if ((isset($ev['tipo']) && $ev['tipo']=='S') || $grado==3 || $grado==4) $genere='solennita';
+        elseif ($grado==5) $genere='signore';
+        elseif ($scelta=='' && $m['weekDay']==0) $genere='domenica';
+        elseif ($grado<=2) $genere='giorno';
+        elseif ($grado<=7) $genere='festa';
+        else $genere='memoria';
+
+        $titolo=isset($ev['titolo'])?$this->senzaNota($ev['titolo']):'domenica';
+        $nota=($scelta!='')?'dove si celebra con un grado più alto':'la celebrazione di oggi';
+        $p=($scelta!='')?array():Calendario::proprieta($evCode);
+        if (isset($p['vespri'])) {
+            $titolo=$p['vespri'];
+            $nota='quelli del giorno quando domani non è domenica';
+        }
+        return array('titolo'=>$titolo,'genere'=>$genere,'nota'=>$nota);
+    }
+
+    //la seconda riga della scelta regolare: chi prevale e su che cosa
+    protected function motivo($vince,$cede) {
+        $n=array('solennita'=>'solennità','signore'=>'festa del Signore','domenica'=>'domenica','festa'=>'festa','memoria'=>'memoria');
+        if ($vince['genere']==$cede['genere'] || $vince['genere']=='giorno') return 'regolare · precede nella tabella dei giorni liturgici';
+        return 'regolare · la '.$n[$vince['genere']].' prevale sulla '.$n[$cede['genere']];
     }
 
     //evento del giorno quando si sceglie un'alternativa: la celebrazione spostata, oppure l'ufficio del giorno
@@ -284,31 +372,14 @@ class Litio {
     function grado($m,$evCode) {
 
         $ev=($evCode!="" && isset($m['evento'][$evCode]))?$m['evento'][$evCode]:array();
-        $tipo=isset($ev['tipo'])?$ev['tipo']:'';
-
-        //i Primi Vespri di Natale prevalgono anche sulla IV domenica di Avvento
-        if ($evCode=='NAT') return 1;
-        //Pasqua, Epifania, Ascensione, Pentecoste
-        if (in_array($evCode,array('PAS','EPI','ASC','PEN'))) return 2;
-        //domeniche di Avvento, Quaresima e Pasqua
-        if ($m['weekDay']==0 && $tipo!='S' && in_array($m['tempo']['codice'],array('A','Q','P'))) return 2;
-        //solennità proprie della famiglia benedettina
-        if (in_array($evCode,array('0210a','0321a','0711a'))) return 4;
-        //solennità del calendario generale
-        if ($tipo=='S') return 3;
-        //feste del Signore
-        if (in_array($evCode,array('SAF','BAT','0202a','0806a','0914a'))) return 5;
-        //domeniche del tempo di Natale e del tempo ordinario
-        if ($m['weekDay']==0) return 6;
-        //feste con i Primi Vespri
-        if (isset($ev['ppvv']) && $ev['ppvv']) return 7;
-
-        return 13;
+        return Calendario::grado($evCode,$ev,$m['weekDay'],$m['tempo']['codice']);
     }
 
     function build() {
 
         $this->actual['ora']=$this->config['ora'];
+        $p=Calendario::proprieta($this->map['evCode']);
+        $come=(substr($this->config['oraKey'],-10)=='|solennita' && isset($p['solennita']));
 
         if ($this->config['ora']=='ves1' || $this->config['ora']=='comp1') {
             $this->actual['today']=$this->vig['today'];
@@ -336,12 +407,13 @@ class Litio {
             $this->actual['festa']=$this->map['festa'];
             $this->actual['fesCode']=$this->config['festa'];
 
-            //Santo Stefano come solennità: ai Vespri vale come una festa scelta, con il comune di un martire
-            if ($this->config['stefano']) {
-                $this->actual['evento']['1226a']['tipo']='S';
+            //festa celebrata come solennità: ai Vespri vale come una festa scelta, completata dal suo comune
+            if ($come) {
+                $k=$this->actual['evCode'];
+                $this->actual['evento'][$k]['tipo']='S';
                 if ($this->config['ora']=='ves2') {
-                    $this->actual['festa']=array('1226a'=>array('titolo'=>$this->actual['evento']['1226a']['titolo'],'tipo'=>'S','comune'=>'martire'));
-                    $this->actual['fesCode']='1226a';
+                    $this->actual['festa']=array($k=>array('titolo'=>$this->actual['evento'][$k]['titolo'],'tipo'=>'S','comune'=>Calendario::proprieta($k)['solennita']));
+                    $this->actual['fesCode']=$k;
                 }
             }
         }
@@ -376,6 +448,33 @@ class Litio {
                 case 'PC': $this->res['PC']=new Preghiera('fine',$this);break;
                 case 'BVM': $this->res['BVM']=new Beata($this);break;
             }
+        }
+
+        //memorie e feste celebrate ai Vespri del sabato: quello che non hanno di proprio viene dai Primi Vespri della domenica
+        //(il sabato non ha Vespri suoi)
+        if ($this->map['weekDay']==6 && ($this->actual['ora']=='ves' || $this->actual['ora']=='ves2') && ($this->res['LB']->vuota() || $this->res['INV']->vuota())) {
+            $vespri=$this->actual;
+            foreach (array('today','weekDay','evento','evCode','quarto','settimana','anno','pari') as $k) $this->actual[$k]=$this->vig[$k];
+            $this->actual['tempo']=$this->vig['tempo']['codice'];
+            $this->actual['ora']='ves1';
+            $this->actual['festa']=array();
+            $this->actual['fesCode']='';
+            if ($this->res['LB']->vuota()) $this->res['LB']=new Lettura($this);
+            if ($this->res['INV']->vuota()) $this->res['INV']=new Invocazioni($this);
+            $this->actual=$vespri;
+        }
+
+        //come solennità, dalle Lodi: antifone (anche al Magnificat), lettura breve e responsorio (libro p. 1450)
+        if ($come && $this->actual['ora']=='ves2') {
+            $vespri=$this->actual;
+            $this->actual['ora']='lodi';
+            $this->actual['festa']=array();
+            $this->actual['fesCode']='';
+            $this->res['SAL']->antifoneDa(new Salmodia($this));
+            $this->res['LB']=new Lettura($this);
+            $this->res['RB']=new Responsorio($this,'RB');
+            $this->res['MAG']=new Cantico($this,'MAG');
+            $this->actual=$vespri;
         }
 
         /*

@@ -46,6 +46,60 @@ class Calendario {
 
 	//celebrazioni che il calendario può spostare: nel giorno proprio (o il giorno dopo, se cade di domenica)
 	//vengono offerte come alternativa nella tendina, se quel giorno non sono già la celebrazione del giorno
+	//TABELLA DEI GIORNI LITURGICI (Norme generali sull'anno liturgico, n. 59)
+	//- grado: 1 = il più alto. Qui solo le celebrazioni il cui grado non si ricava dal tipo, dal giorno e dal tempo (vedi grado())
+	//- vespri: nelle feste dell'ottava di Natale i Vespri sono quelli del tempo
+	//- solennita: comune da cui si completano i Vespri dove la festa si celebra come solennità (libro p. 1450)
+	protected static $proprieta=array(
+		"NAT"=>array("grado"=>1),
+		"PAS"=>array("grado"=>2),
+		"EPI"=>array("grado"=>2),
+		"ASC"=>array("grado"=>2),
+		"PEN"=>array("grado"=>2),
+		"CEN"=>array("grado"=>2),
+		//solennità proprie della famiglia benedettina
+		"0210a"=>array("grado"=>4),
+		"0321a"=>array("grado"=>4),
+		"0711a"=>array("grado"=>4),
+		//feste del Signore
+		"SAF"=>array("grado"=>5),
+		"BAT"=>array("grado"=>5),
+		"0202a"=>array("grado"=>5),
+		"0806a"=>array("grado"=>5),
+		"0914a"=>array("grado"=>5),
+		"1109a"=>array("grado"=>5),
+		//feste dell'ottava di Natale
+		"1226a"=>array("grado"=>7,"vespri"=>"Tempo di Natale","solennita"=>"martire"),
+		"1227a"=>array("grado"=>7,"vespri"=>"Tempo di Natale","solennita"=>"apostoli"),
+		"1228a"=>array("grado"=>7,"vespri"=>"Tempo di Natale","solennita"=>"martiri")
+	);
+
+	static function proprieta($codice) {
+		return isset(self::$proprieta[$codice])?self::$proprieta[$codice]:array();
+	}
+
+	//grado di una celebrazione: dalla tabella, altrimenti dal tipo, dal giorno della settimana e dal tempo
+	static function grado($codice,$ev,$weekDay,$tempo) {
+		$tipo=isset($ev['tipo'])?$ev['tipo']:'';
+		$p=self::proprieta($codice);
+		$g=isset($p['grado'])?$p['grado']:13;
+		//domeniche di Avvento, Quaresima e Pasqua
+		if ($weekDay==0 && $tipo!='S' && in_array($tempo,array('A','Q','P'))) $g=min($g,2);
+		if ($g<13) return $g;
+		if ($tipo=='S') return 3;
+		if ($weekDay==0) return 6;
+		if (!empty($ev['ppvv'])) return 7;
+		return 13;
+	}
+
+	//grado di una memoria o festa scelta nella tendina
+	static function gradoScelta($codice,$ev) {
+		$p=self::proprieta($codice);
+		if (isset($p['grado'])) return $p['grado'];
+		$t=array('S'=>4,'F'=>7,'M'=>10,'R'=>12);
+		return isset($t[$ev['tipo']])?$t[$ev['tipo']]:13;
+	}
+
 	protected $mobili=array(
 		"0210a"=>array("titolo"=>"Santa Scolastica (Vergine)","tipo"=>"S","comune"=>"vergini","ppvv"=>true),
 		"0319a"=>array("titolo"=>"San Giuseppe sposo della B.V. Maria","tipo"=>"S","ppvv"=>true),
