@@ -126,6 +126,10 @@ class Salmo {
         $this->latina=$e;
     }
 
+    function getLatina() {
+        return $this->latina;
+    }
+
     function getTitolo() {
         return $this->titolo;
     }

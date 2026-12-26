@@ -6719,6 +6719,10 @@ class Invocazioni {
 
     //////////////////////////////////////////////////////////////////////////
 
+    function vuota() {
+        return empty($this->testo);
+    }
+
     function draw() {
 
         foreach ($this->testo as $k=>$b) {

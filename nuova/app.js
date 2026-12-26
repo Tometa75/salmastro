@@ -388,7 +388,7 @@
     var o = trovaOra(st.ora), varianti = oreDelGruppo(st.gruppo);
     if (varianti.length > 1) {
       h += '<div class="varianti"><span class="ora-tit">Scegli</span><div class="seg" role="group" aria-label="Scegli l’ora">' +
-        varianti.map(function (v) { return '<button type="button" data-k="' + esc(v.codice) + '" aria-pressed="' + (v.codice === st.ora) + '">' + esc(v.titolo) + '</button>'; }).join('') +
+        varianti.map(function (v) { return '<button type="button" data-k="' + esc(v.codice) + '" aria-pressed="' + (v.codice === st.ora) + '">' + esc(v.titolo) + (v.nota ? '<small>' + esc(v.nota) + '</small>' : '') + '</button>'; }).join('') +
         '</div></div>';
     } else if (o) {
       h += '<div class="ora-tit">' + esc(o.titolo) + '</div>';

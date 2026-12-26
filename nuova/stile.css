@@ -298,6 +298,8 @@ h3.ps .ascolta { justify-self: start; margin-left: -6px; }
 .ora-tit { font-family: var(--f-ui); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 16px; }
 .varianti { margin-top: 10px; display: grid; gap: 6px; }
 .varianti .seg button { text-align: left; border-radius: 12px; line-height: 1.25; }
+.varianti .seg button small { display: block; margin-top: 1px; font-size: .74rem; color: var(--muted); }
+.varianti .seg button[aria-pressed="true"] small { color: var(--paper); opacity: .8; }
 .stato { font-family: var(--f-ui); color: var(--muted); padding: 28px 0; font-size: .95rem; }
 .stato button { margin-left: 8px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
 #testo.carica { opacity: .45; transition: opacity .2s; }

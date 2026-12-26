@@ -4273,17 +4273,7 @@ class Lettura {
 
                 //#######################################################################
 
-                if ($this->actual["fesCode"]=='1226a') {
-                    //Santo Stefano come solennità: ai Vespri come alle Lodi
-                    if($this->actual['ora']=='ves2') {
-                        $this->info=array(
-                            "titolo"=>"At 6,2b-5a",
-                            "testo"=>"Gli apostoli dissero: « Non è giusto che noi trascuriamo la parola di Dio per il servizio delle mense. Cercate dunque, fratelli, tra di voi sette uomini di buona reputazione, pieni di Spirito e di saggezza, ai quali affideremo quest'incarico. Noi, invece, ci dedicheremo alla preghiera e al ministero della parola ». Piacque questa proposta a tutto il gruppo ed elessero Stefano, uomo pieno di fede e di Spirito Santo."
-                        );
-                    }
-                }
-
-                elseif ($this->actual["fesCode"]=='0121a') {
+                if ($this->actual["fesCode"]=='0121a') {
                     //sant'Agnese
                     if($this->actual['ora']=='lodi') {
                         $this->info=array(
@@ -4816,6 +4806,10 @@ class Lettura {
 
         }
             
+    }
+
+    function vuota() {
+        return empty($this->info['testo']);
     }
 
     function draw() {

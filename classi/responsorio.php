@@ -3861,18 +3861,7 @@ class Responsorio {
                 //#######################################################################
 
                 
-                if ($this->actual["fesCode"]=='1226a') {
-                    //Santo Stefano come solennità: ai Vespri come alle Lodi
-                    if($this->actual['ora']=='ves2') {
-                        $this->info=array(
-                            array('ris','',"Mia forza,"),
-                            array('ebd','','È lui la mia salvezza:'),
-                            array('*','2c',"mio canto è il Signore.")
-                        );
-                    }
-                }
-
-                elseif ($this->actual["fesCode"]=='0121a') {
+                if ($this->actual["fesCode"]=='0121a') {
                     //sant'Agnese
                     if($this->actual['ora']=='lodi') {
                         $this->info=array(
