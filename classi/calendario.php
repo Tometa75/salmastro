@@ -2066,7 +2066,7 @@ class Calendario {
 
 				if (substr($day,4,4)=='1226') {
 					$m['evento']['1226a']=array(
-						"titolo"=>"Santo Stefano (Promartire)",
+						"titolo"=>"Santo Stefano (Protomartire)",
 						"tipo"=>"E"
 					);
 				}

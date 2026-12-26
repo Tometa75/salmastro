@@ -219,6 +219,26 @@ class Litio {
             $this->map['actual']['comp1|'.$k]['titolo']='Compieta dopo i Primi Vespri: '.$a['titolo'].' ('.$a['nota'].')';
         }
 
+        //26 dicembre: i Vespri sono quelli del Tempo di Natale (di sabato, i Primi Vespri della Santa Famiglia);
+        //dove Santo Stefano si celebra come solennità ha Vespri propri, e la sua Compieta (libro p. 1450)
+        $stefano=false;
+        if ($this->map['evCode']=='1226a') {
+            if ($this->map['ppvv']) {
+                $this->map['actual']['ves1']['titolo']='Primi Vespri della Santa Famiglia';
+                $this->map['actual']['ves|1226a']=$this->base['ves'];
+                $this->map['actual']['ves|1226a']['titolo']='Vespri del Tempo di Natale';
+            }
+            $this->map['actual']['ves2|1226a']=$this->base['ves2'];
+            $this->map['actual']['ves2|1226a']['titolo']='Vespri di Santo Stefano (come solennità)';
+            //di sabato la Compieta resta quella dopo i Primi Vespri della domenica
+            if (!$this->map['ppvv']) {
+                $this->map['actual']['comp|1226a']=$this->base['comp'];
+                $this->map['actual']['comp|1226a']['titolo']='Compieta (Santo Stefano come solennità)';
+            }
+            $stefano=in_array($this->config['oraKey'],array('ves2|1226a','comp|1226a'));
+        }
+        $this->config['stefano']=$stefano;
+
         //i Primi Vespri scelti: la celebrazione spostata diventa l'evento di domani
         if ($vigAlt!='') {
             $this->vig['evento']=$this->eventoAlternativo($this->vig['alternative'][$vigAlt],$vigAlt);
@@ -227,7 +247,7 @@ class Litio {
         }
 
         //Vespri del giorno: 'ves' e 'ves2' si equivalgono se l'ora richiesta non c'è (es. dopo aver scelto una celebrazione)
-        if (isset($this->config['ora']) && $vigAlt=='') {
+        if (isset($this->config['ora']) && $vigAlt=='' && !$stefano) {
             if ($this->config['ora']=='ves' && !isset($this->map['actual']['ves']) && isset($this->map['actual']['ves2'])) $this->config['ora']='ves2';
             elseif ($this->config['ora']=='ves2' && !isset($this->map['actual']['ves2']) && isset($this->map['actual']['ves'])) $this->config['ora']='ves';
         }
@@ -298,6 +318,15 @@ class Litio {
             $this->actual['pari']=$this->map['pari'];
             $this->actual['festa']=$this->map['festa'];
             $this->actual['fesCode']=$this->config['festa'];
+
+            //Santo Stefano come solennità: ai Vespri vale come una festa scelta, con il comune di un martire
+            if ($this->config['stefano']) {
+                $this->actual['evento']['1226a']['tipo']='S';
+                if ($this->config['ora']=='ves2') {
+                    $this->actual['festa']=array('1226a'=>array('titolo'=>$this->actual['evento']['1226a']['titolo'],'tipo'=>'S','comune'=>'martire'));
+                    $this->actual['fesCode']='1226a';
+                }
+            }
         }
 
         $this->actual['ASC']=$this->map['ASC'];

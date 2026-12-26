@@ -6227,7 +6227,16 @@ class Cantico {
 
                 ////////////////////////////////////////////////////////////////////////
 
-                if ($k=='0102a') {
+                if ($k=='1226a') {
+                    //Santo Stefano come solennità: antifona delle Lodi
+                    if($this->actual['ora']=='ves2') {
+                        $this->antifona=array(
+                            "Stefano,",
+                            "pieno di grazia e di fortezza, faceva grandi prodigi fra il popolo."
+                        );
+                    }
+                }
+                elseif ($k=='0102a') {
                     if($this->actual['ora']=='lodi') {
                         $this->antifona=array(
                             "I saggi",
